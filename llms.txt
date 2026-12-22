@@ -1,0 +1,29 @@
+# Özdevin
+
+> İzmir merkezli yapay zekâ ve otomasyon firması. 20–250 çalışanlı sanayi işletmelerinde zaman kaybettiren süreçleri yerinde inceler, yapay zekâ ile otomatikleştirir ve kazancı ölçerek raporlar. Kurucu: Buğra Günay.
+
+## Yaklaşım
+- Hazır paket yok: her çözüm kişiye, sektöre ve probleme özel geliştirilir.
+- Önce şirketteki en büyük sürtünme noktası tespit edilir, çözülür ve kazanç ölçülür; işe yaradıysa sıradaki probleme geçilir.
+
+## Hizmetler
+- Ücretsiz sektör analiz raporu: İlk başvuruda, firmaya göre hazırlanmış güncel rapor (sektörün ortak sorunları ve uygulanabilir çözümler).
+- En büyük sürtünmenin tespiti: İki haftalık, sabit fiyatlı yerinde inceleme.
+- Geliştirme ve ölçüm: Çözümün mevcut ERP (Logo, Mikro, Netsis), e-posta ve dosyalara bağlanarak kurulması ve önce/sonra ölçümü; 4–8 hafta.
+- Sıradaki problem: Aylık izleme, iyileştirme ve şirketteki bir sonraki soruna geçiş.
+
+## Veri güvenliği
+- Bulut, hibrit veya tamamen yerel (şirketin kendi sunucusunda çalışan açık kaynak model) kurulum seçenekleri.
+- Hangi işin yerel modelde ne doğrulukla çalıştığı kurulumdan önce müşterinin verisiyle test edilir.
+
+## Sektörler
+- Makine ve otomotiv yan sanayi, gıda ve tarım ihracatı, lojistik ve gümrük, tekstil ve hazır giyim.
+- Bölge: İzmir (Atatürk OSB, Kemalpaşa, Torbalı, Aliağa) ve Manisa.
+
+## Sayfalar
+- [Ana sayfa](https://ozdevin.com.tr/): Hizmetler, yöntem, veri güvenliği, kurucu, sık sorulan sorular, iletişim.
+- [Logomuzun anlamı](https://ozdevin.com.tr/logo.html): Logonun ve ismin hikâyesi.
+
+## İletişim
+- E-posta: info@ozdevin.com.tr
+- Ücretsiz ön görüşme ve sektöre özel otomasyon analizi.
