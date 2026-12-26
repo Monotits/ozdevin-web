@@ -74,12 +74,15 @@ function stage(canvas, cam, scene, fit, tick) {
   r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap;
   let on = false, last = 0, raf = 0;
   const draw = dt => { tick(dt); r.render(scene, cam); };
-  const loop = now => { raf = 0; if (!on) return; const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; draw(dt); raf = requestAnimationFrame(loop); };
+  // Yavaş cihazda kaliteyi kademeli düşür: önce çözünürlük, sonra gölge, en son çözünürlük tekrar.
+  let slow = 0, seen = 0, level = 0;
+  const ease2 = ms => { seen++; if (seen < 20 || ms > 400) return; slow = slow * .95 + ms * .05; if (slow > 45 && level < 3) { level++; seen = 0; slow = 16; if (level === 2) { r.shadowMap.enabled = false; scene.traverse(o => { if (o.isLight) o.castShadow = false; if (o.material) o.material.needsUpdate = true; }); } else r.setPixelRatio(level === 1 ? 1 : .75); size(); } };
+  const loop = now => { raf = 0; if (!on) return; const ms = now - last, dt = Math.min(.05, ms / 1000 || 0); last = now; ease2(ms); draw(dt); raf = requestAnimationFrame(loop); };
   const run = v => { on = v && !document.hidden && !reduce; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   const size = () => { const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight; if (!w || !h) return; r.setSize(w, h, false); fit(w, h); draw(0); };
   let vis = false; new IntersectionObserver(e => { vis = e[0].isIntersecting; run(vis); }).observe(canvas);
   document.addEventListener('visibilitychange', () => run(vis)); new ResizeObserver(size).observe(canvas.parentElement); size();
-  return { draw, stop: () => run(false), still: () => { if (reduce) { for (let i = 0; i < 90; i++) tick(1 / 30); draw(0); } } };
+  return { draw, level: () => level, stop: () => run(false), still: () => { if (reduce) { for (let i = 0; i < 90; i++) tick(1 / 30); draw(0); } } };
 }
 
 export function sirketHaritasi(root, { onSelect } = {}) {
@@ -148,7 +151,7 @@ export function sirketHaritasi(root, { onSelect } = {}) {
     select(id) { sel = id && D[id] ? id : null; labels.forEach(l => l.setAttribute('aria-pressed', String(l.dataset.dept === sel))); if (reduce) st.still(); },
     focus(ids) { for (const d of Object.values(D)) d.focus = ids.includes(d.id); labels.forEach(l => l.classList.toggle('oncelik', ids.includes(l.dataset.dept))); if (reduce) st.still(); },
     mode(m) { mode = m; flows.forEach((f, i) => { f.serve = m === 'ozdevin' ? i * .05 : 2 + i * .2; f.next = i * .12; }); if (reduce) st.still(); },
-    step(s) { for (let i = 0; i < s * 30; i++) tick(1 / 30); st.draw(0); }, stop: st.stop,
+    step(s) { for (let i = 0; i < s * 30; i++) tick(1 / 30); st.draw(0); }, stop: st.stop, level: st.level,
   };
   labels.forEach(l => l.addEventListener('click', () => onSelect && onSelect(l.dataset.dept)));
   const ray = new Raycaster(), m2 = new Vector2(); let moved = 0;
