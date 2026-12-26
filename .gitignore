@@ -1,2 +1,4 @@
 .DS_Store
 ozdevin-agli-simge-acik.png
+__pycache__/
+node_modules/

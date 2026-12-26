@@ -1,0 +1,101 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://ozdevin.com.tr/#org",
+   "name": "Özdevin",
+   "alternateName": "Özdevin AI & Otomasyon",
+   "url": "https://ozdevin.com.tr/",
+   "logo": "https://ozdevin.com.tr/img/logo-512.png",
+   "image": "https://ozdevin.com.tr/img/og.png?v=4",
+   "description": "İzmir ve çevresindeki sanayi işletmelerinde zaman kaybettiren süreçleri yerinde inceleyen, yapay zekâ ile otomatikleştiren ve kazancı ölçerek raporlayan yapay zekâ ve otomasyon firması.",
+   "email": "info@ozdevin.com.tr",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "İzmir",
+    "addressCountry": "TR"
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "İzmir"
+    },
+    {
+     "@type": "City",
+     "name": "Manisa"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsAbout": [
+    "Yapay zekâ",
+    "Süreç otomasyonu",
+    "İş akışı otomasyonu",
+    "Yerel dil modelleri",
+    "KVKK uyumlu yapay zekâ",
+    "ERP entegrasyonu"
+   ],
+   "founder": [
+    {
+     "@id": "https://ozdevin.com.tr/#bugra"
+    }
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Hizmetler",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Keşif ve süreç raporu",
+       "description": "İki haftalık yerinde inceleme; hangi işe haftada kaç saat gittiği ve otomasyon potansiyeli."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Yapay zekâ otomasyon kurulumu",
+       "description": "En çok değer çıkaran süreçlerin ERP, e-posta ve dosyalara bağlanarak otomatikleştirilmesi."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Bakım ve büyütme",
+       "description": "Kurulan sistemlerin aylık izlenmesi, iyileştirilmesi ve yeni süreçlerle büyütülmesi."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://ozdevin.com.tr/#bugra",
+   "name": "Buğra Günay",
+   "jobTitle": "Kurucu",
+   "worksFor": {
+    "@id": "https://ozdevin.com.tr/#org"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/bgunay/"
+   ],
+   "image": "https://ozdevin.com.tr/img/bugra-gunay.jpg"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://ozdevin.com.tr/#site",
+   "url": "https://ozdevin.com.tr/",
+   "name": "Özdevin",
+   "inLanguage": "tr-TR",
+   "publisher": {
+    "@id": "https://ozdevin.com.tr/#org"
+   }
+  }
+ ]
+}

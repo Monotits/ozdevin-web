@@ -21,8 +21,13 @@
 - Bölge: İzmir (Atatürk OSB, Kemalpaşa, Torbalı, Aliağa) ve Manisa.
 
 ## Sayfalar
-- [Ana sayfa](https://ozdevin.com.tr/): Hizmetler, yöntem, veri güvenliği, kurucu, sık sorulan sorular, iletişim.
-- [Logomuzun anlamı](https://ozdevin.com.tr/logo.html): Logonun ve ismin hikâyesi.
+- [Ana sayfa](https://ozdevin.com.tr/): Yöntem özeti ve şirket haritası.
+- [Hizmetler](https://ozdevin.com.tr/hizmetler.html): Dört hizmet, kurulan çözümler, bulut / hibrit / yerel veri seçenekleri.
+- [Departmanlar](https://ozdevin.com.tr/departmanlar.html): Dokuz ortak departman, sık yaşanan sorunlar, kurulabilecek çözümler, sektöre göre öncelikler.
+- [5N1K](https://ozdevin.com.tr/5n1k.html): Altı soruda Özdevin ve sık sorulan sorular.
+- [Ekip](https://ozdevin.com.tr/ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanının görevleri, yetkinlikleri, sınırları.
+- [Özdevin ne demek?](https://ozdevin.com.tr/ozdevin.html): İsmin ve logonun anlamı, ilkeler.
+- [İletişim](https://ozdevin.com.tr/iletisim.html)
 
 ## İletişim
 - E-posta: info@ozdevin.com.tr
