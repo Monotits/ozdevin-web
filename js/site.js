@@ -67,6 +67,20 @@ if(kd){
   import('./sahne.js?v='+window.OZV).then(function(s){kapi=s.kadro(kd,{onSelect:function(id){ac(id)}});window.__sahne=kapi;kapi.select(simdi)}).catch(function(){kd.classList.add('yok3d')});
 }
 
+/* ---- örnek rapor ---- */
+var kg=$$('.kagit');
+if(kg.length){var ob=$$('#ornek .cipler button'),og=$('#ornek-git');var os=function(id){bas(ob,ob.filter(function(b){return b.dataset.s===id})[0]);kg.forEach(function(a){a.hidden=a.dataset.s!==id});og.href='iletisim.html?sektor='+id};ob.forEach(function(b){b.addEventListener('click',function(){os(b.dataset.s);say('ornek-'+b.dataset.s,'Örnek rapor: '+b.textContent)})});os('makine')}
+
+/* ---- ana sayfa: işin izi ---- */
+var izm=$('.iz-maket');
+if(izm){var ad2=$$('.ekip-ozet .iz li'),nk=$$('i',izm);var yak=function(d){ad2.forEach(function(l){l.classList.toggle('on',l.dataset.d===d)});nk.forEach(function(x){x.classList.toggle('on',x.dataset.d===d)})};
+  ad2.forEach(function(l){l.addEventListener('mouseenter',function(){yak(l.dataset.d)});l.addEventListener('click',function(){yak(l.dataset.d)})});yak('2');
+  if(!az&&'IntersectionObserver' in window){var ob2=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;ob2.disconnect();['1','2','3','4'].forEach(function(d,n){setTimeout(function(){if(!izm.matches(':hover'))yak(d)},500+n*1300)})},{threshold:.6});ob2.observe(izm)}}
+
+/* ---- örnek onay kartı ---- */
+var on=$('#onay');
+if(on)$$('.sec button',on).forEach(function(b){b.addEventListener('click',function(){bas($$('.sec button',on),b);on.classList.add('tamam');$('.son',on).textContent=b.textContent+' seçildi. Mercek satırı tamamladı.'})});
+
 /* ---- veri güvenliği ---- */
 var vr=$('.veri');
 if(vr){var vb=$$('.anahtar button',vr),va=$$('article',vr);var vs=function(k){bas(vb,vb.filter(function(b){return b.dataset.v===k})[0]);va.forEach(function(a){a.hidden=a.dataset.id!==k});vr.className='veri v-'+k};vb.forEach(function(b){b.addEventListener('click',function(){vs(b.dataset.v)})});vs('hibrit')}
@@ -74,13 +88,18 @@ if(vr){var vb=$$('.anahtar button',vr),va=$$('article',vr);var vs=function(k){ba
 /* ---- iletişim ---- */
 var f=$('#f');
 if(f){
+  var hv=JSON.parse($('#hazir-v').textContent),hz=$('#hazir'),sl=$('[name=sektor]',f),ms=$('[name=mesaj]',f),yd=$('#yedek');
+  var q=(location.search.match(/[?&]sektor=([a-z]+)/)||[])[1];if(q&&hv[q])sl.value=q;
+  var ciz=function(){hz.replaceChildren.apply(hz,hv[sl.value].map(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',String(ms.value.indexOf(t)>-1));b.addEventListener('click',function(){var v=ms.value;if(v.indexOf(t)>-1){ms.value=v.split('\n').filter(function(x){return x.indexOf(t)<0}).join('\n')}else ms.value=(v.trim()?v.trim()+'\n':'')+t+'.';b.setAttribute('aria-pressed',String(ms.value.indexOf(t)>-1))});return b}))};
+  sl.addEventListener('change',ciz);ciz();
   f.addEventListener('submit',function(e){
     e.preventDefault();var d=new FormData(f),miss=['ad','firma','iletisim'].filter(function(k){return !String(d.get(k)||'').trim()}),u=$('#uyari');
     if(miss.length){u.textContent='Adınızı, firmanızı ve size ulaşabileceğimiz bir telefon ya da e-postayı yazın.';$('[name='+miss[0]+']',f).focus();return}u.textContent='';
-    var body='Ad soyad: '+d.get('ad')+'\nFirma: '+d.get('firma')+'\nSektör: '+d.get('sektor')+'\nİletişim: '+d.get('iletisim')+'\n\n'+(d.get('mesaj')||'');
-    say('form-gonder','Analiz formu');
+    var body='Ad soyad: '+d.get('ad')+'\nFirma: '+d.get('firma')+'\nSektör: '+sl.options[sl.selectedIndex].text+'\nİletişim: '+d.get('iletisim')+'\n\n'+(d.get('mesaj')||'');
+    $('pre',yd).textContent=body;yd.hidden=false;say('form-gonder','Analiz formu');
     location.href='mailto:info@ozdevin.com.tr?subject='+encodeURIComponent('Sektör analizi talebi · '+d.get('firma'))+'&body='+encodeURIComponent(body);
   });
+  $('button',yd).addEventListener('click',function(){var b=this,ok=function(){b.textContent='Kopyalandı'},el=function(){var r=document.createRange();r.selectNodeContents($('pre',yd));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seçildi, kopyalayın'};navigator.clipboard?navigator.clipboard.writeText($('pre',yd).textContent).then(ok,el):el()});
   /* Numara kaynak kodda düz metin olarak durmaz; yalnızca tıklanınca birleşir. */
   var k=[[55,48],[49,56],[52,49,56],[53,48,54],[48]];
   $('#telbtn').addEventListener('click',function(){var no=k.map(function(p){return String.fromCharCode.apply(null,p)}).reverse().join(''),a=document.createElement('a');a.href='tel:+9'+no;a.textContent=no.replace(/^(\d{4})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4');$('#tel').replaceChildren(a)},{once:true});
