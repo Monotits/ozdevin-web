@@ -96,11 +96,35 @@ export function ajan(id) {
   return g;
 }
 function canlan(a, t, on = 1, egim = 0) { const u = a.userData, q = t + u.ph; u.bob.position.y = Math.sin(q * 1.5) * .03; u.head.rotation.set(-egim, Math.sin(q * .5) * .12, 0); u.saat = (u.saat || u.ph) + (on ? Math.max(0, t - (u.son ?? t)) : 0); u.son = t; u.anims.forEach(f => f(u.saat)); }
-// Kurucu: makette İnsan kaynakları karosundaki figürün dili
-function kurucu() { const g = new Group(), A = m(TEAL), W = m(0xf1f5fb); g.add(cyl(.24, .52, 1.25, A, 0, .62, 0), sph(.36, W, 0, 1.62, 0)); const h = tor(.3, .05, W, 0, 1.18, 0); h.rotation.x = Math.PI / 2; g.add(h); g.userData = { id: 'kurucu' }; return g; }
+// Kurucu: ekipteki tek insan. Kısa koyu saç, kısa sakal, beyaz tişört, elinde tablet.
+function kurucu() {
+  const g = new Group(), ten = m(0xe6b592, .7), sac = m(0x2b211d, .8), sakal = m(0x8d6650, .95), biyik = m(0x5e4336, .95), W = m(0xf6f8fc, .75), J = m(TEAL, .7), P = m(0x14264f, .75), S = m(0xf1f5fb), D = m(0x1a1512, .5);
+  const kap = (r, l, mt, x, y, z) => mesh(new CapsuleGeometry(r, l, 8, 24), mt, x, y, z);
+  // bacaklar, ayakkabılar
+  [-1, 1].forEach(k => { g.add(kap(.155, .72, P, k * .185, .62, 0)); const a = kap(.13, .17, S, k * .195, .13, .08); a.rotation.x = Math.PI / 2; a.scale.y = 1; g.add(a); });
+  // gövde: beyaz tişört, önü açık ceket
+  const ust = new Group(); g.add(ust); const t = kap(.4, .42, J, 0, 1.45, 0); t.scale.z = .74; ust.add(t); const ts = kap(.19, .5, W, 0, 1.52, .15); ts.scale.z = .95; ust.add(ts);
+  const kemer = cyl(.33, .34, .24, P, 0, .98, 0); kemer.scale.z = .76; ust.add(kemer);
+  // kollar: biri yanda, biri tableti tutuyor
+  const kol = new Group(); kol.position.set(-.45, 1.74, 0); kol.add(kap(.115, .5, J, 0, -.33, 0), sph(.115, ten, 0, -.76, .02)); kol.rotation.z = -.13; ust.add(kol);
+  const k1 = kap(.115, .28, J, .47, 1.53, .04); k1.rotation.set(-.3, 0, .16); const k2 = kap(.105, .3, J, .42, 1.3, .29); k2.rotation.set(1.2, 0, -.45); ust.add(k1, k2, sph(.11, ten, .32, 1.36, .53));
+  const tab = new Group(); tab.add(rb(.52, .38, .04, P, 0, 0, 0, .03), rb(.45, .31, .02, new MeshBasicMaterial({ color: 0x8ff0ea }), 0, 0, .022, .01)); tab.position.set(.12, 1.42, .56); tab.rotation.set(-.55, -.12, 0); ust.add(tab);
+  // baş
+  ust.add(cyl(.14, .16, .22, ten, 0, 2.08, 0)); const h = new Group(); h.position.y = 2.6; h.scale.setScalar(1.36); ust.add(h); const yuz = sph(.4, ten); yuz.scale.set(.92, 1.08, .94); h.add(yuz);
+  [-1, 1].forEach(k => { const o = sph(.085, ten, k * .375, -.02, -.01); o.scale.set(.55, 1, .8); h.add(o); const e = kap(.036, .035, D, k * .14, .045, .355); e.scale.z = .5; h.add(e); const b = kap(.021, .1, sac, k * .145, .155, .355); b.rotation.set(0, k * .35, Math.PI / 2 + k * .06); h.add(b); });
+  const tepe = mesh(new SphereGeometry(.425, 48, 32, 0, Math.PI * 2, 0, 1.2), sac, 0, .012, -.012); tepe.scale.set(.95, 1.09, .97); tepe.rotation.x = -.2; h.add(tepe);
+  const arka = mesh(new SphereGeometry(.42, 48, 32, Math.PI, Math.PI, 0, 1.95), sac, 0, .01, .0); arka.scale.set(.945, 1.085, .97); h.add(arka);
+  const perc = sph(.2, sac, .02, .345, .13); perc.scale.set(1.35, .62, 1.05); perc.rotation.set(.25, 0, -.06); h.add(perc);
+  const sk = mesh(new SphereGeometry(.41, 40, 30, 0, Math.PI, 2.02, 1.12), sakal, 0, .0, .008); sk.scale.set(.925, 1.085, .945); h.add(sk);
+  [-1, 1].forEach(k => { const f = kap(.035, .2, sakal, k * .345, -.09, .1); f.scale.x = .5; h.add(f); });
+  const by = mesh(new TorusGeometry(.105, .026, 10, 28, Math.PI), biyik, 0, -.158, .366); by.scale.y = .55; h.add(by); const bu = sph(.052, ten, 0, -.045, .395); bu.scale.set(.9, 1.15, .9); h.add(bu);
+  const ag = new Mesh(new CircleGeometry(.092, 28, Math.PI, Math.PI), new MeshBasicMaterial({ color: 0xffffff })); ag.position.set(0, -.162, .412); ag.scale.y = .72; ag.rotation.x = .12; h.add(ag);
+  const cene = sph(.06, m(0x74523f, .95), 0, -.335, .26); cene.scale.set(1.15, .7, .75); h.add(cene);
+  g.userData = { id: 'kurucu', canlan(q) { ust.scale.y = 1 + Math.sin(q * 1.6) * .006; h.rotation.set(-.2, Math.sin(q * .45) * .16, 0); kol.rotation.x = Math.sin(q * .8) * .06; } }; return g;
+}
 
 // Ekip maketi: ortada kurucu ve Pusula, çevresinde dört birim. Açısı, ışığı ve malzemesi şirket haritasıyla aynı.
-const B = 3.3, YER = { kurucu: [-.95, .95], koordinator: [.95, -.95] };
+const B = 3.3, YER = { kurucu: [-.35, 1.2], koordinator: [1.35, -.7] };
 const BIRIM = { kesif: [-1, -1, ['sektor', 'surec', 'olcum']], gelistirme: [1, -1, ['mimar', 'entegrasyon', 'belge']], guvence: [1, 1, ['test', 'guvenlik']], takip: [-1, 1, ['nobet', 'rapor']] };
 // Ekrana paralel dizilim: (1,-1) yönü ekranda yatay eksen
 for (const [x, z, l] of Object.values(BIRIM)) l.forEach((id, i) => { const n = l.length, k = (i - (n - 1) / 2) * (n === 3 ? 1.45 : 1.6), d = n === 3 && i === 1 ? -.7 : .35, o = x === z ? .25 : .62; YER[id] = [x * (B + o) + k + d * .7, z * (B + o) - k + d * .7]; });
@@ -109,15 +133,15 @@ export function kadro(root, { onSelect } = {}) {
   world.add(box(B * 4 + .9, .35, B * 4 + .9, mat(0x16294f), 0, -.75, 0, .17));
   const karo = {}, lo = new Color(0x24406f), hi = new Color(0x1f7f86); for (const [k, [x, z]] of Object.entries(BIRIM)) { const tm = mat(0x24406f); karo[k] = tm; world.add(box(B * 2 - .3, .4, B * 2 - .3, tm, x * B, -.4, z * B, .16)); }
   const orta = cyl(2.25, 2.35, .34, mat(0x2f5590), 0, .13, 0, 64); world.add(orta);
-  const A = {}; for (const [id, [x, z]] of Object.entries(YER)) { const a = id === 'kurucu' ? kurucu() : ajan(id), y = id === 'kurucu' || id === 'koordinator' ? .3 : 0; a.position.set(x, y, z); a.userData.y0 = y; a.userData.by = 0; world.add(a); A[id] = a; }
+  const A = {}; for (const [id, [x, z]] of Object.entries(YER)) { const a = id === 'kurucu' ? kurucu() : ajan(id), y = id === 'kurucu' || id === 'koordinator' ? .3 : 0; a.position.set(x, y, z); a.userData.y0 = y; a.userData.by = 0; a.scale.multiplyScalar(id === 'kurucu' ? 1.12 : .78); world.add(a); A[id] = a; }
   const birimi = id => Object.keys(BIRIM).find(k => BIRIM[k][2].includes(id));
   // akıştaki iş: turuncu başlar, onaylanınca yeşil olur
   const kagit = box(.62, .1, .84, mat(AMBER, { roughness: .5 }), 0, 0, 0, .03); kagit.visible = false; world.add(kagit); let yol = null; const kc = [new Color(AMBER), new Color(0x55e6dd)];
   let t = 0, W = 1, H = 1, half = 9, yaw = Math.PI / 4, yawT = yaw, drag = null, moved = 0, sel = null; const v = new Vector3(), look = new Vector3(0, .6, 0), E = .66;
-  const ust = (id, o) => { const a = A[id]; return o.set(a.position.x, a.position.y + (id === 'kurucu' ? 2.35 : 2.95 * a.scale.y), a.position.z); };
+  const ust = (id, o) => { const a = A[id]; return o.set(a.position.x, a.position.y + (id === 'kurucu' ? 3.72 : 3 * a.scale.y), a.position.z); };
   const st = stage(canvas, cam, scene, (w, h) => { W = w; H = h; half = Math.max(7.6, 10.6 * h / w); }, dt => {
     t += dt; yaw = ease(yaw, yawT + (drag ? 0 : Math.sin(t * .16) * .08), dt, 5);
-    for (const [id, a] of Object.entries(A)) { const u = a.userData, on = id === sel; u.by = ease(u.by, on ? .4 : 0, dt, 6); a.position.y = u.y0 + u.by; a.rotation.y = yaw; if (id !== 'kurucu') canlan(a, t, on || !sel, .2); }
+    for (const [id, a] of Object.entries(A)) { const u = a.userData, on = id === sel; u.by = ease(u.by, on ? .4 : 0, dt, 6); a.position.y = u.y0 + u.by; a.rotation.y = yaw; if (id === 'kurucu') u.canlan(t); else canlan(a, t, on || !sel, .2); }
     for (const [k, tm] of Object.entries(karo)) tm.color.lerp(birimi(sel) === k ? hi : lo, 1 - Math.exp(-6 * dt));
     if (yol) { yol.u = Math.min(1, yol.u + dt / 1.1); const e = yol.u * yol.u * (3 - 2 * yol.u); kagit.position.lerpVectors(yol.a, ust(yol.id, v), e); kagit.position.y += Math.sin(e * Math.PI) * 1.4 + 1.25; kagit.rotation.set(0, yaw + e * Math.PI * 2, 0); kagit.material.color.copy(kc[yol.son ? 1 : 0]); }
     cam.position.set(look.x + Math.sin(yaw) * 30 * Math.cos(E), look.y + 30 * Math.sin(E), look.z + Math.cos(yaw) * 30 * Math.cos(E)); cam.lookAt(look); const hw = half * W / H; Object.assign(cam, { left: -hw, right: hw, top: half, bottom: -half }); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
@@ -132,6 +156,6 @@ export function kadro(root, { onSelect } = {}) {
 // Duran görseller (tools/portre.py bununla webp üretir)
 export function portre(root, id) {
   if (id === 'hepsi') { const k = kadro(root); k.stop(); k.step(1); return { canvas: k.canvas, draw() { k.step(.04); } }; }
-  const canvas = root.querySelector('canvas'), scene = new Scene(), cam = new PerspectiveCamera(22, 1, .1, 60), a = ajan(id); a.rotation.y = -.2; scene.add(a); lights(scene, 5);
-  const st = stage(canvas, cam, scene, (w, h) => { cam.aspect = w / h; cam.position.set(0, 2.6, 10.3); cam.lookAt(0, 1.55, 0); cam.updateProjectionMatrix(); }, () => canlan(a, 1.1)); st.stop(); st.draw(0); return st;
+  const canvas = root.querySelector('canvas'), scene = new Scene(), cam = new PerspectiveCamera(22, 1, .1, 60), a = id === 'kurucu' ? kurucu() : ajan(id); a.rotation.y = -.2; scene.add(a); lights(scene, 5);
+  const st = stage(canvas, cam, scene, (w, h) => { cam.aspect = w / h; cam.position.set(0, 2.6, 10.3); cam.lookAt(0, 1.55, 0); cam.updateProjectionMatrix(); }, () => { if (id === 'kurucu') a.userData.canlan(1); else canlan(a, 1.1); }); st.stop(); st.draw(0); return st;
 }
