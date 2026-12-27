@@ -5,7 +5,7 @@ from html import escape as E
 T=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(T)
 import sys;sys.path.insert(0,T);sys.dont_write_bytecode=True
 from icerik import *
-V='11';U='https://ozdevin.com.tr/'
+V='12';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Departmanlar'),('5n1k.html','5N1K'),('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -78,8 +78,7 @@ sayfa('index.html','Özdevin · Yapay Zekâ ve Otomasyon · İzmir','Özdevin, �
 <section id="yontem"><div class="wrap"><div class="head"><h2>Önce en büyük sürtünme. Sonra sıradaki.</h2><p>Bir sorunu çözüyor, kazancı ölçüyor, işe yaradığını birlikte gördükten sonra bir sonrakine geçiyoruz. Devam edip etmemek her adımda sizin kararınız.</p></div>
 <div class="grid g4 steps">{steps}</div><a class="ok" href="hizmetler.html">Hizmetlerin ayrıntısı →</a></div></section>
 <section class="dark" id="veri"><div class="wrap veri-ozet v-hibrit"><div class="head" style="margin-bottom:0"><h2>Verinizin nerede işleneceğine siz karar verirsiniz.</h2><p>Bulut, hibrit ya da tamamen kendi sunucunuzda. Hangi işin yerel modelde ne kadar doğru çalıştığını kurulumdan önce sizin verinizle test ederiz.</p><a class="ok" href="hizmetler.html#veri">Üç seçeneği karşılaştırın →</a></div>{vsvg}</div></section>
-<section id="ekip"><div class="wrap"><div class="report"><div><h2>Bir kurucu, on bir yapay zekâ ajanı.</h2><p>Sürecinizi yerinde dinleyen de sistemi kuran da Buğra Günay. Araştırma, geliştirme, test ve raporlamada görev alan ajanları o yönetiyor, son onayı o veriyor.</p><a class="ok" href="ekip.html">Ekibi tanıyın →</a></div>
-<div class="sheet"><div class="row"><b>Keşif</b><span>süreç, sektör, ölçüm</span></div><div class="row"><b>Geliştirme</b><span>tasarım, bağlantı, belge</span></div><div class="row"><b>Güvence</b><span>test, veri güvenliği</span></div><div class="row"><b>Takip</b><span>izleme, raporlama</span></div></div></div></div></section>
+<section id="ekip" class="ekip-ev"><div class="wrap"><div class="ekip-ozet"><img src="img/ajan/hepsi.webp?v={V}" alt="Özdevin’in on bir yapay zekâ ajanı" width="1400" height="600" loading="lazy"><div><h2>Bir kurucu, on bir yapay zekâ ajanı</h2><p>Sürecinizi yerinde dinleyen de sistemi kuran da Buğra Günay. Pusula işi böler, Terazi saati tartar, Örs kırılacak yeri arar. Son onayı Buğra verir.</p><a class="btn" href="ekip.html">Ekiple tanışın</a></div></div></div></section>
 ''',ld(ORG))
 
 # ---------------- hizmetler
@@ -114,22 +113,23 @@ sayfa('5n1k.html','5N1K: Ne, nerede, ne zaman, nasıl, neden, kim? · Özdevin',
 ''',ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in SSS]}))
 
 # ---------------- ekip
-IK={'koordinator':'M16 27h12M22 21v12','surec':'M15 31c5 0 4-9 14-8M15 31l0 0','sektor':'M26 30l4 4M16 25a5.500 5.500 0 1 0 11 0a5.500 5.500 0 1 0-11 0','olcum':'M16 33v-5M22 33v-11M28 33v-8','mimar':'M15 33l7-13 7 13M18 28h8','entegrasyon':'M14 27h6M24 27h6M20 23v8M24 23v8','belge':'M17 21h10M17 27h10M17 33h6','test':'M15 27l5 5 9-10','guvenlik':'M22 20l7 3v4c0 4-3 6-7 8-4-2-7-4-7-8v-4z','nobet':'M14 27c4-6 12-6 16 0-4 6-12 6-16 0M22 27h.01','rapor':'M16 33l2-5 9-9 3 3-9 9z'}
-def av(i):return f'<svg viewBox="0 0 44 52" aria-hidden="true"><g style="stroke:var(--n,#2cc5bd);fill:var(--n,#2cc5bd)"><path d="M13 5h18" stroke-width="2.400"/><circle cx="13" cy="5" r="3.600" stroke="none"/><circle cx="31" cy="5" r="3.600" stroke="none"/></g><circle cx="22" cy="31" r="17" fill="none" style="stroke:var(--h,#fff)" stroke-width="4.500"/><path d="{IK[i]}" transform="translate(0 4)" fill="none" style="stroke:var(--n,#7fe6e0)" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-def dg(a,c=''):return f'<button type="button" class="dugum {c}" data-id="{a[0]}" aria-pressed="false">{av(a[0])}<span><b>{E(a[2])}</b><small>Yapay zekâ ajanı</small></span></button>'
-bir=''.join(f'<div class="birim"><h2>{b}</h2>{"".join(dg(a) for a in AJAN if a[1]==b)}</div>' for b in ('Keşif','Geliştirme','Güvence','Takip'))
-def dt(a):return f'<article data-id="{a[0]}"><div><h2>{E(a[2])}</h2><p class="cumle" style="margin-bottom:0">{E(a[3])}</p><span class="rozet">Yapay zekâ ajanı{" · "+a[1] if a[1] else ""}</span></div><div><h3 style="margin-top:0">Yetkinlikler</h3><ul>{li(a[4])}</ul><dl class="olcu"><dt>Alır</dt><dd>{E(a[5])}</dd><dt>Verir</dt><dd>{E(a[6])}</dd><dt>Sınırı</dt><dd>{E(a[7])}</dd></dl></div></article>'
+def dg(a,c=''):return f'<button type="button" class="dugum {c}" data-id="{a[0]}" style="--r:{BIRIM[a[1]][1]}" aria-pressed="false"><img src="img/ajan/{a[0]}.webp?v={V}" alt="" width="560" height="640" loading="lazy"><span><b>{E(a[2])}</b><small>{E(a[3])}</small></span></button>'
+bir=''.join(f'<div class="birim" style="--r:{BIRIM[b][1]}"><h2>{b}</h2>{"".join(dg(a) for a in AJAN if a[1]==b)}</div>' for b in ('Keşif','Geliştirme','Güvence','Takip'))
+def dt(a):
+    b,r=BIRIM[a[1]]
+    return f'''<article data-id="{a[0]}" style="--r:{r}"><div class="poz"><img src="img/ajan/{a[0]}.webp?v={V}" alt="{E(a[2])}, {E(a[3])}: yapay zekâ ajanı karakteri" width="560" height="640" loading="lazy"></div><div class="kunye"><p class="rozet">Yapay zekâ ajanı · {b}</p><h2>{E(a[2])}</h2><p class="gorev">{E(a[3])}</p><blockquote>{E(a[4])}</blockquote><p>{E(a[5])}</p><ul class="yet">{"".join(f"<li><b>{E(x)}</b><span>{E(y)}</span></li>" for x,y in a[6])}</ul><div class="is"><div><small>Önüne gelen</small><p>{E(a[7])}</p></div><i aria-hidden="true">→</i><div><small>Elinden çıkan</small><p>{E(a[8])}</p></div></div><p class="sinir"><b>Kırmızı çizgisi:</b> {E(a[9])}</p></div></article>'''
 A='https://apps.apple.com/us/developer/bugra-gunay/id1540057343';P='https://play.google.com/store/apps/details?id=com.ikimizinnotu.app'
 def dl(u,t,g):return f'<a href="{u}" target="_blank" rel="noopener" data-goatcounter-click="{g}">{t}</a>'
-kur=f'''<article data-id="kurucu" class="person" style="display:grid"><div><h2>Buğra Günay</h2><p class="role">Kurucu · Süreç analizi ve otomasyon</p><p class="lead2">11 yıl rapor denetledi. Şimdi sürecinizi ölçüyor.</p><a class="li" data-goatcounter-click="linkedin-bugra" href="https://www.linkedin.com/in/bgunay/" target="_blank" rel="noopener">LinkedIn →</a></div><div style="color:var(--ink-2)"><p>Lisanslı gayrimenkul değerleme uzmanı ve denetçi olarak imza attığı 3.500'den fazla değerleme raporunda sorduğu soru aynıydı: <em>Bu sonucun kanıtı var mı?</em> İşletmenizde de aynı soruyla başlar.</p><p>2019'dan beri kendi yazılım ürünlerini kuruyor: {dl(A,"App Store","link-appstore")} ve {dl(P,"Google Play","link-googleplay")}'de yayında olan mobil uygulamalar, toplumsal stres endeksi {dl("https://thehumanindex.org","The Human Index","link-humanindex")} ve yakın mesai arkadaşlarıyla geliştirdiği İK analitiği platformu {dl("https://normsignal.com","NormSignal","link-normsignal")}. Uygulamalarının tanıtım içeriklerini kendi kurduğu yapay zekâ destekli otomasyon sistemiyle üretiyor ve otomatik olarak yayınlıyor. Size önerdiği yöntemi önce kendi işinde denedi.</p></div></article>'''
-sayfa('ekip.html','Ekip: bir kurucu, on bir yapay zekâ ajanı · Özdevin','Özdevin ekibi: kurucu Buğra Günay ve keşif, geliştirme, güvence ve takip birimlerinde görev alan on bir yapay zekâ ajanı. Görevleri, yetkinlikleri ve sınırları.',f'''
-<section class="sayfa" style="padding-bottom:36px"><div class="wrap"><h1>Bir kurucu, on bir yapay zekâ ajanı</h1><p>Kararı ve sorumluluğu bir insan taşır. Tekrar eden işi ajanlar yapar. Size önerdiğimiz düzenin kendisiyiz.</p></div></section>
-<section class="ekip"><div class="wrap">
+kur=f'''<div class="card person kurucu-bio"><div><img src="img/bugra-gunay.jpg" alt="Buğra Günay" width="120" height="120"><h2>Buğra Günay</h2><p class="role">Kurucu · Süreç analizi ve otomasyon</p><p class="lead2">11 yıl rapor denetledi. Şimdi sürecinizi ölçüyor.</p><a class="li" data-goatcounter-click="linkedin-bugra" href="https://www.linkedin.com/in/bgunay/" target="_blank" rel="noopener">LinkedIn →</a></div><div style="color:var(--ink-2)"><p>Lisanslı gayrimenkul değerleme uzmanı ve denetçi olarak imza attığı 3.500'den fazla değerleme raporunda sorduğu soru aynıydı: <em>Bu sonucun kanıtı var mı?</em> İşletmenizde de aynı soruyla başlar.</p><p>2019'dan beri kendi yazılım ürünlerini kuruyor: {dl(A,"App Store","link-appstore")} ve {dl(P,"Google Play","link-googleplay")}'de yayında olan mobil uygulamalar, toplumsal stres endeksi {dl("https://thehumanindex.org","The Human Index","link-humanindex")} ve yakın mesai arkadaşlarıyla geliştirdiği İK analitiği platformu {dl("https://normsignal.com","NormSignal","link-normsignal")}. Uygulamalarının tanıtım içeriklerini kendi kurduğu yapay zekâ destekli otomasyon sistemiyle üretiyor ve otomatik olarak yayınlıyor. Size önerdiği yöntemi önce kendi işinde denedi.</p></div></div>'''
+sayfa('ekip.html','Ekip: bir kurucu, on bir yapay zekâ ajanı · Özdevin','Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener ve Kalem: kurucu Buğra Günay’ın yönettiği on bir yapay zekâ ajanı. Görevleri, yetkinlikleri ve sınırları.',f'''
+<section class="kadro-ust"><div class="wrap"><h1>Bir kurucu, on bir yapay zekâ ajanı</h1><p>Hiç uyumazlar, kahve molası istemezler, son sözü de söylemezler. Son söz Buğra’nın.</p></div>
+<div class="kadro" {" ".join(f'data-{a[0]}="{E(a[2])} · {E(a[3])}"' for a in AJAN)}><img class="yedek" src="img/ajan/hepsi.webp?v={V}" alt="On bir yapay zekâ ajanı bir arada" width="1400" height="600"><canvas aria-hidden="true"></canvas><span class="ad" hidden></span></div></section>
+<section class="tanit"><div class="wrap"><div class="secici" role="group" aria-label="Ajan seçin">{"".join(f'<button type="button" data-id="{a[0]}" style="--r:{BIRIM[a[1]][1]}" aria-pressed="false">{E(a[2])}</button>' for a in AJAN)}</div><div class="ajan-detay" aria-live="polite">{"".join(dt(a) for a in AJAN)}</div></div></section>
+<section class="ekip"><div class="wrap"><div class="head"><h2>Kim kime bağlı?</h2></div>
 <div class="devir"><button type="button" class="btn" id="oynat">Akışı oynat</button><p aria-live="polite">Bir teklif otomasyonu talebi ekipte nasıl dolaşır?</p></div>
-<div class="sema"><button type="button" class="dugum kurucu" data-id="kurucu" aria-pressed="true"><img src="img/bugra-gunay.jpg" alt="" width="64" height="64"><span><b>Buğra Günay</b><small>Kurucu · hedef, karar, onay</small></span></button><div class="hat"></div>{dg(AJAN[0],"ust")}<div class="hat"></div><div class="birimler">{bir}</div></div>
-<div class="panel ajan-detay">{kur}{"".join(dt(a) for a in AJAN)}</div>
+<div class="sema"><a class="dugum kurucu" data-id="kurucu" href="#bugra"><img src="img/bugra-gunay.jpg" alt="" width="64" height="64"><span><b>Buğra Günay</b><small>Kurucu · hedef, karar, onay</small></span></a><div class="hat"></div>{dg(AJAN[0],"ust")}<div class="hat"></div><div class="birimler">{bir}</div></div>
 </div></section>
-<section><div class="wrap"><div class="head" style="margin-bottom:0"><h2>Ajanlar neyi yapmaz?</h2><p>Müşteriye tek başına söz vermez, onaysız canlı sisteme dokunmaz, emin olmadığı yeri insana sorar.</p></div></div></section>
+<section id="bugra"><div class="wrap"><div class="head"><h2>Kararı veren insan</h2><p>Ajanlar müşteriye tek başına söz vermez, onaysız canlı sisteme dokunmaz, emin olmadığı yeri insana sorar. O insan bu:</p></div>{kur}</div></section>
 <script type="application/json" id="akis">{json.dumps(AKIS,ensure_ascii=False)}</script>
 ''',ld({"@context":"https://schema.org","@type":"AboutPage","name":"Özdevin ekibi","url":U+"ekip.html","about":{"@id":U+"#org"}}))
 
@@ -164,7 +164,7 @@ open(R+'/llms.txt','w').write(l[:i]+f'''## Sayfalar
 - [Hizmetler]({U}hizmetler.html): Dört hizmet, kurulan çözümler, bulut / hibrit / yerel veri seçenekleri.
 - [Departmanlar]({U}departmanlar.html): Dokuz ortak departman, sık yaşanan sorunlar, kurulabilecek çözümler, sektöre göre öncelikler.
 - [5N1K]({U}5n1k.html): Altı soruda Özdevin ve sık sorulan sorular.
-- [Ekip]({U}ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanının görevleri, yetkinlikleri, sınırları.
+- [Ekip]({U}ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri, yetkinlikleri, sınırları.
 - [Özdevin ne demek?]({U}ozdevin.html): İsmin ve logonun anlamı, ilkeler.
 - [İletişim]({U}iletisim.html)
 

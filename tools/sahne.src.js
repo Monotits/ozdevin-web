@@ -18,12 +18,12 @@ const FLOWS = [
   ['satis', 'uretim'], ['satis', 'satinalma'], ['satinalma', 'muhasebe'], ['uretim', 'kalite'], ['kalite', 'depo'],
   ['depo', 'disticaret'], ['disticaret', 'muhasebe'], ['muhasebe', 'yonetim'], ['ik', 'yonetim'], ['yonetim', 'satis'],
 ];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ease = (a, b, dt, k = 6) => a + (b - a) * (1 - Math.exp(-k * dt));
+export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const ease = (a, b, dt, k = 6) => a + (b - a) * (1 - Math.exp(-k * dt));
 
-function mat(color, o = {}) { return new MeshStandardMaterial({ color, roughness: .62, metalness: .04, ...o }); }
-function mesh(geo, m, x = 0, y = 0, z = 0) { const k = new Mesh(geo, m); k.position.set(x, y, z); k.castShadow = true; k.receiveShadow = true; return k; }
-const box = (w, h, d, m, x, y, z, r = .06) => mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), m, x, y + h / 2, z);
+export function mat(color, o = {}) { return new MeshStandardMaterial({ color, roughness: .62, metalness: .04, ...o }); }
+export function mesh(geo, m, x = 0, y = 0, z = 0) { const k = new Mesh(geo, m); k.position.set(x, y, z); k.castShadow = true; k.receiveShadow = true; return k; }
+export const box = (w, h, d, m, x, y, z, r = .06) => mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), m, x, y + h / 2, z);
 
 // Her departman için küçük bir maket. anim(t) dönen parçaları döndürür.
 function model(id, M) {
@@ -69,9 +69,9 @@ function lights(scene, size, shadow = true) {
   scene.add(new HemisphereLight(0xdfe9ff, 0x1a2f5c, 1.9)); const s = new DirectionalLight(0xffffff, 2.5); s.position.set(-6, 13, 7); s.castShadow = shadow;
   s.shadow.mapSize.set(1024, 1024); Object.assign(s.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 1, far: 40 }); s.shadow.bias = -.0006; s.shadow.normalBias = .03; scene.add(s);
 }
-function stage(canvas, cam, scene, fit, tick) {
-  const r = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap;
+export function stage(canvas, cam, scene, fit, tick, init) {
+  const r = new WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: !!window.__portre, powerPreference: 'low-power' });
+  r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap; if (init) init(r);
   let on = false, last = 0, raf = 0;
   const draw = dt => { tick(dt); r.render(scene, cam); };
   // Yavaş cihazda kaliteyi kademeli düşür: önce çözünürlük, sonra gölge, en son çözünürlük tekrar.
@@ -82,7 +82,7 @@ function stage(canvas, cam, scene, fit, tick) {
   const size = () => { const w = canvas.parentElement.clientWidth, h = canvas.parentElement.clientHeight; if (!w || !h) return; r.setSize(w, h, false); fit(w, h); draw(0); };
   let vis = false; new IntersectionObserver(e => { vis = e[0].isIntersecting; run(vis); }).observe(canvas);
   document.addEventListener('visibilitychange', () => run(vis)); new ResizeObserver(size).observe(canvas.parentElement); size();
-  return { draw, level: () => level, stop: () => run(false), still: () => { if (reduce) { for (let i = 0; i < 90; i++) tick(1 / 30); draw(0); } } };
+  return { draw, tick, canvas, level: () => level, stop: () => run(false), still: () => { if (reduce) { for (let i = 0; i < 90; i++) tick(1 / 30); draw(0); } } };
 }
 
 export function sirketHaritasi(root, { onSelect } = {}) {

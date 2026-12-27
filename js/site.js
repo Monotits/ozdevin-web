@@ -50,10 +50,14 @@ if(kup){
 }
 
 /* ---- ekip ---- */
-var sema=$('.sema');
-if(sema){
-  var dg=$$('.dugum',sema),det=$$('.ajan-detay article'),sec2=function(id,kaydir){dg.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.id===id))});det.forEach(function(a){a.hidden=a.dataset.id!==id});if(kaydir)$('.ajan-detay').scrollIntoView({behavior:az?'auto':'smooth',block:'nearest'})};
-  dg.forEach(function(b){b.addEventListener('click',function(){dur();sec2(b.dataset.id,true)})});sec2('kurucu');
+var kd=$('.kadro');
+if(kd){
+  var dg=$$('.dugum'),sc=$$('.secici button'),det=$$('.ajan-detay article'),kapi=null,ids=det.map(function(a){return a.dataset.id}),secA='';
+  var sec2=function(id,kaydir){secA=id;dg.forEach(function(b){if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.id===id))});sc.forEach(function(b){var o=b.dataset.id===id;b.setAttribute('aria-pressed',String(o));if(o&&kaydir!==undefined)b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2,behavior:az?'auto':'smooth'})});det.forEach(function(a){a.hidden=a.dataset.id!==id});if(kapi)kapi.select(id);if(kaydir!==undefined)history.replaceState(null,'','#'+id);if(kaydir)$('.tanit').scrollIntoView({behavior:az?'auto':'smooth',block:'start'})};
+  dg.forEach(function(b){if(b.tagName==='BUTTON')b.addEventListener('click',function(){dur();sec2(b.dataset.id,true)})});
+  sc.forEach(function(b){b.addEventListener('click',function(){sec2(b.dataset.id,false);say('ajan-'+b.dataset.id,'Ajan: '+b.textContent)})});
+  var hh=location.hash.slice(1);sec2(ids.indexOf(hh)<0?'koordinator':hh);(function(b){if(b)b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2})($('.secici [aria-pressed=true]'));
+  import('./sahne.js?v='+window.OZV).then(function(s){kapi=s.kadro(kd,{onSelect:function(id){sec2(id,true);say('ajan-'+id,'Ajan: '+id)}});window.__sahne=kapi;kd.classList.add('canli');kapi.select(secA)}).catch(function(){});
   var ak=JSON.parse($('#akis').textContent),oy=$('#oynat'),yz=$('.devir p'),z=null,bosta=yz.textContent;
   function dur(){clearTimeout(z);z=null;dg.forEach(function(b){b.classList.remove('isler')});oy.textContent='Akışı oynat';yz.textContent=bosta}
   function adim(i){dg.forEach(function(b){b.classList.toggle('isler',i<ak.length&&b.dataset.id===ak[i][0])});if(i>=ak.length){dur();return}yz.textContent=(i+1)+'/'+ak.length+'  '+ak[i][1];z=setTimeout(function(){adim(i+1)},2300)}
