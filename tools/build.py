@@ -5,7 +5,7 @@ from html import escape as E
 T=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(T)
 import sys;sys.path.insert(0,T);sys.dont_write_bytecode=True
 from icerik import *
-V='17';U='https://ozdevin.com.tr/'
+V='18';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Departmanlar'),('5n1k.html','5N1K'),('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -68,8 +68,11 @@ vsvg='''<svg viewBox="0 0 520 330" role="img" aria-label="Verinin şirket içind
 <g class="bulut"><path d="M388 122a26 26 0 0 1 2-52 38 38 0 0 1 72-6 29 29 0 0 1 4 58z" fill="#f1f5fb"/><text x="428" y="148" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-size="14">Bulut modeli</text></g>'''+''.join(f'<rect class="vp {k}" x="-9" y="-6" width="18" height="12" rx="3" fill="#2cc5bd"/>' for k in ('i','i','i','d','d','d'))+'</svg>'
 
 DD={d[0]:d for d in DEPT}
+assert all(set(SD[x[0]])==set(DD) for x in SEKTOR)
+def sd(x,k):
+    c,p,z,o=SD[x[0]][k];return (k,DD[k][1],c,p,z,o)
 def kagit(x):
-    dep=[DD[k] for k in x[2]]
+    dep=[sd(x,k) for k in x[2]]
     harita9="".join(f'<span class="{"o" if d[0] in x[2] else ""}">{KISA[d[0]]}</span>' for d in (DD[k] for k in ("satis","uretim","disticaret","satinalma","yonetim","depo","muhasebe","ik","kalite")))
     return f'''<article class="kagit" data-s="{x[0]}"><span class="damga">Örnek</span><header><b>Sektör analiz raporu</b><span>{E(x[1])}</span></header><p>{E(x[3])}</p><h3>Önce bakılacak üç departman</h3><div class="kg"><div class="h9" aria-hidden="true">{harita9}</div><dl>{"".join(f"<dt>{E(d[1])}</dt><dd>{E(d[2])}</dd>" for d in dep)}</dl></div><div class="iki2"><div><h3>Kurulabilecek</h3><p>{E(dep[0][4][0])}.</p></div><div><h3>Ölçülecek</h3><p>{E(dep[0][5])}</p></div></div><div class="bos"><i></i><i></i><i></i><span>Firmanıza özel bölüm, yazdıklarınıza göre doldurulur.</span></div></article>'''
 # ---------------- ana sayfa
@@ -109,12 +112,13 @@ sayfa('hizmetler.html','Hizmetler · Özdevin','Ücretsiz sektör analizi, iki h
 ''',ld({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n+1,"item":{"@type":"Service","name":h[1],"description":h[3],"provider":{"@id":U+"#org"},"areaServed":"İzmir","url":U+"hizmetler.html#"+h[0]}} for n,h in enumerate(HIZMET)]}))
 
 # ---------------- departmanlar
-pan=''.join(f'<article data-id="{i}"><h2>{E(a)}</h2><p class="cumle">{E(c)}</p><h3>Nerede takılıyor?</h3><dl>{"".join(f"<dt>{E(x)}</dt><dd>{E(y)}</dd>" for x,y in s)}</dl><h3>Ne kurulabilir?</h3><ul>{li(z)}</ul><p class="olcu"><b>Neyi ölçeriz:</b> {E(o)}</p></article>' for i,a,c,s,z,o in DEPT)
+pan=''.join(f'<article data-id="{i}"><p class="sk"></p><h2>{E(a)}</h2><p class="cumle">{E(c)}</p><h3>Nerede takılıyor?</h3><dl>{"".join(f"<dt>{E(x)}</dt><dd>{E(y)}</dd>" for x,y in s)}</dl><h3>Ne kurulabilir?</h3><ul>{li(z)}</ul><p class="olcu"><b>Neyi ölçeriz:</b> {E(o)}</p></article>' for i,a,c,s,z,o in DEPT)
 ad={d[0]:d[1] for d in DEPT}
-cip='<button type="button" aria-pressed="true">Hepsinde ortak</button>'+''.join(f'<button type="button" aria-pressed="false" data-odak="{",".join(o)}" data-neden="{E(n+" Önce şuralara bakarız: "+", ".join(ad[k] for k in o)+".")}">{E(a)}</button>' for i,a,o,n in SEKTOR)
+cip='<button type="button" aria-pressed="true">Hepsinde ortak</button>'+''.join(f'<button type="button" aria-pressed="false" data-s="{i}" data-odak="{",".join(o)}" data-neden="{E(n+" Önce şuralara bakarız: "+", ".join(ad[k] for k in o)+".")}">{E(a)}</button>' for i,a,o,n in SEKTOR)
 sayfa('departmanlar.html','Departmanlar ve sorunları · Özdevin','Sanayi işletmelerinin ortak dokuz departmanı, her birinin sık yaşadığı süreç sorunları ve kurulabilecek yapay zekâ çözümleri. Etkileşimli 3D harita.',f'''
-<section class="sayfa" style="padding:44px 0 24px"><div class="wrap"><h1>Sektör değişir, departmanlar aynı kalır.</h1><p>Odaklandığımız dört sektörün ortak haritası. Bir departmana dokunun, nerede takıldığını görün.</p></div></section>
+<section class="sayfa" style="padding:44px 0 24px"><div class="wrap"><h1>Sektör değişir, departmanlar aynı kalır.</h1><p>Takıldıkları yer ise sektöre göre değişir. Sektörünüzü seçin, bir departmana dokunun.</p></div></section>
 <section class="kesif" data-harita="tam"><div class="wrap"><div><div class="cipler" role="group" aria-label="Sektör">{cip}</div><p class="neden" aria-live="polite">Bu dokuz birim, dört sektördeki işletmelerin ortak kümesi. Sektör seçin, önce nereye baktığımızı görün.</p>{harita()}{ANAHTAR}</div><div class="panel">{pan}</div></div></section>
+<script type="application/json" id="sd">{json.dumps(SD,ensure_ascii=False,separators=(",",":"))}</script>
 ''')
 
 # ---------------- 5N1K
@@ -164,7 +168,7 @@ sayfa('ozdevin.html','Özdevin ne demek? · Özdevin','Özdevin adı “öz” (
 
 # ---------------- iletişim
 opt=''.join(f'<option value="{x[0]}">{E(x[1])}</option>' for x in SEKTOR)
-hazir={x[0]:[DD[k][3][0][0] for k in x[2]]+[DD[x[2][0]][3][1][0]] for x in SEKTOR};hazir['diger']=['Rapor bir gün alıyor','Teklif günlerce bekliyor','Aynı veri beş belgede','İş takibi elden']
+hazir={x[0]:[SD[x[0]][k][1][0][0] for k in x[2]]+[SD[x[0]][x[2][0]][1][1][0]] for x in SEKTOR};hazir['diger']=['Rapor bir gün alıyor','Teklif günlerce bekliyor','Aynı veri beş belgede','İş takibi elden']
 sayfa('iletisim.html','İletişim · Özdevin','Ücretsiz ilk görüşme ve firmanıza özel sektör analiz raporu için Özdevin’e yazın. İzmir ve çevresi. info@ozdevin.com.tr',f'''
 <section class="dark ilet"><div class="wrap"><div class="ust"><h1>En çok vakit kaybettiren işi anlatın.</h1></div>
 <div class="yan"><ol class="iz acik"><li><b>Yazarsınız.</b> Birkaç cümle yeter.</li><li><b>Rapor gelir.</b> İlk dönüşümüzde, firmanıza özel sektör analiz raporu. Ücretsiz.</li><li><b>Görüşürüz.</b> İlk görüşme bir saat sürer, o da ücretsiz.</li></ol>

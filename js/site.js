@@ -24,8 +24,14 @@ if(hk){
   };
   if(tip==='tam'){
     var ilk=location.hash.slice(1);if(!$('.panel article[data-id="'+ilk+'"]'))ilk='satis';
-    var cip=$$('.cipler button',kutu),ned=$('.neden',kutu),varsayilan=ned.textContent,odak=[];
-    cip.forEach(function(b){b.addEventListener('click',function(){bas(cip,b);odak=b.dataset.odak?b.dataset.odak.split(','):[];ned.textContent=b.dataset.neden||varsayilan;if(api)api.focus(odak);if(odak.length)sec(odak[0])})});
+    var cip=$$('.cipler button',kutu),ned=$('.neden',kutu),varsayilan=ned.textContent,odak=[],SD=JSON.parse($('#sd').textContent);
+    /* Kartı seçili sektörün metniyle doldurur; ortak metin ilk hâlinden geri gelir. */
+    var ark=$$('.panel article',kutu),ortak=ark.map(function(a){return a.innerHTML});
+    var el=function(t,x){var e=document.createElement(t);e.textContent=x;return e};
+    var doldur=function(s,ad){ark.forEach(function(a,i){a.innerHTML=ortak[i];if(!s)return;var v=SD[s][a.dataset.id];$('.sk',a).textContent=ad;$('.cumle',a).textContent=v[0];
+      var dl=$('dl',a);dl.replaceChildren();v[1].forEach(function(p){dl.append(el('dt',p[0]),el('dd',p[1]))});
+      var ul=$('ul',a);ul.replaceChildren();v[2].forEach(function(z){ul.append(el('li',z))});$('.olcu',a).lastChild.textContent=' '+v[3]})};
+    cip.forEach(function(b){b.addEventListener('click',function(){bas(cip,b);odak=b.dataset.odak?b.dataset.odak.split(','):[];ned.textContent=b.dataset.neden||varsayilan;doldur(b.dataset.s,b.textContent);if(api)api.focus(odak);if(odak.length)sec(odak[0])})});
     sec(ilk);addEventListener('hashchange',function(){var h=location.hash.slice(1);if($('.panel article[data-id="'+h+'"]'))sec(h)});
   }
   $$('.et',hk).forEach(function(l){l.addEventListener('click',function(e){if(tip==='tam'&&!api){e.preventDefault();sec(l.dataset.dept,true)}})});
