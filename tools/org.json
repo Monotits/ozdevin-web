@@ -9,7 +9,7 @@
    "url": "https://ozdevin.com.tr/",
    "logo": "https://ozdevin.com.tr/img/logo-512.png",
    "image": "https://ozdevin.com.tr/img/og.png?v=4",
-   "description": "İzmir ve çevresindeki sanayi işletmelerinde zaman kaybettiren süreçleri yerinde inceleyen, yapay zekâ ile otomatikleştiren ve kazancı ölçerek raporlayan yapay zekâ ve otomasyon firması.",
+   "description": "İzmir ve çevresindeki sanayi işletmelerinde tekrar eden işleri yapay zekâ ile otomatikleştiren, hataları azaltan ve işletme verisinde gizli kalan örüntüleri arayıp raporlayan firma.",
    "email": "info@ozdevin.com.tr",
    "address": {
     "@type": "PostalAddress",
@@ -36,7 +36,9 @@
     "İş akışı otomasyonu",
     "Yerel dil modelleri",
     "KVKK uyumlu yapay zekâ",
-    "ERP entegrasyonu"
+    "ERP entegrasyonu",
+    "Veri analizi",
+    "Örüntü tespiti"
    ],
    "founder": [
     {
@@ -51,24 +53,32 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Keşif ve süreç raporu",
-       "description": "İki haftalık yerinde inceleme; hangi işe haftada kaç saat gittiği ve otomasyon potansiyeli."
+       "name": "Sektör analiz raporu",
+       "description": "İlk başvuruda, firmaya göre hazırlanmış ücretsiz rapor."
       }
      },
      {
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Yapay zekâ otomasyon kurulumu",
-       "description": "En çok değer çıkaran süreçlerin ERP, e-posta ve dosyalara bağlanarak otomatikleştirilmesi."
+       "name": "Keşif: süreç ve veri",
+       "description": "İki haftalık yerinde inceleme; saat ve hata ölçümü, geçmiş kayıtlarda örüntü taraması."
       }
      },
      {
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Bakım ve büyütme",
-       "description": "Kurulan sistemlerin aylık izlenmesi, iyileştirilmesi ve yeni süreçlerle büyütülmesi."
+       "name": "Otomasyon geliştirme",
+       "description": "Çözümün ERP, e-posta ve dosyalara bağlanarak kurulması, önce ve sonra ölçümü."
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "İzleme ve yol haritası",
+       "description": "Aylık izleme, biriken kayıtta örüntü taraması, bulguya dayalı sıradaki adım."
       }
      }
     ]

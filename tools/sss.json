@@ -1,7 +1,11 @@
 [
  [
   "Özdevin ne yapar?",
-  "İşletmenin süreçlerini yerinde inceler, en çok zaman kaybettiren işleri ölçer ve bunları yapay zekâ ile otomatikleştirir. Özdevin önce en büyük sürtünme noktasını bulur, ona özel çözümü geliştirip kazancı ölçer; işe yaradıysa şirketteki bir sonraki soruna geçer."
+  "İşletmenin süreçlerini yerinde inceler, en çok zaman kaybettiren ve hata üreten işleri ölçer, bunları yapay zekâ ile otomatikleştirir. Kurulan sistemin kaydında ve işletmenin geçmiş verisinde gizli kalan örüntüleri arar, gördüğünü dayandığı kayıtlarla raporlar. Sıradaki adım bu bulgularla seçilir."
+ ],
+ [
+  "Yıllardır biriken ERP verimiz var. Otomasyon kurmadan önce veriye bakabilir misiniz?",
+  "Evet. Keşif adımında kayıtlarınızı yalnızca okuyarak tarar, tekrar eden gecikmeyi, sapmayı ve birlikte görülen olayları ararız. Gördüğümüzü dayandığı kayıtlarla gösteririz. Anlamlı bir düzen çıkmazsa ya da kayıt yetersizse bunu da açıkça yazarız."
  ],
  [
   "Verilerimiz şirket dışına çıkmak zorunda mı?",
@@ -9,7 +13,7 @@
  ],
  [
   "Hangi işler yapay zekâ ile otomatikleştirilebilir?",
-  "Teklif hazırlama, şartname özetleme, satın alma ve tedarikçi takibi, fatura ve irsaliye eşleştirme, ihracat evrakı, aylık raporlama ve ekipler arası iş takibi otomasyona en uygun işlerdir."
+  "Teklif hazırlama, şartname özetleme, satın alma ve tedarikçi takibi, fatura ve irsaliye eşleştirme, ihracat evrakı, aylık raporlama ve ekipler arası iş takibi otomasyona en uygun işlerdir. Aynı kayıtlar, gecikmenin ve hatanın nerede toplandığını görmek için de taranabilir."
  ],
  [
   "Mevcut ERP sistemimizi değiştirmemiz gerekir mi?",
@@ -21,7 +25,7 @@
  ],
  [
   "Çalışmaya nasıl başlıyoruz?",
-  "İlk başvurunuza, firmanıza göre hazırlanmış ücretsiz sektör analiz raporuyla dönüyoruz. Ardından iki haftalık, sabit fiyatlı çalışmayla en büyük sürtünme noktasını tespit edip çözüme başlıyoruz."
+  "İlk başvurunuza, firmanıza göre hazırlanmış ücretsiz sektör analiz raporuyla dönüyoruz. Ardından iki haftalık, sabit fiyatlı keşifle en büyük sürtünme noktasını buluyor, verinizde gizli kalan örüntüleri arıyor ve çözüme oradan başlıyoruz."
  ],
  [
   "Hazır bir yazılım paketi mi satıyorsunuz?",

@@ -388,3 +388,20 @@ footer nav a[aria-current=page]:not(.btn){box-shadow:none!important;color:#fff}
 @media (max-width:560px){.iz-maket i{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:14px;border-width:2px}.h9 span{aspect-ratio:1.7}}
 .yetki li b{color:var(--ink);font-weight:600;display:block}
 .panel .sk{font-size:14px;font-weight:600;color:var(--accent-t);margin-bottom:6px}.panel .sk:empty{display:none}
+
+/* ---- tek kapı: yürüt, gör, yön ver ---- */
+#dongu{padding-bottom:64px}
+.dg{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}
+.dg li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px 26px}
+.dg svg{display:block;width:100%;max-width:280px;margin:0 auto 14px}
+.dg h3{font-size:24px;margin-bottom:6px}.dg p{color:var(--ink-2);font-size:16.5px}.dg span{display:block;margin-top:12px;font-weight:600;font-size:15px;color:var(--accent-t)}
+.dg li:not(:last-child):after{content:"";position:absolute;right:-30px;top:50%;width:14px;height:14px;border:solid var(--accent-t);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.akan{animation:akan 6s linear infinite}@keyframes akan{0%{transform:translateX(-6px);opacity:0}8%{opacity:1}92%{opacity:1}to{transform:translateX(232px);opacity:0}}
+.geri{position:relative;height:58px;margin:0 16.6%;text-align:center}
+.geri i{position:absolute;inset:0 0 16px;border:2px dashed #8fb9b8;border-top:0;border-radius:0 0 16px 16px}
+.geri i:before{content:"";position:absolute;left:-7px;top:2px;width:10px;height:10px;border:solid var(--accent-t);border-width:3px 0 0 3px;transform:rotate(45deg)}
+.geri b{position:relative;top:28px;background:var(--bg);padding:0 14px;font-weight:600;font-size:15.5px}
+@media (max-width:900px){.dg{grid-template-columns:minmax(0,1fr);gap:36px}.dg li:not(:last-child):after{right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%) rotate(135deg)}.geri{height:auto;margin:20px 0 0}.geri i{display:none}.geri b{position:static;padding:0;background:none}}
+@media (prefers-reduced-motion:reduce){.akan{animation:none}.akan:nth-of-type(3){transform:translateX(60px)}.akan:nth-of-type(4){transform:translateX(190px)}}
+.panel .ara{color:var(--ink);background:#e9f7f6;border-radius:10px;padding:12px 14px;font-size:16.5px;line-height:1.45}
+.kagit .vara{margin-top:14px;color:var(--ink)!important}.kagit .vara b{display:block;font:600 15px/1.3 "Outfit",sans-serif;margin-bottom:4px}
