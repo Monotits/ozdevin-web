@@ -65,7 +65,7 @@ function symbol(mr, mt, R, r) {
   g.add(mesh(new SphereGeometry(dot, 28, 20), mt, -d, y, 0), mesh(new SphereGeometry(dot, 28, 20), mt, d, y, 0));
   const l = mesh(new CylinderGeometry(dot * .36, dot * .36, d * 2, 14), mt, 0, y, 0); l.rotation.z = Math.PI / 2; g.add(l); return g;
 }
-function lights(scene, size, shadow = true) {
+export function lights(scene, size, shadow = true) {
   scene.add(new HemisphereLight(0xdfe9ff, 0x1a2f5c, 1.9)); const s = new DirectionalLight(0xffffff, 2.5); s.position.set(-6, 13, 7); s.castShadow = shadow;
   s.shadow.mapSize.set(1024, 1024); Object.assign(s.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 1, far: 40 }); s.shadow.bias = -.0006; s.shadow.normalBias = .03; scene.add(s);
 }

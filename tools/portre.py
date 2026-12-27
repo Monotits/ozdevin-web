@@ -16,7 +16,7 @@ ids=sys.argv[1:] or 'koordinator surec sektor olcum mimar entegrasyon belge test
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     for i in ids:
-        w,h=(1400,600) if i=='hepsi' else (560,640)
+        w,h=(1100,720) if i=='hepsi' else (560,640)
         g=b.new_page(viewport={'width':1600,'height':900},device_scale_factor=2);g.on('pageerror',lambda e:print('HATA',e));g.goto(f'http://127.0.0.1:{sv.server_port}/_p')
         d=g.evaluate('''async([i,w,h])=>{const r=document.getElementById('r');r.style.width=w+'px';r.style.height=h+'px';const m=await import('/js/sahne.js?'+Math.random());const s=m.portre(r,i);s.draw(0);return s.canvas.toDataURL('image/png')}''',[i,w,h])
         im=Image.open(io.BytesIO(base64.b64decode(d.split(',')[1]))).convert('RGBA')

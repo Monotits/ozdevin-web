@@ -9,7 +9,7 @@ var m=$('.menu'),n=$('header nav');
 m.addEventListener('click',function(){var a=n.classList.toggle('acik');m.setAttribute('aria-expanded',String(a));m.textContent=a?'Kapat':'Menü'});
 
 /* ---- 3D sahneler ---- */
-var hk=$('.harita'),sk=$('.simge');
+var hk=$('.harita:not(.kadro)'),sk=$('.simge');
 var MOD={bugun:'Turuncular bekleyen işler. Departmanların kapısında birikiyor.',ozdevin:'Aynı işler, bu kez beklemeden bir sonrakine geçiyor.'};
 if(hk){
   var kutu=hk.closest('[data-harita]'),tip=kutu.dataset.harita,api=null,secili=null,dugme=$$('[data-mod]',kutu),yazi=$('.durum p',kutu),elle=false;
@@ -52,16 +52,19 @@ if(kup){
 /* ---- ekip ---- */
 var kd=$('.kadro');
 if(kd){
-  var dg=$$('.dugum'),sc=$$('.secici button'),det=$$('.ajan-detay article'),kapi=null,ids=det.map(function(a){return a.dataset.id}),secA='';
-  var sec2=function(id,kaydir){secA=id;dg.forEach(function(b){if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.id===id))});sc.forEach(function(b){var o=b.dataset.id===id;b.setAttribute('aria-pressed',String(o));if(o&&kaydir!==undefined)b.parentElement.scrollTo({left:b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2,behavior:az?'auto':'smooth'})});det.forEach(function(a){a.hidden=a.dataset.id!==id});if(kapi)kapi.select(id);if(kaydir!==undefined)history.replaceState(null,'','#'+id);if(kaydir)$('.tanit').scrollIntoView({behavior:az?'auto':'smooth',block:'start'})};
-  dg.forEach(function(b){if(b.tagName==='BUTTON')b.addEventListener('click',function(){dur();sec2(b.dataset.id,true)})});
-  sc.forEach(function(b){b.addEventListener('click',function(){sec2(b.dataset.id,false);say('ajan-'+b.dataset.id,'Ajan: '+b.textContent)})});
-  var hh=location.hash.slice(1);sec2(ids.indexOf(hh)<0?'koordinator':hh);(function(b){if(b)b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2})($('.secici [aria-pressed=true]'));
-  import('./sahne.js?v='+window.OZV).then(function(s){kapi=s.kadro(kd,{onSelect:function(id){sec2(id,true);say('ajan-'+id,'Ajan: '+id)}});window.__sahne=kapi;kd.classList.add('canli');kapi.select(secA)}).catch(function(){});
-  var ak=JSON.parse($('#akis').textContent),oy=$('#oynat'),yz=$('.devir p'),z=null,bosta=yz.textContent;
-  function dur(){clearTimeout(z);z=null;dg.forEach(function(b){b.classList.remove('isler')});oy.textContent='Akışı oynat';yz.textContent=bosta}
-  function adim(i){dg.forEach(function(b){b.classList.toggle('isler',i<ak.length&&b.dataset.id===ak[i][0])});if(i>=ak.length){dur();return}yz.textContent=(i+1)+'/'+ak.length+'  '+ak[i][1];z=setTimeout(function(){adim(i+1)},2300)}
+  var dg=$$('.dugum'),et=$$('.et',kd),det=$$('#kunye article'),kapi=null,ids=det.map(function(a){return a.dataset.id}),simdi='';
+  var goster=function(id){simdi=id;dg.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.id===id))});et.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.ajan===id))});det.forEach(function(a){a.hidden=a.dataset.id!==id});if(kapi)kapi.select(id)};
+  var ac=function(id,nereden){dur();goster(id);history.replaceState(null,'','#'+id);say('ajan-'+id,'Ekip: '+id);
+    if(nereden==='sema')(innerWidth<=980?$('#kunye'):$('.ekip-sahne')).scrollIntoView({behavior:az?'auto':'smooth',block:'start'});
+    else if(innerWidth<=980)$('#kunye').scrollIntoView({behavior:az?'auto':'smooth',block:'start'})};
+  dg.forEach(function(b){b.addEventListener('click',function(){ac(b.dataset.id,'sema')})});
+  et.forEach(function(b){b.addEventListener('click',function(){if(!kapi)ac(b.dataset.ajan)})});
+  var ak=JSON.parse($('#akis').textContent),oy=$('#oynat'),yz=$('#akis-yazi'),z=null,bosta=yz.textContent;
+  function dur(){if(!z)return;clearTimeout(z);z=null;if(kapi)kapi.gonder(null);oy.textContent='Akışı oynat';yz.textContent=bosta}
+  function adim(i){if(i>=ak.length){dur();return}goster(ak[i][0]);if(kapi)kapi.gonder(ak[i][0],i===ak.length-1);yz.textContent=(i+1)+'/'+ak.length+'  '+ak[i][1];z=setTimeout(function(){adim(i+1)},2600)}
   oy.addEventListener('click',function(){if(z){dur();return}oy.textContent='Durdur';say('ekip-akis','Ekip akışını oynattı');adim(0)});
+  var hh=location.hash.slice(1);goster(ids.indexOf(hh)<0?'koordinator':hh);
+  import('./sahne.js?v='+window.OZV).then(function(s){kapi=s.kadro(kd,{onSelect:function(id){ac(id)}});window.__sahne=kapi;kapi.select(simdi)}).catch(function(){kd.classList.add('yok3d')});
 }
 
 /* ---- veri güvenliği ---- */
