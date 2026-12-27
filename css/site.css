@@ -386,3 +386,4 @@ footer nav a[aria-current=page]:not(.btn){box-shadow:none!important;color:#fff}
 @media (max-width:480px){.cift{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.ilet .yan{order:3;margin-top:10px}}
 @media (max-width:560px){.iz-maket i{width:28px;height:28px;margin:-14px 0 0 -14px;font-size:14px;border-width:2px}.h9 span{aspect-ratio:1.7}}
+.yetki li b{color:var(--ink);font-weight:600;display:block}

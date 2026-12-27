@@ -5,7 +5,7 @@ from html import escape as E
 T=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(T)
 import sys;sys.path.insert(0,T);sys.dont_write_bytecode=True
 from icerik import *
-V='16';U='https://ozdevin.com.tr/'
+V='17';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Departmanlar'),('5n1k.html','5N1K'),('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -144,7 +144,7 @@ sayfa('ekip.html','Ekip: bir kurucu, on bir yapay zekâ ajanı · Özdevin','Öz
 <div class="sema"><button type="button" class="dugum kurucu" data-id="kurucu" aria-pressed="false"><img src="img/bugra-gunay.jpg" alt="" width="46" height="46"><span><b>Buğra Günay</b><small>Kurucu</small></span></button><div class="hat"></div>{dg(AJAN[0],"ust")}<div class="hat"></div><div class="birimler">{bir}</div></div>
 </div></section>
 <section id="yetki"><div class="wrap"><div class="head"><h2>Yetki çizgisi</h2><p>Ajan hızlıdır, yetkisi sınırlıdır. Her ajanın sınırı künyesinde yazar, özeti bu.</p></div>
-<div class="yetki"><div class="y1"><h3>Kendi yapar</h3><ul><li>Belgeyi okur, tabloya çevirir.</li><li>Süreyi hesaplar, taslağı hazırlar.</li><li>Çözümü örneklerle dener.</li><li>Raporu yazar.</li></ul></div>
+<div class="yetki"><div class="y1"><h3>Kendi yapar</h3><ul><li>Belgeyi okur, tabloya çevirir.</li><li><b>Veriler arasındaki örüntüleri arar.</b> Tekrar eden gecikmeyi, sapmayı, gözden kaçan bağlantıyı bulur.</li><li>Süreyi hesaplar, taslağı hazırlar.</li><li>Çözümü örneklerle dener.</li><li>Raporu yazar.</li></ul></div>
 <div class="y2"><h3>İnsana sorar</h3><ul><li>Okuyamadığı alanı.</li><li>Kapsam değişikliğini.</li><li>Canlı sisteme yazmayı.</li></ul>
 <div class="onay" id="onay"><small>Örnek onay isteği</small><div class="kim"><img src="img/ajan/belge.webp?v={V}" alt="" width="560" height="640" loading="lazy"><p><b>Mercek</b> · Belge Uzmanı<br>Fatura, 3. satır: tutar silik. Hangisi?</p></div><div class="sec"><button type="button">1.250,00</button><button type="button">1.280,00</button></div><p class="son" role="status"></p></div></div>
 <div class="y3"><h3>Hiç yapmaz</h3><ul><li>Müşteriye tek başına söz vermez.</li><li>Tahmini ölçülmüş gibi yazmaz.</li><li>Kaynaksız bilgiyi rapora koymaz.</li><li>Kişiyi değerlendirmez.</li><li>Hukuki görüş vermez.</li></ul></div></div></div></section>
