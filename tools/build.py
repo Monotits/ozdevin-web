@@ -5,7 +5,7 @@ from html import escape as E
 T=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(T)
 import sys;sys.path.insert(0,T);sys.dont_write_bytecode=True
 from icerik import *
-V='19';U='https://ozdevin.com.tr/'
+V='20';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Departmanlar'),('5n1k.html','5N1K'),('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -166,9 +166,14 @@ sayfa('ekip.html','Ekip: bir kurucu, on bir yapay zekâ ajanı · Özdevin','Öz
 
 # ---------------- özdevin (isim)
 ilk=[('Hazır paket yok','Her çözüm işletmeye, sektöre ve soruna göre tasarlanır.','İşe iki haftalık keşifle başlarız: sizin süreciniz, sizin veriniz.',''),('Ölçmeden vaat yok','Kazancı önce tahmin eder, iş bitince yeniden ölçeriz. Veride örüntü ararız, çıkmazsa çıkmadığını yazarız.','Raporda iki satır yan yana durur: tahmin ve gerçekleşen.','<div class="cubuk" role="img" aria-label="Rapor biçimi örneği: tahmin ve gerçekleşen yan yana"><span><i style="width:72%"></i>Tahmin</span><span><i style="width:64%"></i>Gerçekleşen</span><small>Rapor biçimi, örnek</small></div>'),('Kişiyi değil süreci ölçeriz','Amaç çalışanı izlemek değil, işin önündeki engeli kaldırmak.','Ölçü birimimiz iş başına süredir. Veriye de ürün, hat, tedarikçi ve dönem açısından bakarız.',''),('Alışkanlığı bozmayız','Sistem arka planda çalışır.','Ekibiniz ERP’de, e-postada ve Excel’de kalır, yeni program öğrenmez.','')]
-sayfa('ozdevin.html','Özdevin ne demek? · Özdevin','Özdevin adı “öz” (kendi) ve “devinmek” (hareket etmek) sözcüklerinden gelir: kendi kendine hareket eden. İsmin, logonun ve ilkelerimizin hikâyesi.',f'''
+sayfa('ozdevin.html','Özdevin ne demek? · Özdevin','Özdevin adı “öz” (kendi) ve “devinmek” (hareket etmek) sözcüklerinden gelir ve otomasyonun Türkçe karşılığıdır. 1971’den bugüne kelimenin geçmişi, logomuz ve ilkelerimiz.',f'''
 <section class="isim"><div class="wrap"><div><h1>Özdevin: kendi kendine hareket eden</h1><p>Bir işin, başında biri durmadan yürümesi. Yaptığımız işin en kısa tarifi bu, o yüzden adımız da bu.</p></div><div class="simge"><canvas role="img" aria-label="Dönen Ö simgesi: halkanın içinde bir top kendi kendine dönüyor"></canvas></div></div></section>
-<section><div class="wrap"><div class="hece"><div><b>öz</b><span>Kendi. Özgüven, özveri ve özçekimdeki “öz”.</span></div><i>+</i><div><b>devin</b><span>Devinmek: hareket etmek. Devinim: hareket.</span></div><i>=</i><div><b>özdevin</b><span>Kendi kendine devinen. Akrabası “özdevinim”, otomasyonun Türkçe karşılığıdır.</span></div></div></div></section>
+<section><div class="wrap"><div class="hece"><div><b>öz</b><span>Kendi. Özgüven, özveri ve özçekimdeki “öz”.</span></div><i>+</i><div><b>devin</b><span>Devinmek: hareket etmek. Devinim: hareket.</span></div><i>=</i><div><b>özdevin</b><span>Kendi kendine devinen. Otomasyonun Türkçesi.</span></div></div></div></section>
+<section class="sik" id="gecmis"><div class="wrap"><div class="head" style="margin-bottom:32px"><h2>“Bilgisayar” ve “yazılım” ile aynı listeden</h2></div><div class="gecmis"><ol>
+<li><b>1971</b><p>Hacettepe Üniversitesi’nden Aydın Köksal, bilgisayar derslerinin İngilizce sözcüklere boğulduğunu, bunun yeni başlayanı konudan uzaklaştırdığını yazıyor. Çare olarak <a href="https://eski.emo.org.tr/ekler/5b3d8dadd770c46_ek.pdf?dergi=373" target="_blank" rel="noopener">Türkçe Bilişim Sözleri</a> listesini yayımlıyor. “Özdevin” de bu listede.</p></li>
+<li><b>1981</b><p>Kelime, Türk Dil Kurumunun yayımladığı Bilişim Terimleri Sözlüğü’nde tanımıyla yer alıyor: “Bir sürecin, özdevimli araçlar kullanılarak gerçekleştirilmesi.” Özdevimli, bugünkü dille otomatik.</p></li>
+<li><b>Bugün</b><p>Bilgisayar, yazılım, donanım ve bellek günlük dile yerleşti, özdevin geride kaldı. TDK’nın Güncel Türkçe Sözlük’ünde yer almıyor. Biz onu yeniden işe çağırıyoruz.</p></li></ol>
+<figure><dl><div><dt>bilgisayar</dt><dd>computer</dd></div><div><dt>yazılım</dt><dd>software</dd></div><div><dt>donanım</dt><dd>hardware</dd></div><div><dt>bellek</dt><dd>memory</dd></div><div class="o"><dt>özdevin</dt><dd>automation</dd></div></dl><figcaption>1971 listesinden beş sözcük</figcaption></figure></div></div></section>
 <section class="sik"><div class="wrap"><div class="duz"><div class="head" style="margin-bottom:20px"><h2>Neden bu isim?</h2></div><p>“Otomasyon” deyince akla robot kollar geliyor. Oysa bir işletmede en çok zamanı, kimsenin fark etmediği küçük işler alıyor: aranan dosya, hatırlatılan onay, üçüncü kez girilen fatura.</p><p>Bu işlerin durduğu yerden kendi kendine ilerlemesini istiyoruz. Türkçe, söylenişi kolay ve anlamı doğrudan işe bakan bir kelime aradık. Özdevin’i bulduk.</p><p>İş kendi kendine yürüdükçe ardında kayıt bırakır. Sıradaki adımı da o kayıt gösterir.</p></div></div></section>
 <section class="sik" id="logo"><div class="wrap"><div class="report"><img src="img/logo.svg?v=4" alt="Özdevin logosu" style="width:100%;max-width:360px;height:auto;margin:auto"><div><h2>Logo ne anlatıyor?</h2><p><b>Halka işletmenizdir.</b> Her şey bu sınırın içinde olur, veriniz isterseniz dışarı çıkmaz.</p><p style="margin-top:12px"><b>İki nokta departmanlardır.</b> İş çoğu zaman ikisinin arasında bekler.</p><p style="margin-top:12px"><b>Çizgi bizim işimizdir.</b> İki nokta bağlanınca iş kendi kendine yürür.</p></div></div></div></section>
 <section class="dark"><div class="wrap"><div class="head"><h2>Dört ilke, dördü de sınanabilir.</h2></div><div class="ilke">{"".join(f'<div><h3>{E(a)}</h3><p>{E(b)}</p><div class="kanit"><small>Nereden anlarsınız?</small><p>{E(c)}</p>{d}</div></div>' for a,b,c,d in ilk)}</div></div></section>
@@ -200,7 +205,7 @@ open(R+'/llms.txt','w').write(l[:i]+f'''## Sayfalar
 - [Departmanlar]({U}departmanlar.html): Dokuz ortak departman, sık yaşanan sorunlar, kurulabilecek çözümler, veride aranabilecek örüntüler, sektöre göre öncelikler.
 - [5N1K]({U}5n1k.html): Altı soruda Özdevin ve sık sorulan sorular.
 - [Ekip]({U}ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri, yetkinlikleri, sınırları. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
-- [Özdevin ne demek?]({U}ozdevin.html): İsmin ve logonun anlamı, ilkeler.
+- [Özdevin ne demek?]({U}ozdevin.html): İsmin anlamı ve 1971’e uzanan geçmişi, logo, ilkeler.
 - [İletişim]({U}iletisim.html)
 
 '''+l[j:])

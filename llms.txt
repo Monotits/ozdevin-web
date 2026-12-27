@@ -28,7 +28,7 @@
 - [Departmanlar](https://ozdevin.com.tr/departmanlar.html): Dokuz ortak departman, sık yaşanan sorunlar, kurulabilecek çözümler, veride aranabilecek örüntüler, sektöre göre öncelikler.
 - [5N1K](https://ozdevin.com.tr/5n1k.html): Altı soruda Özdevin ve sık sorulan sorular.
 - [Ekip](https://ozdevin.com.tr/ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri, yetkinlikleri, sınırları. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
-- [Özdevin ne demek?](https://ozdevin.com.tr/ozdevin.html): İsmin ve logonun anlamı, ilkeler.
+- [Özdevin ne demek?](https://ozdevin.com.tr/ozdevin.html): İsmin anlamı ve 1971’e uzanan geçmişi, logo, ilkeler.
 - [İletişim](https://ozdevin.com.tr/iletisim.html)
 
 ## İletişim
