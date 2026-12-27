@@ -326,3 +326,4 @@ footer nav a[aria-current=page]:not(.btn){box-shadow:none!important;color:#fff}
   .birimler{grid-template-columns:1fr 1fr;gap:22px 10px}
   .birim .dugum{padding:8px}.birim .dugum b{font-size:15px}.birim .dugum small{font-size:12px}
 }
+.ekip-sahne{scroll-margin-top:64px}#kunye{scroll-margin-top:84px}
