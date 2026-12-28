@@ -5,7 +5,7 @@ from html import escape as E
 T=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(T)
 import sys;sys.path.insert(0,T);sys.dont_write_bytecode=True
 from icerik import *
-V='21';U='https://ozdevin.com.tr/'
+V='22';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Departmanlar'),('5n1k.html','5N1K'),('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -63,9 +63,10 @@ ANAHTAR='<div class="durum"><div class="anahtar" role="group" aria-label="Akış
 li=lambda x:''.join(f'<li>{E(i)}</li>' for i in x)
 
 vsvg='''<svg viewBox="0 0 520 330" role="img" aria-label="Verinin şirket içinde ve bulutta izlediği yol"><rect x="24" y="120" width="306" height="186" rx="16" fill="none" stroke="#7fa0d6" stroke-width="2" stroke-dasharray="7 7"/><text x="42" y="148" fill="#c9d6ee" font-family="Figtree,sans-serif" font-size="15" font-weight="600">Şirketiniz</text>
+<g fill="none" stroke="#7fa0d6" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"><path class="hat-i" d="M160 204H202M160 226H202"/><path class="hat-d" d="M118 214C118 130 230 96 428 96"/></g><rect class="vp i" x="-9" y="-6" width="18" height="12" rx="3" fill="#2cc5bd"/><rect class="vp i" x="-9" y="-6" width="18" height="12" rx="3" fill="#2cc5bd"/><rect class="vp i" x="-9" y="-6" width="18" height="12" rx="3" fill="#2cc5bd"/><rect class="vp d" x="-9" y="-6" width="18" height="12" rx="3" fill="#2cc5bd"/><rect class="vp d" x="-9" y="-6" width="18" height="12" rx="3" fill="#2cc5bd"/><rect class="vp d" x="-9" y="-6" width="18" height="12" rx="3" fill="#2cc5bd"/>
 <g><rect x="84" y="186" width="68" height="56" rx="8" fill="#f1f5fb"/><path d="M98 202h40M98 214h40M98 226h26" stroke="#0f1f45" stroke-width="4" stroke-linecap="round"/><text x="118" y="268" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-size="14">Veriniz</text></g>
 <g class="sunucu"><rect x="204" y="180" width="64" height="20" rx="5" fill="#f1f5fb"/><rect x="204" y="204" width="64" height="20" rx="5" fill="#f1f5fb"/><rect x="204" y="228" width="64" height="20" rx="5" fill="#f1f5fb"/><circle cx="216" cy="190" r="4" fill="#0b766f"/><circle cx="216" cy="214" r="4" fill="#0b766f"/><circle cx="216" cy="238" r="4" fill="#0b766f"/><text x="236" y="272" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-size="14">Yerel model</text></g>
-<g class="bulut"><path d="M388 122a26 26 0 0 1 2-52 38 38 0 0 1 72-6 29 29 0 0 1 4 58z" fill="#f1f5fb"/><text x="428" y="148" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-size="14">Bulut modeli</text></g>'''+''.join(f'<rect class="vp {k}" x="-9" y="-6" width="18" height="12" rx="3" fill="#2cc5bd"/>' for k in ('i','i','i','d','d','d'))+'</svg>'
+<g class="bulut"><path d="M388 122a26 26 0 0 1 2-52 38 38 0 0 1 72-6 29 29 0 0 1 4 58z" fill="#f1f5fb"/><text x="428" y="148" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-size="14">Bulut modeli</text></g></svg>'''
 
 DD={d[0]:d for d in DEPT}
 assert all(set(SD[x[0]])==set(DD) for x in SEKTOR)

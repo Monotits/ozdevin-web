@@ -224,11 +224,11 @@ a.ok:hover{text-decoration:underline;text-underline-offset:4px}
 .veri article+article{margin-top:28px}.veri .liste{margin-top:14px}
 .veri .anahtar{margin-bottom:26px;flex-wrap:wrap}.veri .anahtar button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .vp{offset-rotate:0deg;animation:yol 4.2s linear infinite}
-.vp.i{offset-path:path("M118 210 C118 164 236 164 236 210 C236 248 118 248 118 210")}
-.vp.d{offset-path:path("M236 206 C330 206 330 96 424 96 C330 96 330 206 236 206")}
+.vp.i{offset-path:path("M118 204H236V226H118V204")}
+.vp.d{offset-path:path("M118 214C118 130 230 96 428 96C230 96 118 130 118 214")}
 .vp:nth-of-type(3n+1){animation-delay:-1.4s}.vp:nth-of-type(3n+2){animation-delay:-2.8s}
 @keyframes yol{to{offset-distance:100%}}
-.v-bulut .vp.i,.v-yerel .vp.d{display:none}
+.v-bulut .vp.i,.v-yerel .vp.d,.v-bulut .hat-i,.v-yerel .hat-d{display:none}
 .v-yerel .bulut{opacity:.25}.v-bulut .sunucu{opacity:.25}
 .bulut,.sunucu{transition:opacity .4s}
 
