@@ -10,7 +10,6 @@
    "logo": "https://ozdevin.com.tr/img/logo-512.png",
    "image": "https://ozdevin.com.tr/img/og.png?v=4",
    "description": "İzmir ve çevresindeki sanayi işletmelerinde tekrar eden işleri yapay zekâ ile otomatikleştiren, hataları azaltan ve işletme verisinde gizli kalan örüntüleri arayıp raporlayan firma.",
-   "email": "info@ozdevin.com.tr",
    "address": {
     "@type": "PostalAddress",
     "addressLocality": "İzmir",

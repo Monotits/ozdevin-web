@@ -8,7 +8,7 @@ from icerik import *
 from sektor_sayfa import *
 from ek_icerik import *
 from vaka import VAKA
-V='27';U='https://ozdevin.com.tr/'
+V='28';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Departmanlar'),('vakalar.html','Vakalar'),('ekip.html','Ekip'),('5n1k.html','Sorular')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -207,14 +207,14 @@ sayfa('ozdevin.html','Özdevin ne demek? · Özdevin','Özdevin adı “öz” (
 opt=''.join(f'<option value="{x[0]}">{E(x[1])}</option>' for x in SEKTOR)
 hazir={x[0]:[SD[x[0]][k][1][0][0] for k in x[2]]+[SD[x[0]][x[2][0]][1][1][0]] for x in SEKTOR};hazir['diger']=['Rapor bir gün alıyor','Teklif günlerce bekliyor','Aynı veri beş belgede','İş takibi elden']
 for k in hazir:hazir[k]+=['Aynı hata tekrar ediyor','Yıllardır biriken veriye bakılsın istiyorum']
-sayfa('iletisim.html','İletişim ve Ücretsiz Sektör Analiz Raporu · Özdevin','Ücretsiz ilk görüşme ve firmanıza özel sektör analiz raporu için Özdevin’e yazın. İzmir ve çevresi. info@ozdevin.com.tr',f'''
+sayfa('iletisim.html','İletişim ve Ücretsiz Sektör Analiz Raporu · Özdevin','Ücretsiz ilk görüşme ve firmanıza özel sektör analiz raporu için Özdevin’e yazın. İzmir ve çevresi.',f'''
 <section class="dark ilet"><div class="wrap"><div class="ust"><h1>Sizi yoran işi ya da verinizde merak ettiğinizi yazın.</h1></div>
 <div class="yan"><ol class="iz acik"><li><b>Yazarsınız.</b> Bir iş ya da bir soru, birkaç cümle yeter.</li><li><b>Rapor gelir.</b> İlk dönüşümüzde, firmanıza özel sektör analiz raporu. Ücretsiz.</li><li><b>Görüşürüz.</b> İlk görüşme bir saat sürer, o da ücretsiz.</li></ol>
-<dl><div><dt>E-posta</dt><dd><a href="mailto:info@ozdevin.com.tr">info@ozdevin.com.tr</a></dd></div><div><dt>Telefon</dt><dd id="tel"><button type="button" class="revealbtn" id="telbtn" data-goatcounter-click="telefon-goster">Numarayı göster</button></dd></div><div><dt>Bölge</dt><dd>İzmir ve çevresi</dd></div></dl></div>
+<dl><div><dt>E-posta</dt><dd><button type="button" class="revealbtn gz" data-g="p">Adresi göster</button></dd></div><div><dt>Telefon</dt><dd><button type="button" class="revealbtn gz" data-g="n">Numarayı göster</button></dd></div><div><dt>Bölge</dt><dd>İzmir ve çevresi</dd></div></dl></div>
 <form id="f" class="panel" novalidate><div class="cift"><label>Adınız soyadınız<input name="ad" required autocomplete="name"></label><label>Firma<input name="firma" required autocomplete="organization"></label></div><div class="cift"><label>Sektör<select name="sektor">{opt}<option value="diger">Diğer</option></select></label><label>Telefon veya e-posta<input name="iletisim" required></label></div>
 <div class="hz"><span id="hz-l">Bunlardan biri mi? Dokunun, mesaja eklensin.</span><div id="hazir" role="group" aria-labelledby="hz-l"></div></div>
 <label>Yoran iş ya da merak ettiğiniz soru<textarea name="mesaj" placeholder="Örn. teklif hazırlamak üç gün sürüyor. Ya da: gecikmeler neden hep aynı ay artıyor?"></textarea></label><p id="uyari" role="alert"></p><button class="btn" type="submit">E-postayı hazırla</button><p class="small">E-posta uygulamanız mesaj yazılmış olarak açılır, göndermek size kalır. Bu form bilgilerinizi sitede saklamaz. <a href="kisisel-veriler.html">Bilgilerinizi nasıl kullanıyoruz?</a></p>
-<div id="yedek" hidden><p><b>E-posta uygulamanız açılmadıysa</b> mesajı kopyalayıp <a href="mailto:info@ozdevin.com.tr">info@ozdevin.com.tr</a> adresine gönderin.</p><pre></pre><button type="button" class="revealbtn">Mesajı kopyala</button></div></form></div></section>
+<div id="yedek" hidden><p><b>E-posta uygulamanız açılmadıysa</b> mesajı kopyalayıp şu adrese gönderin: <button type="button" class="gz" data-g="p">E-posta adresini göster</button></p><pre></pre><button type="button" class="revealbtn">Mesajı kopyala</button></div></form></div></section>
 <script type="application/json" id="hazir-v">{json.dumps(hazir,ensure_ascii=False)}</script>
 ''',ld({"@context":"https://schema.org","@type":"ContactPage","url":U+"iletisim.html","about":{"@id":U+"#org"}}))
 
@@ -253,14 +253,14 @@ sayfa(IZMIR,IZ['baslik'],IZ['ozet'],f'''
 ''',yayin(IZ,"Yapay zekâ ve otomasyon danışmanlığı"))
 
 # ---------------- kişisel veriler
-KV=[('Veri sorumlusu kim?','<p>Buğra Günay (Özdevin). Telefon: 0506 418 18 70, e-posta: <a href="mailto:info@ozdevin.com.tr">info@ozdevin.com.tr</a>. İzmir.</p>'),
+KV=[('Veri sorumlusu kim?','<p>Buğra Günay (Özdevin). İzmir. <button type="button" class="gz" data-g="p">E-posta adresini göster</button> <button type="button" class="gz" data-g="n">Telefonu göster</button><noscript> İletişim bilgilerini görmek için tarayıcınızda JavaScript açık olmalıdır.</noscript></p>'),
 ('Hangi bilgilerinizi alıyoruz?','<p>Bize yazdığınızda ya da bizi aradığınızda verdikleriniz: adınız ve soyadınız, firmanız, sektörünüz, telefonunuz ya da e-posta adresiniz ve mesajınız. Mesajınıza çalışanlarınızın ya da müşterilerinizin kişisel bilgilerini yazmamanızı rica ederiz.</p>'),
 ('Ne için kullanıyoruz?','<p>Sorunuzu yanıtlamak, firmanıza göre sektör analiz raporunu hazırlamak, görüşme ayarlamak ve isterseniz teklif sunmak için. Bilgilerinizi satmayız, toplu tanıtım mesajı göndermek için kullanmayız.</p>'),
 ('Nasıl topluyoruz, hukuki sebebi ne?','<p>Bilgileriniz e-posta ve telefon yoluyla, siz bize ulaştığınızda elde edilir. Sitedeki form bilgilerinizi kaydetmez, yalnızca kendi e-posta uygulamanızda bir mesaj hazırlar. Mesaj, siz gönderince bize ulaşır.</p><p>İşlemenin hukuki sebebi, 6698 sayılı Kanun’un 5. maddesinin 2. fıkrasındaki iki şarttır: bir sözleşmenin kurulması ya da ifasıyla doğrudan doğruya ilgili olması (c bendi) ve temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz için zorunlu olması (f bendi).</p>'),
 ('Kimlere aktarılıyor?','<p>E-postanızın bize ulaşması ve saklanması için kullandığımız e-posta hizmetlerine (Cloudflare ve Google). Bu hizmetlerin sunucuları yurt dışında olabilir. Bunun dışında yalnızca kanunen yetkili bir kurum isterse aktarılır.</p>'),
 ('Ne kadar saklıyoruz?','<p>Yukarıdaki amaç sürdüğü sürece. Amaç ortadan kalktığında ya da siz istediğinizde sileriz. Kanunun saklamamızı zorunlu tuttuğu kayıtlar bunun dışındadır.</p>'),
 ('Site ziyaretinizi izliyor muyuz?','<p>Hangi sayfanın kaç kez açıldığını GoatCounter adlı araçla sayıyoruz. Bu araç çerez kullanmaz, sizi başka sitelerde takip etmez.</p>'),
-('Haklarınız neler?','<p>Kanun’un 11. maddesine göre bilgilerinizin işlenip işlenmediğini öğrenebilir, bilgi isteyebilir, amacına uygun kullanılıp kullanılmadığını ve kimlere aktarıldığını sorabilir, düzeltilmesini ya da silinmesini isteyebilir, bu işlemlerin aktarılan kişilere bildirilmesini talep edebilir, yalnızca otomatik analizle aleyhinize çıkan bir sonuca itiraz edebilir ve kanuna aykırı işleme yüzünden zarara uğrarsanız zararınızın giderilmesini isteyebilirsiniz.</p><p>Bunun için <a href="mailto:info@ozdevin.com.tr">info@ozdevin.com.tr</a> adresine yazmanız yeterli. En geç otuz gün içinde yanıtlarız.</p>')]
+('Haklarınız neler?','<p>Kanun’un 11. maddesine göre bilgilerinizin işlenip işlenmediğini öğrenebilir, bilgi isteyebilir, amacına uygun kullanılıp kullanılmadığını ve kimlere aktarıldığını sorabilir, düzeltilmesini ya da silinmesini isteyebilir, bu işlemlerin aktarılan kişilere bildirilmesini talep edebilir, yalnızca otomatik analizle aleyhinize çıkan bir sonuca itiraz edebilir ve kanuna aykırı işleme yüzünden zarara uğrarsanız zararınızın giderilmesini isteyebilirsiniz.</p><p>Bunun için e-posta göndermeniz yeterli: <button type="button" class="gz" data-g="p">E-posta adresini göster</button>. En geç otuz gün içinde yanıtlarız.</p>')]
 sayfa('kisisel-veriler.html','Kişisel Verileriniz: Aydınlatma Metni · Özdevin','Özdevin’e yazdığınızda hangi bilgilerinizi aldığımız, ne için kullandığımız, kimlere aktardığımız ve haklarınız. 6698 sayılı Kanun kapsamında aydınlatma metni.',f'''
 <section class="sayfa"><div class="wrap"><h1>Kişisel verileriniz</h1><p>6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 10. maddesi kapsamında aydınlatma metni. Bize yazdığınızda bilgilerinize ne olduğunu burada bulursunuz.</p></div></section>
 <section><div class="wrap"><div class="kv">{"".join(f"<div><h2>{E(a)}</h2><div>{b}</div></div>" for a,b in KV)}</div><p class="imza">Son güncelleme: <time datetime="2026-12-28">28 Aralık 2026</time></p></div></section>
@@ -284,4 +284,8 @@ open(R+'/llms.txt','w').write(l[:i]+f'''## Sayfalar
 - [Kişisel verileriniz]({U}kisisel-veriler.html): KVKK aydınlatma metni.
 
 '''+l[j:])
+import glob
+for f in glob.glob(R+'/*.html')+glob.glob(R+'/js/site.js')+[R+'/llms.txt',R+'/sitemap.xml']:
+    x=open(f).read();b=re.search(r'mailto:[\w.]+@|[\w.]+@ozdevin|\b(?:\+?90)?0?5\d\d[ .-]?\d{3}[ .-]?\d\d[ .-]?\d\d\b',re.sub(r'https?://\S+','',x))
+    assert not b,f'{f}: açık iletişim bilgisi: {b.group()}'
 print('tamam')
