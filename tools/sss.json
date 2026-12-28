@@ -12,6 +12,10 @@
   "Hayır. Hassas işler için yapay zekâ modeli tamamen kendi sunucunuzda çalışabilir. Hassasiyeti düşük işler bulutta, hassas olanlar şirket içinde işlenen hibrit kurulum da mümkündür. Hangi işin yerel modelde ne doğrulukla çalıştığını kurulumdan önce test ederiz."
  ],
  [
+  "Teknik bilgimiz ve tasarımlarımız nasıl korunur?",
+  "Çalışma başlamadan karşılıklı gizlilik sözleşmesi imzalarız. Keşifte kayıtlarınızı yalnızca okuruz, hiçbir şeyi değiştirmeyiz. Tasarım ve maliyet gibi hassas verinin şirketten çıkmasını istemiyorsanız yapay zekâ modeli kendi sunucunuzda çalışır."
+ ],
+ [
   "Hangi işler yapay zekâ ile otomatikleştirilebilir?",
   "Teklif hazırlama, şartname özetleme, satın alma ve tedarikçi takibi, fatura ve irsaliye eşleştirme, ihracat evrakı, aylık raporlama ve ekipler arası iş takibi otomasyona en uygun işlerdir. Aynı kayıtlar, gecikmenin ve hatanın nerede toplandığını görmek için de taranabilir."
  ],

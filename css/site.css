@@ -495,3 +495,4 @@ footer .alt2{width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.
 .dokun{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* açılır departman kartları */
 .dep.kp{display:block;align-self:start}.kp summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}.kp summary::-webkit-details-marker{display:none}.kp summary:after{content:"+";color:var(--accent-t);font-size:26px;line-height:1}.kp[open] summary:after{content:"–"}.kp summary b{display:block;font-size:22px;font-weight:600}.kp summary i{display:block;font:400 16.5px/1.5 "Figtree",sans-serif;color:var(--ink-2);margin-top:4px}
+.dk-b:has(+.dk-g){margin-bottom:8px}.dk-g{color:rgba(255,255,255,.85);margin-bottom:26px}#dongu .ok{margin-top:28px}

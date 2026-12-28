@@ -15,6 +15,7 @@
 - İzleme ve yol haritası: Aylık izleme, biriken kayıtta örüntü taraması, bulguya dayalı sıradaki adım.
 
 ## Veri güvenliği
+- Çalışma başlamadan karşılıklı gizlilik sözleşmesi imzalanır.
 - Bulut, hibrit veya tamamen yerel (şirketin kendi sunucusunda çalışan açık kaynak model) kurulum seçenekleri.
 - Hangi işin yerel modelde ne doğrulukla çalıştığı kurulumdan önce müşterinin verisiyle test edilir.
 
@@ -23,7 +24,7 @@
 - Bölge: İzmir (Atatürk OSB, Kemalpaşa, Torbalı, Aliağa) ve Manisa.
 
 ## Sayfalar
-- [Ana sayfa](https://ozdevin.com.tr/): Yöntem özeti, iş ve veri döngüsü, şirket haritası.
+- [Ana sayfa](https://ozdevin.com.tr/): İş ve veri döngüsü, örnek rapor, şirket haritası.
 - [Hizmetler](https://ozdevin.com.tr/hizmetler.html): Dört hizmet, kurulan çözümler, bulut / hibrit / yerel veri seçenekleri.
 - [Departmanlar](https://ozdevin.com.tr/departmanlar.html): Dokuz ortak departman, sık yaşanan sorunlar, kurulabilecek çözümler, veride aranabilecek örüntüler, sektöre göre öncelikler.
 - [Makine ve otomotiv yan sanayi için yapay zekâ ve otomasyon](https://ozdevin.com.tr/makine-otomotiv-yan-sanayi-otomasyon.html): Teknik resimden teklif taslağı, fason takibi, ölçüm raporu ve iş emri maliyeti: makine ve otomotiv yan sanayi işletmelerinde yapay zekâ nerede işe yarar, ne ölçülür?
