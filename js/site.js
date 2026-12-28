@@ -81,7 +81,13 @@ if(kg.length){var ob=$$('#ornek .cipler button'),og=$('#ornek-git');var os=funct
 var izm=$('.iz-maket');
 if(izm){var ad2=$$('.ekip-ozet .iz li'),nk=$$('i',izm);var yak=function(d){ad2.forEach(function(l){l.classList.toggle('on',l.dataset.d===d)});nk.forEach(function(x){x.classList.toggle('on',x.dataset.d===d)})};
   ad2.forEach(function(l){l.addEventListener('mouseenter',function(){yak(l.dataset.d)});l.addEventListener('click',function(){yak(l.dataset.d)})});yak('2');
-  if(!az&&'IntersectionObserver' in window){var ob2=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;ob2.disconnect();['1','2','3','4'].forEach(function(d,n){setTimeout(function(){if(!izm.matches(':hover'))yak(d)},500+n*1300)})},{threshold:.6});ob2.observe(izm)}}
+  /* Kendiliğinden ilerler; fare üstündeyken bekler, dokunulunca durur. */
+  var kutu2=$('.ekip-ozet'),adim=1,dur=false;kutu2.addEventListener('click',function(){dur=true});
+  if(!az)setInterval(function(){if(dur||!izm.classList.contains('oyna')||kutu2.matches(':hover'))return;adim=adim%4+1;yak(String(adim))},2200)}
+
+/* ---- grafikler yalnızca ekrandayken hareket eder ---- */
+if(!az&&'IntersectionObserver' in window){var go=new IntersectionObserver(function(e){e.forEach(function(x){x.target.classList.toggle('oyna',x.isIntersecting)})},{threshold:.25});
+  $$('#dongu .wrap,.iz-maket,.kagitlar,.cubuk,.logo-iz,.onay').forEach(function(x){go.observe(x)})}
 
 /* ---- örnek onay kartı ---- */
 var on=$('#onay');

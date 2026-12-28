@@ -396,13 +396,13 @@ footer nav a[aria-current=page]:not(.btn){box-shadow:none!important;color:#fff}
 .dg svg{display:block;width:100%;max-width:280px;margin:0 auto 14px}
 .dg h3{font-size:24px;margin-bottom:6px}.dg p{color:var(--ink-2);font-size:16.5px}.dg span{display:block;margin-top:12px;font-weight:600;font-size:15px;color:var(--accent-t)}
 .dg li:not(:last-child):after{content:"";position:absolute;right:-30px;top:50%;width:14px;height:14px;border:solid var(--accent-t);border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
-.akan{animation:akan 6s linear infinite}@keyframes akan{0%{transform:translateX(-6px);opacity:0}8%{opacity:1}92%{opacity:1}to{transform:translateX(232px);opacity:0}}
+.oyna .akan{animation:akan 6s linear infinite}@keyframes akan{0%{transform:translateX(-6px);opacity:0}8%{opacity:1}92%{opacity:1}to{transform:translateX(232px);opacity:0}}
 .geri{position:relative;height:58px;margin:0 16.6%;text-align:center}
 .geri i{position:absolute;inset:0 0 16px;border:2px dashed #8fb9b8;border-top:0;border-radius:0 0 16px 16px}
 .geri i:before{content:"";position:absolute;left:-7px;top:2px;width:10px;height:10px;border:solid var(--accent-t);border-width:3px 0 0 3px;transform:rotate(45deg)}
 .geri b{position:relative;top:28px;background:var(--bg);padding:0 14px;font-weight:600;font-size:15.5px}
 @media (max-width:900px){.dg{grid-template-columns:minmax(0,1fr);gap:36px}.dg li:not(:last-child):after{right:auto;left:50%;top:auto;bottom:-22px;transform:translateX(-50%) rotate(135deg)}.geri{height:auto;margin:20px 0 0}.geri i{display:none}.geri b{position:static;padding:0;background:none}}
-@media (prefers-reduced-motion:reduce){.akan{animation:none}.akan:nth-of-type(3){transform:translateX(60px)}.akan:nth-of-type(4){transform:translateX(190px)}}
+@media (prefers-reduced-motion:reduce){.akan:nth-of-type(3){transform:translateX(60px)}.akan:nth-of-type(4){transform:translateX(190px)}}
 .panel .ara{color:var(--ink);background:#e9f7f6;border-radius:10px;padding:12px 14px;font-size:16.5px;line-height:1.45}
 .kagit .vara{margin-top:14px;color:var(--ink)!important}.kagit .vara b{display:block;font:600 15px/1.3 "Outfit",sans-serif;margin-bottom:4px}
 
@@ -416,3 +416,28 @@ footer nav a[aria-current=page]:not(.btn){box-shadow:none!important;color:#fff}
 .gecmis .o{background:var(--steel);border:0;border-radius:10px;margin:4px -14px 6px;padding:16px 14px}.gecmis .o dt{color:#fff;font-size:27px}.gecmis .o dd{color:#7fe6e0}
 .gecmis figcaption{font-size:14px;color:var(--ink-2);margin-top:10px;text-align:center}
 @media (max-width:900px){.gecmis{grid-template-columns:minmax(0,1fr);gap:28px}}@media (max-width:480px){.gecmis li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* ---- grafik hareketleri: yalnızca ekrandayken (.oyna) çalışır, dururken bitmiş hâli görünür ---- */
+.rota{stroke-dasharray:100 200;stroke-dashoffset:48}
+.isaret{offset-path:path("M20 104H92Q112 104 112 84V80Q112 62 132 62H168Q188 62 188 44V42Q188 26 206 26H250");offset-rotate:0deg;offset-distance:52%}
+.tara{opacity:0}
+.oyna .dus{animation:dus 6s ease-in infinite}@keyframes dus{0%,8%{transform:translateY(-40px);opacity:0}10%{opacity:1}22%,86%{transform:none;opacity:1}96%,to{transform:none;opacity:0}}
+.oyna .goz{animation:goz 1.5s ease-in-out infinite}@keyframes goz{50%{opacity:.35}}
+.oyna .tara{animation:tara 7s linear infinite}@keyframes tara{0%{transform:none;opacity:0}3%{opacity:.8}56%{opacity:.8}60%,to{transform:translateX(252px);opacity:0}}
+.oyna .tepe.t0{animation:tepe0 7s linear infinite}.oyna .tepe.t1{animation:tepe1 7s linear infinite}.oyna .tepe.t2{animation:tepe2 7s linear infinite}
+@keyframes tepe0{0%,16%{fill:#c9d1de}19%,95%{fill:#2cc5bd}to{fill:#c9d1de}}@keyframes tepe1{0%,34%{fill:#c9d1de}37%,95%{fill:#2cc5bd}to{fill:#c9d1de}}@keyframes tepe2{0%,52%{fill:#c9d1de}55%,95%{fill:#2cc5bd}to{fill:#c9d1de}}
+.oyna .yay.t0{animation:yay0 7s linear infinite}.oyna .yay.t1{animation:yay1 7s linear infinite}.oyna .yay.t2{animation:yay2 7s linear infinite}
+@keyframes yay0{0%,16%{opacity:0}19%,95%{opacity:1}to{opacity:0}}@keyframes yay1{0%,36%{opacity:0}40%,95%{opacity:1}to{opacity:0}}@keyframes yay2{0%,54%{opacity:0}58%,95%{opacity:1}to{opacity:0}}
+.oyna .rota{animation:rota 7s ease-in-out infinite}@keyframes rota{0%,4%{stroke-dashoffset:100;opacity:1}38%,50%{stroke-dashoffset:48}82%,95%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:0;opacity:0}}
+.oyna .isaret{animation:isaret 7s ease-in-out infinite}@keyframes isaret{0%,4%{offset-distance:0%;opacity:1}38%,50%{offset-distance:52%}82%,95%{offset-distance:100%;opacity:1}to{offset-distance:100%;opacity:0}}
+.oyna .son{animation:son 7s linear infinite}@keyframes son{0%,80%{stroke:#c9d1de}84%,95%{stroke:#2cc5bd}to{stroke:#c9d1de}}
+.geri i{border:0;border-radius:0;background:linear-gradient(90deg,#8fb9b8 60%,transparent 0) 0 100%/12px 2px repeat-x,linear-gradient(#8fb9b8 60%,transparent 0) 0 0/2px 12px repeat-y,linear-gradient(#8fb9b8 60%,transparent 0) 100% 0/2px 12px repeat-y}
+.oyna .geri i{animation:geri 1s linear infinite}@keyframes geri{to{background-position:-12px 100%,0 -12px,100% 12px}}
+.oyna.iz-maket i.on{animation:nabiz 1.6s ease-out infinite}@keyframes nabiz{0%{box-shadow:0 3px 10px rgba(15,31,69,.35),0 0 0 0 rgba(44,197,189,.6)}80%,to{box-shadow:0 3px 10px rgba(15,31,69,.35),0 0 0 16px rgba(44,197,189,0)}}
+.oyna .h9 .o{animation:hucre .5s ease-out backwards}.oyna .h9 .o~.o{animation-delay:.25s}.oyna .h9 .o~.o~.o{animation-delay:.5s}@keyframes hucre{from{background:#eef1f6;color:#5a6478;transform:scale(.8)}60%{transform:scale(1.08)}}
+.oyna .damga{animation:damga .45s .7s ease-out backwards}@keyframes damga{from{opacity:0;transform:rotate(5deg) scale(1.7)}}
+.bos i{transform-origin:left}.oyna .bos i{animation:yaz 5s ease-in-out infinite}.oyna .bos i:nth-child(2){animation-delay:.35s}.oyna .bos i:nth-child(3){animation-delay:.7s}@keyframes yaz{0%{transform:scaleX(0)}28%,88%{transform:none;opacity:1}to{transform:none;opacity:0}}
+.cubuk i{transform-origin:left}.oyna.cubuk i{animation:dol 1.2s cubic-bezier(.2,.7,.2,1) backwards}.oyna.cubuk span:nth-child(2) i{animation-delay:.6s}@keyframes dol{from{transform:scaleX(0)}}
+.logo-iz{position:relative;width:100%;max-width:360px;margin:auto}.logo-iz img{display:block}
+.logo-iz i{position:absolute;left:3.05%;top:4.92%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--steel)}.oyna.logo-iz i{animation:gidis 1.8s ease-in-out infinite alternate}@keyframes gidis{0%,12%{left:3.05%}88%,to{left:13.01%}}
+.onay .sec button{transition:border-color .2s}.oyna.onay:not(.tamam){animation:bekle 2.4s ease-in-out infinite}@keyframes bekle{50%{box-shadow:0 0 0 6px rgba(242,163,58,.18)}}
