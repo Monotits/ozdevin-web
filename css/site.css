@@ -441,3 +441,17 @@ footer nav a[aria-current=page]:not(.btn){box-shadow:none!important;color:#fff}
 .logo-iz{position:relative;width:100%;max-width:360px;margin:auto}.logo-iz img{display:block}
 .logo-iz i{position:absolute;left:3.05%;top:4.92%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--steel)}.oyna.logo-iz i{animation:gidis 1.8s ease-in-out infinite alternate}@keyframes gidis{0%,12%{left:3.05%}88%,to{left:13.01%}}
 .onay .sec button{transition:border-color .2s}.oyna.onay:not(.tamam){animation:bekle 2.4s ease-in-out infinite}@keyframes bekle{50%{box-shadow:0 0 0 6px rgba(242,163,58,.18)}}
+
+/* ---- sektör ve İzmir sayfaları ---- */
+.sayfa .btn{color:var(--accent-ink)}.sayfa p{max-width:760px}
+.depler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.depler.uc{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.depler.uc{grid-template-columns:minmax(0,1fr)}}@media (max-width:760px){.depler{grid-template-columns:minmax(0,1fr)}}
+.dep{scroll-margin-top:90px;display:flex;flex-direction:column}.dep h3{font-size:23px}.dep .cumle{font-size:17px;color:var(--ink)}
+.dep h4{font:600 16px/1.3 "Outfit",sans-serif;margin:18px 0 6px}.dep dt{font-weight:600;margin-top:8px}.dep dd{color:var(--ink-2);font-size:16px}.dep .liste{color:var(--ink-2);font-size:16px}.dep .olcu{margin-top:auto;padding-top:14px}.dep h4+p{margin-bottom:16px}
+.tablo{overflow-x:auto;border:1px solid rgba(255,255,255,.18);border-radius:14px}.tablo table{border-collapse:collapse;width:100%;min-width:720px;font-size:16px;line-height:1.45}
+.tablo th,.tablo td{text-align:left;vertical-align:top;padding:14px 18px;border-top:1px solid rgba(255,255,255,.14)}.tablo thead th,.tablo thead td{border-top:0;background:rgba(255,255,255,.07);font:600 16px/1.3 "Outfit",sans-serif}.tablo tbody th{font-weight:600}.tablo tbody th a{color:#7fe6e0}.tablo td{color:rgba(255,255,255,.85)}
+.sk-kart{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.sk-kart a{text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:border-color .2s}.sk-kart a:hover{border-color:var(--accent-t)}.sk-kart span{margin-top:auto;padding-top:14px;font-weight:600;color:var(--accent-t)}
+.acikf .card h3{font-size:20px}.acikf .card p{max-width:78ch}.imza{margin-top:24px;font-size:15px;color:var(--ink-2)}
+.sekt-bag{margin-top:18px;font-size:15px;color:rgba(255,255,255,.75)}.sekt-bag a{color:#7fe6e0}
+footer .alt2{width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+.kaydir{display:none;font-size:14px;color:#7fe6e0;margin-bottom:10px}@media (max-width:760px){.kaydir{display:block}}

@@ -1,5 +1,9 @@
 [
  [
+  "Yapay zekâ otomasyonu nedir?",
+  "Yapay zekâ otomasyonu, bir işletmede elle yapılan ve tekrar eden bir işin yapay zekâ destekli bir sisteme devredilmesidir. Klasik otomasyon yalnızca önceden tanımlı adımları uygular. Yapay zekâ ise şartname, fatura ya da e-posta gibi her seferinde farklı yazılmış belgeleri de okuyabilir. Şüpheli durumlarda ve onay gereken adımlarda karar insanda kalır."
+ ],
+ [
   "Özdevin ne yapar?",
   "İşletmenin süreçlerini yerinde inceler, en çok zaman kaybettiren ve hata üreten işleri ölçer, bunları yapay zekâ ile otomatikleştirir. Kurulan sistemin kaydında ve işletmenin geçmiş verisinde gizli kalan örüntüleri arar, gördüğünü dayandığı kayıtlarla raporlar. Sıradaki adım bu bulgularla seçilir."
  ],
