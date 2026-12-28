@@ -87,7 +87,15 @@ if(izm){var ad2=$$('.ekip-ozet .iz li'),nk=$$('i',izm);var yak=function(d){ad2.f
 
 /* ---- grafikler yalnızca ekrandayken hareket eder ---- */
 if(!az&&'IntersectionObserver' in window){var go=new IntersectionObserver(function(e){e.forEach(function(x){x.target.classList.toggle('oyna',x.isIntersecting)})},{threshold:.25});
-  $$('#dongu .wrap,.iz-maket,.kagitlar,.cubuk,.logo-iz,.onay').forEach(function(x){go.observe(x)})}
+  $$('#dongu .wrap,.iz-maket,.kagitlar,.cubuk,.logo-iz,.onay,.yolcu').forEach(function(x){go.observe(x)})}
+
+/* ---- iş yükü hesabı ---- */
+var hs=$('.hesap');
+if(hs){var hf=$('form',hs),sy=function(n){return n.toLocaleString('tr-TR',{maximumFractionDigits:n<10?1:0})},ilk=false;
+  var hsp=function(){var v=function(n){return +hf.elements[n].value},t=v('adet')*v('dk')/60,k=t*v('pay')/100;
+    $$('input',hf).forEach(function(i){var o=$('output',i.parentNode);o.textContent=(i.name==='pay'?'%':'')+sy(+i.value);i.style.setProperty('--d',(i.value-i.min)/(i.max-i.min)*100+'%')});
+    $('[data-h=saat]',hs).textContent=sy(t)+' saat';$('[data-h=kalan]',hs).textContent=sy(k)+' saat';$('[data-h=gun]',hs).textContent=sy(k/8)+' iş günü';$('.terazi2 i',hs).style.width=v('pay')+'%'};
+  hf.addEventListener('input',function(){hsp();if(!ilk){ilk=true;say('hesap','İş yükü hesabı kullanıldı')}});hf.addEventListener('submit',function(e){e.preventDefault()});hsp()}
 
 /* ---- örnek onay kartı ---- */
 var on=$('#onay');

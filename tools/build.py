@@ -6,7 +6,8 @@ T=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(T)
 import sys;sys.path.insert(0,T);sys.dont_write_bytecode=True
 from icerik import *
 from sektor_sayfa import *
-V='23';U='https://ozdevin.com.tr/'
+from ek_icerik import *
+V='24';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Departmanlar'),('5n1k.html','5N1K'),('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -103,8 +104,14 @@ sayfa('index.html','Sanayi İşletmeleri İçin Yapay Zekâ ve Otomasyon · Özd
 {DONGU}
 <section id="yontem"><div class="wrap"><div class="head"><h2>Önce en büyük sürtünme. Sonra sıradaki.</h2><p>Bir sorunu çözüyor, kazancı ölçüyor, biriken kayda bakıp sıradakini birlikte seçiyoruz. Devam edip etmemek her adımda sizin kararınız.</p></div>
 <div class="grid g4 steps">{steps}</div><a class="ok" href="hizmetler.html">Hizmetlerin ayrıntısı →</a></div></section>
+<section class="sik" id="hesap"><div class="wrap"><div class="hesap"><form><h2>Bu iş size ayda kaç saate mal oluyor?</h2>
+<label><span>Ayda kaç kez yapılıyor? <output>400</output></span><input type="range" name="adet" min="10" max="2000" step="10" value="400"></label>
+<label><span>Bir tanesi kaç dakika sürüyor? <output>6</output></span><input type="range" name="dk" min="1" max="120" step="1" value="6"></label>
+<label><span>Ne kadarı sisteme devredilebilir? <output>%50</output></span><input type="range" name="pay" min="10" max="90" step="5" value="50"></label></form>
+<div class="sonuc" aria-live="polite"><p class="bugun"><b data-h="saat">40 saat</b> <span>bugün her ay bu işe gidiyor</span></p><div class="terazi2" aria-hidden="true"><i></i></div><p><b data-h="kalan">20 saat</b> <span>devredilirse başka işe kalır, yaklaşık <em data-h="gun">2,5 iş günü</em></span></p><p class="hnot">Ön hesaptır, devredilecek payı siz seçersiniz. Kurulum ve aylık giderler dahil değildir. Gerçek süreyi keşifte ölçeriz.</p><a class="btn" href="iletisim.html" data-goatcounter-click="cta-hesap">Bu işi anlatın</a></div></div></div></section>
 <section class="dark" id="veri"><div class="wrap veri-ozet v-hibrit"><div class="head" style="margin-bottom:0"><h2>Verinizin nerede işleneceğine siz karar verirsiniz.</h2><p>Bulut, hibrit ya da tamamen kendi sunucunuzda. Hangi işin yerel modelde ne kadar doğru çalıştığını kurulumdan önce sizin verinizle test ederiz.</p><a class="ok" href="hizmetler.html#veri">Üç seçeneği karşılaştırın →</a></div>{vsvg}</div></section>
 <section id="ekip"><div class="wrap ekip-ozet"><div><h2>Muhatabınız bir kişi. Arkasında on bir ajan.</h2>
+<p class="denetci">Kurucu Buğra Günay 11 yıl rapor denetledi. İşletmenize de aynı soruyla bakar: Bu sonucun kanıtı var mı?</p>
 <p class="orn">Örnek: bir teklif otomasyonu talebi</p>
 <ol class="iz"><li data-d="1"><b>Siz anlatırsınız.</b> “Tekliflerimiz üç gün sürüyor.”</li><li data-d="2"><b>Buğra dinler.</b> Hedefi yerinde belirler.</li><li data-d="3"><b>Ajanlar çalışır.</b> Keşif ölçer ve veriyi tarar, Geliştirme kurar, Güvence dener, Takip izler ve raporlar.</li><li data-d="4"><b>Buğra onaylar.</b> Onaylamadığı hiçbir şey size ulaşmaz.</li></ol>
 <a class="ok" href="ekip.html">On bir ajanı tanıyın →</a></div>
@@ -123,8 +130,11 @@ vb=''.join(f'<button type="button" data-v="{i}" aria-pressed="false">{E(a)}</but
 sayfa('hizmetler.html','Yapay Zekâ ve İş Süreci Otomasyonu Hizmetleri · Özdevin','Ücretsiz sektör analizi, iki haftalık süreç ve veri keşfi, yapay zekâ otomasyonu geliştirme, aylık izleme ve örüntü taraması. Bulut, hibrit veya tamamen yerel kurulum.',f'''
 <section class="sayfa"><div class="wrap"><h1>Raporla başlar, ölçümle sürer, veriyle yön bulur.</h1><p>Ekibinizin yükü de verinizdeki sorular da aynı yoldan geçer. Dört hizmet birbirini izler, her birinin sonunda elinizde somut bir şey kalır, devam kararı sizindir.</p></div></section>
 <section><div class="wrap">{hz}</div></section>
+<section class="sik" id="kesif-ici"><div class="wrap"><div class="ikili"><div class="card"><h2>Keşif için sizden ne isteriz?</h2><ul class="liste">{"".join(f"<li>{E(x)}</li>" for x in ISTER)}</ul></div><div class="card o"><h2>İki haftanın sonunda masada ne olur?</h2><ul class="liste">{"".join(f"<li>{E(x)}</li>" for x in KALIR)}</ul><p>Hesap otomasyonu haklı çıkarmıyorsa raporda bunu da okursunuz.</p></div></div></div></section>
 <section class="sik"><div class="wrap"><div class="head"><h2>Neler kuruyoruz?</h2><p>İşletmenize göre birleştirdiğimiz parçalar. Her biri işi yürütürken kaydını da tutar.</p></div><div class="cozum">{cz}</div></div></section>
-<section class="dark" id="veri"><div class="wrap"><div class="head"><h2>Veriniz nereye kadar gider?</h2><p>Her iş aynı hassasiyette değil. İşin hassasiyetine göre üç kurulumdan birini öneriyoruz.</p></div><div class="veri v-hibrit">{vsvg}<div><div class="anahtar" role="group" aria-label="Kurulum seçeneği">{vb}</div>{va}</div></div></div></section>
+<section class="sik" id="gerekmez"><div class="wrap gerek"><div><h2>Her işe yapay zekâ gerekmez.</h2><p>Şu durumlarda size başka bir yol öneririz.</p></div><dl>{"".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a,b in GEREKMEZ)}</dl></div></section>
+<section class="dark" id="veri"><div class="wrap"><div class="head"><h2>Veriniz nereye kadar gider?</h2><p>Her iş aynı hassasiyette değil. İşin hassasiyetine göre üç kurulumdan birini öneriyoruz.</p></div><div class="veri v-hibrit">{vsvg}<div><div class="anahtar" role="group" aria-label="Kurulum seçeneği">{vb}</div>{va}</div></div><h3 class="dk-b">Verinize nasıl dokunuyoruz?</h3><div class="dokun">{"".join(f"<div><h4>{E(a)}</h4><p>{E(b)}</p></div>" for a,b in DOKUN)}</div></div></section>
+<section id="fiyat"><div class="wrap"><div class="head"><h2>Fiyat neye göre belirlenir?</h2><p>Sektör raporu ve ilk görüşme ücretsizdir. Keşfin fiyatı sabittir. Geliştirmenin fiyatı keşifte görülen işe göre çıkar ve en çok şu dördü etkiler.</p></div><div class="grid g4">{"".join(f'<div class="card"><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a,b in FIYAT)}</div><p class="fiyat-not">Kurulumdan sonra model kullanımı, sunucu ve bakım gibi süren giderler olabilir. Bunlar kurulum bedelinden ayrıdır.</p></div></section>
 ''',ld({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n+1,"item":{"@type":"Service","name":h[1],"description":h[3],"provider":{"@id":U+"#org"},"areaServed":"İzmir","url":U+"hizmetler.html#"+h[0]}} for n,h in enumerate(HIZMET)]}))
 
 # ---------------- departmanlar
@@ -199,7 +209,7 @@ sayfa('iletisim.html','İletişim ve Ücretsiz Sektör Analiz Raporu · Özdevin
 <dl><div><dt>E-posta</dt><dd><a href="mailto:info@ozdevin.com.tr">info@ozdevin.com.tr</a></dd></div><div><dt>Telefon</dt><dd id="tel"><button type="button" class="revealbtn" id="telbtn" data-goatcounter-click="telefon-goster">Numarayı göster</button></dd></div><div><dt>Bölge</dt><dd>İzmir ve çevresi</dd></div></dl></div>
 <form id="f" class="panel" novalidate><div class="cift"><label>Adınız soyadınız<input name="ad" required autocomplete="name"></label><label>Firma<input name="firma" required autocomplete="organization"></label></div><div class="cift"><label>Sektör<select name="sektor">{opt}<option value="diger">Diğer</option></select></label><label>Telefon veya e-posta<input name="iletisim" required></label></div>
 <div class="hz"><span id="hz-l">Bunlardan biri mi? Dokunun, mesaja eklensin.</span><div id="hazir" role="group" aria-labelledby="hz-l"></div></div>
-<label>Yoran iş ya da merak ettiğiniz soru<textarea name="mesaj" placeholder="Örn. teklif hazırlamak üç gün sürüyor. Ya da: gecikmeler neden hep aynı ay artıyor?"></textarea></label><p id="uyari" role="alert"></p><button class="btn" type="submit">E-postayı hazırla</button><p class="small">E-posta uygulamanız mesaj yazılmış olarak açılır, göndermek size kalır.</p>
+<label>Yoran iş ya da merak ettiğiniz soru<textarea name="mesaj" placeholder="Örn. teklif hazırlamak üç gün sürüyor. Ya da: gecikmeler neden hep aynı ay artıyor?"></textarea></label><p id="uyari" role="alert"></p><button class="btn" type="submit">E-postayı hazırla</button><p class="small">E-posta uygulamanız mesaj yazılmış olarak açılır, göndermek size kalır. Bu form bilgilerinizi sitede saklamaz.</p>
 <div id="yedek" hidden><p><b>E-posta uygulamanız açılmadıysa</b> mesajı kopyalayıp <a href="mailto:info@ozdevin.com.tr">info@ozdevin.com.tr</a> adresine gönderin.</p><pre></pre><button type="button" class="revealbtn">Mesajı kopyala</button></div></form></div></section>
 <script type="application/json" id="hazir-v">{json.dumps(hazir,ensure_ascii=False)}</script>
 ''',ld({"@context":"https://schema.org","@type":"ContactPage","url":U+"iletisim.html","about":{"@id":U+"#org"}}))
@@ -216,6 +226,7 @@ for x in SEKTOR:
     sayfa(d['dosya'],d['baslik'],d['ozet'],f'''
 <section class="sayfa"><div class="wrap"><h1>{E(d['h1'])}</h1><p>{E(d['giris'])}</p><p style="margin-top:26px"><a class="btn" href="iletisim.html?sektor={x[0]}" data-goatcounter-click="cta-rapor">Ücretsiz sektör raporu isteyin</a></p></div></section>
 <section><div class="wrap"><div class="head"><h2>Önce hangi departmana bakılır?</h2><p>{E(x[3])} Bu yüzden önce şu üçüne bakarız.</p></div><div class="depler uc">{"".join(bolum(x[0],k) for k in x[2])}</div></div></section>
+<section class="sik"><div class="wrap"><div class="head" style="margin-bottom:28px"><h2>{E(YOL[x[0]][0])}</h2><p>Temsilî örnek. Emin olunmayan yerde sistem durur ve sorar.</p></div><ol class="yolcu">{"".join(f'<li{" class=soru" if a=="Soru sorulur" else ""}><b>{E(a)}</b><p>{E(b)}</p></li>' for a,b in YOL[x[0]][1])}</ol></div></section>
 <section class="dark"><div class="wrap"><div class="head"><h2>Dokuz departman tek tabloda</h2></div><p class="kaydir" aria-hidden="true">Tabloyu yana kaydırın →</p><div class="tablo" tabindex="0" role="region" aria-label="Departman tablosu"><table><thead><tr><th scope="col">Departman</th><th scope="col">Sık yaşanan sorun</th><th scope="col">Kurulabilecek çözüm</th><th scope="col">Ölçü</th></tr></thead><tbody>{"".join(f'<tr><th scope="row"><a href="#{k}">{E(DD[k][1])}</a></th><td>{E(SD[x[0]][k][1][0][0])}</td><td>{E(SD[x[0]][k][2][0])}</td><td>{E(SD[x[0]][k][3])}</td></tr>' for k in x[2]+diger)}</tbody></table></div></div></section>
 <section><div class="wrap"><div class="head"><h2>Diğer altı departmanda durum ne?</h2></div><div class="depler">{"".join(bolum(x[0],k) for k in diger)}</div></div></section>
 <section class="sik"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{faq(d['sss'])}{IMZA}</div></section>
