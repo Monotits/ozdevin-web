@@ -7,8 +7,6 @@ GEREKMEZ=[('Belge zaten veri olarak geliyorsa','E-faturanın içeriği sisteme d
 ('Geçmiş kayıt azsa','Birkaç aylık veriden güvenilir bir düzen çıkmayabilir. Önce kaydı düzene sokmak gerekir.'),
 ('Belge okunmuyorsa','Silik tarama ve el yazısında hata artar, insan kontrolü şarttır.')]
 DOKUN=[('Keşifte yalnızca okuruz','ERP ve Excel kayıtlarınızda hiçbir şeyi değiştirmeyiz.'),
-('Yerini baştan konuşuruz','Bulut, hibrit ya da kendi sunucunuz. Karar sizindir.'),
-('Buluta giden veriyi maskeleriz','İsim, telefon ve kimlik bilgisi gönderilmeden önce gizlenir.'),
 ('Canlı sisteme onaysız yazmayız','Taslak hazırlanır, onaydan sonra işlenir.'),
 ('Emin olunmayan alan boş kalır','Sistem o alanı doldurmaz, ekibinize sorar.'),
 ('Aktarılan kaydın izi kalır','Neyin ne zaman işlendiğine sonradan bakılabilir.')]

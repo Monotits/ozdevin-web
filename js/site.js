@@ -125,3 +125,4 @@ if(f){
   $('#telbtn').addEventListener('click',function(){var no=k.map(function(p){return String.fromCharCode.apply(null,p)}).reverse().join(''),a=document.createElement('a');a.href='tel:+9'+no;a.textContent=no.replace(/^(\d{4})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4');$('#tel').replaceChildren(a)},{once:true});
 }
 })();
+(function(){function ac(){var d=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}addEventListener('hashchange',ac);ac()})();

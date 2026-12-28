@@ -4,10 +4,6 @@
   "Yapay zekâ otomasyonu, bir işletmede elle yapılan ve tekrar eden bir işin yapay zekâ destekli bir sisteme devredilmesidir. Klasik otomasyon yalnızca önceden tanımlı adımları uygular. Yapay zekâ ise şartname, fatura ya da e-posta gibi her seferinde farklı yazılmış belgeleri de okuyabilir. Şüpheli durumlarda ve onay gereken adımlarda karar insanda kalır."
  ],
  [
-  "Özdevin ne yapar?",
-  "İşletmenin süreçlerini yerinde inceler, en çok zaman kaybettiren ve hata üreten işleri ölçer, bunları yapay zekâ ile otomatikleştirir. Kurulan sistemin kaydında ve işletmenin geçmiş verisinde gizli kalan örüntüleri arar, gördüğünü dayandığı kayıtlarla raporlar. Sıradaki adım bu bulgularla seçilir."
- ],
- [
   "Yıllardır biriken ERP verimiz var. Otomasyon kurmadan önce veriye bakabilir misiniz?",
   "Evet. Keşif adımında kayıtlarınızı yalnızca okuyarak tarar, tekrar eden gecikmeyi, sapmayı ve birlikte görülen olayları ararız. Gördüğümüzü dayandığı kayıtlarla gösteririz. Anlamlı bir düzen çıkmazsa ya da kayıt yetersizse bunu da açıkça yazarız."
  ],
@@ -24,12 +20,16 @@
   "Hayır. Logo, Mikro, Netsis gibi mevcut ERP'nize, e-postanıza ve dosyalarınıza bağlanarak çalışırız; ekibiniz alışkanlığını değiştirmez."
  ],
  [
-  "Hangi bölgede hizmet veriyorsunuz?",
-  "İzmir merkezli çalışıyoruz; Atatürk OSB, Kemalpaşa, Torbalı, Manisa ve Aliağa başta olmak üzere Ege bölgesindeki 20–250 çalışanlı sanayi işletmelerine yerinde hizmet veriyoruz."
+  "Kurmadan önce deneyebilir miyiz? Bizim çizimlerimizde çalışır mı?",
+  "Bunu sizin belgelerinizle denemeden kimse söyleyemez. Bu yüzden önce kendi çizim, şartname ve kayıtlarınızdan seçilen küçük bir örnekle deneriz. Neyin doğru, neyin yanlış çıktığını görürsünüz, karar ondan sonra verilir."
  ],
  [
-  "Çalışmaya nasıl başlıyoruz?",
-  "İlk başvurunuza, firmanıza göre hazırlanmış ücretsiz sektör analiz raporuyla dönüyoruz. Ardından iki haftalık, sabit fiyatlı keşifle en büyük sürtünme noktasını buluyor, verinizde gizli kalan örüntüleri arıyor ve çözüme oradan başlıyoruz."
+  "Arşivimizde benzer iş yoksa sistem ne yapar?",
+  "“Benzeri bulunamadı” demesi gerekir. Denemede benzeri olan ve olmayan talepleri karışık verip bunu ayrıca sınarız. Bir sistemin bilmediğini söyleyebilmesi, hızlı cevap vermesinden daha değerlidir."
+ ],
+ [
+  "Keşif raporu yalnızca eksikleri mi sıralar?",
+  "Hayır. En çok saat ve hata üreten işler ölçümüyle sıralanır, her biri için ne kurulabileceği ve beklenen kazanç yazar. Hesap otomasyonu haklı çıkarmıyorsa raporda onu da okursunuz."
  ],
  [
   "Hazır bir yazılım paketi mi satıyorsunuz?",
