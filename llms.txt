@@ -35,6 +35,7 @@
 - [Ekip](https://ozdevin.com.tr/ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri, yetkinlikleri, sınırları. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
 - [Özdevin ne demek?](https://ozdevin.com.tr/ozdevin.html): İsmin anlamı ve 1971’e uzanan geçmişi, logo, ilkeler.
 - [İletişim](https://ozdevin.com.tr/iletisim.html)
+- [Kişisel verileriniz](https://ozdevin.com.tr/kisisel-veriler.html): KVKK aydınlatma metni.
 
 ## İletişim
 - E-posta: info@ozdevin.com.tr
