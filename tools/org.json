@@ -52,7 +52,7 @@
       "@type": "Offer",
       "itemOffered": {
        "@type": "Service",
-       "name": "Sektör analiz raporu",
+       "name": "Sektör raporu",
        "description": "İlk başvuruda, firmaya göre hazırlanmış ücretsiz rapor."
       }
      },

@@ -36,7 +36,7 @@ SS={
  ('Termin riski ne kadar erken görülebilir?','Bu, kayıtların ne kadar düzenli tutulduğuna bağlıdır. Kumaş, kesim ve atölye adetleri günlük işleniyorsa geciken model sevk haftasını beklemeden listeye düşer. Geçmiş siparişlerde gecikmenin ilk hangi aşamada başladığı da ayrıca aranabilir.')]),
 }
 IZ=dict(baslik='İzmir Yapay Zekâ ve Otomasyon Danışmanlığı · Özdevin',
- ozet='İzmir ve Manisa’daki sanayi işletmeleri için yerinde yapay zekâ ve otomasyon: Atatürk OSB, Kemalpaşa, Torbalı, Aliağa. İlk görüşme ve sektör analiz raporu ücretsiz.',
+ ozet='İzmir ve Manisa’daki sanayi işletmeleri için yerinde yapay zekâ ve otomasyon: Atatürk OSB, Kemalpaşa, Torbalı, Aliağa. İlk görüşme ve sektör raporu ücretsiz.',
  h1='İzmir’de sanayi işletmeleri için yapay zekâ ve otomasyon',
  giris='Özdevin, İzmir ve çevresinde 20–250 çalışanlı sanayi işletmelerine yapay zekâ ve otomasyon kuran bir firmadır. Atatürk OSB, Kemalpaşa, Torbalı, Aliağa ve Manisa’daki işletmelerde yerinde çalışır, en çok saat ve hata üreten işi ölçer, ona özel çözümü mevcut ERP’ye bağlayarak kurar.',
  neden=[('İş yerinde görülür','Bir formun kaç masada dolaştığı görüşmede anlatılmaz, işin başında görülür. Keşifte ekiplerinizle yan yana çalışırız.'),
@@ -48,6 +48,6 @@ IZ=dict(baslik='İzmir Yapay Zekâ ve Otomasyon Danışmanlığı · Özdevin',
   ['Ne zaman uygun?','İhtiyacınız standart bir işse','Önce yön arıyorsanız','İşiniz hazır programa sığmıyorsa'],
   ['Zayıf yanı','Size özel adımlar dışarıda kalır','Uygulama size kalır','Kurulum öncesi keşif ister']]),
  sss=[('İzmir’de yapay zekâ projesine nereden başlanır?','Tek bir işten başlanır. Önce hangi işin en çok saat ve hata ürettiği ölçülür, sonra yalnızca o iş için çözüm kurulur ve sonuç aynı ölçüyle karşılaştırılır. Özdevin’de bu ilk adım iki haftalık, sabit fiyatlı bir keşiftir.'),
- ('İlk görüşme ücretli mi?','Ücretsizdir. İlk başvuruya firmaya göre hazırlanmış bir sektör analiz raporuyla dönülür, ardından bir saatlik görüşme yapılır. Rapor da görüşme de ücretsizdir.'),
+ ('İlk görüşme ücretli mi?','Ücretsizdir. İlk başvuruya firmaya göre hazırlanmış bir sektör raporuyla dönülür, ardından bir saatlik görüşme yapılır. Rapor da görüşme de ücretsizdir.'),
  ('Hangi büyüklükteki işletmeler için uygun?','Özdevin 20–250 çalışanlı sanayi işletmeleriyle çalışır. Bu ölçekte iş hacmi elle yürütülemeyecek kadar büyük, büyük bir yazılım ekibi kurmak içinse küçük olur.'),
  ('Yapay zekâ kurulumu ne kadar sürer?','Keşif iki hafta, geliştirme dört ila sekiz hafta sürer. Süre, bağlanılacak sistemlerin sayısına ve verinin düzenine göre değişir.')])

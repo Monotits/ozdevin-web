@@ -73,7 +73,7 @@ if(kd){
   function dur(){if(!z)return;clearTimeout(z);z=null;if(kapi)kapi.gonder(null);oy.textContent='Akışı oynat';yz.textContent=bosta}
   function adim(i){if(i>=ak.length){dur();return}goster(ak[i][0]);if(kapi)kapi.gonder(ak[i][0],i===ak.length-1);yz.textContent=(i+1)+'/'+ak.length+'  '+ak[i][1];z=setTimeout(function(){adim(i+1)},2600)}
   oy.addEventListener('click',function(){if(z){dur();return}oy.textContent='Durdur';say('ekip-akis','Ekip akışını oynattı');adim(0)});
-  var hh=location.hash.slice(1);goster(ids.indexOf(hh)<0?'koordinator':hh);
+  var hh=location.hash.slice(1);goster(ids.indexOf(hh)<0?'kurucu':hh);
   import('./sahne.js?v='+window.OZV).then(function(s){kapi=s.kadro(kd,{onSelect:function(id){ac(id)}});window.__sahne=kapi;kapi.select(simdi)}).catch(function(){kd.classList.add('yok3d')});
 }
 
@@ -121,7 +121,7 @@ if(f){
     if(miss.length){u.textContent='Adınızı, firmanızı ve size ulaşabileceğimiz bir telefon ya da e-postayı yazın.';$('[name='+miss[0]+']',f).focus();return}u.textContent='';
     var body='Ad soyad: '+d.get('ad')+'\nFirma: '+d.get('firma')+'\nSektör: '+sl.options[sl.selectedIndex].text+'\nİletişim: '+d.get('iletisim')+'\n\n'+(d.get('mesaj')||'');
     $('pre',yd).textContent=body;yd.hidden=false;say('form-gonder','Analiz formu');
-    location.href=window.OZG('p').href+'?subject='+encodeURIComponent('Sektör analizi talebi · '+d.get('firma'))+'&body='+encodeURIComponent(body);
+    location.href=window.OZG('p').href+'?subject='+encodeURIComponent('Sektör raporu talebi · '+d.get('firma'))+'&body='+encodeURIComponent(body);
   });
   $('button',yd).addEventListener('click',function(){var b=this,ok=function(){b.textContent='Kopyalandı'},el=function(){var r=document.createRange();r.selectNodeContents($('pre',yd));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seçildi, kopyalayın'};navigator.clipboard?navigator.clipboard.writeText($('pre',yd).textContent).then(ok,el):el()});
 }

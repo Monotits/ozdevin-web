@@ -4,6 +4,14 @@
   "Yapay zekâ otomasyonu, bir işletmede elle yapılan ve tekrar eden bir işin yapay zekâ destekli bir sisteme devredilmesidir. Klasik otomasyon yalnızca önceden tanımlı adımları uygular. Yapay zekâ ise şartname, fatura ya da e-posta gibi her seferinde farklı yazılmış belgeleri de okuyabilir. Şüpheli durumlarda ve onay gereken adımlarda karar insanda kalır."
  ],
  [
+  "Hangi işler yapay zekâ ile otomatikleştirilebilir?",
+  "Teklif hazırlama, şartname özetleme, satın alma ve tedarikçi takibi, fatura ve irsaliye eşleştirme, ihracat evrakı, aylık raporlama ve ekipler arası iş takibi otomasyona en uygun işlerdir. Aynı kayıtlar, gecikmenin ve hatanın nerede toplandığını görmek için de taranabilir."
+ ],
+ [
+  "Hazır bir yazılım paketi mi satıyorsunuz?",
+  "Hayır. Her çözüm işletmenin kendisine, sektörüne ve yaşadığı somut probleme göre geliştirilir. Aynı sektördeki iki firmanın en büyük sorunu bile farklı olabilir; bu yüzden işe her zaman o firmanın kendi sürtünme noktasından başlarız."
+ ],
+ [
   "Yıllardır biriken ERP verimiz var. Otomasyon kurmadan önce veriye bakabilir misiniz?",
   "Evet. Keşif adımında kayıtlarınızı yalnızca okuyarak tarar, tekrar eden gecikmeyi, sapmayı ve birlikte görülen olayları ararız. Gördüğümüzü dayandığı kayıtlarla gösteririz. Anlamlı bir düzen çıkmazsa ya da kayıt yetersizse bunu da açıkça yazarız."
  ],
@@ -14,10 +22,6 @@
  [
   "Teknik bilgimiz ve tasarımlarımız nasıl korunur?",
   "Çalışma başlamadan karşılıklı gizlilik sözleşmesi imzalarız. Keşifte kayıtlarınızı yalnızca okuruz, hiçbir şeyi değiştirmeyiz. Tasarım ve maliyet gibi hassas verinin şirketten çıkmasını istemiyorsanız yapay zekâ modeli kendi sunucunuzda çalışır."
- ],
- [
-  "Hangi işler yapay zekâ ile otomatikleştirilebilir?",
-  "Teklif hazırlama, şartname özetleme, satın alma ve tedarikçi takibi, fatura ve irsaliye eşleştirme, ihracat evrakı, aylık raporlama ve ekipler arası iş takibi otomasyona en uygun işlerdir. Aynı kayıtlar, gecikmenin ve hatanın nerede toplandığını görmek için de taranabilir."
  ],
  [
   "Mevcut ERP sistemimizi değiştirmemiz gerekir mi?",
@@ -36,8 +40,12 @@
   "Hayır. En çok saat ve hata üreten işler ölçümüyle sıralanır, her biri için ne kurulabileceği ve beklenen kazanç yazar. Hesap otomasyonu haklı çıkarmıyorsa raporda onu da okursunuz."
  ],
  [
-  "Hazır bir yazılım paketi mi satıyorsunuz?",
-  "Hayır. Her çözüm işletmenin kendisine, sektörüne ve yaşadığı somut probleme göre geliştirilir. Aynı sektördeki iki firmanın en büyük sorunu bile farklı olabilir; bu yüzden işe her zaman o firmanın kendi sürtünme noktasından başlarız."
+  "Fiyat neye göre belirlenir?",
+  "Sektör raporu ve ilk görüşme ücretsizdir, keşfin fiyatı sabittir. Geliştirme fiyatını en çok bağlanacak sistem sayısı, belge çeşidi, verinin düzeni ve kurulumun nerede çalışacağı etkiler. Bu yüzden rakam keşiften sonra netleşir. Model kullanımı, sunucu ve bakım gibi süren giderler kurulum bedelinden ayrıdır."
+ ],
+ [
+  "KOSGEB’in dijital dönüşüm desteği bu işi kapsar mı?",
+  "KOSGEB’in KOBİ Dijital Dönüşüm Destek Programı, imalat sektöründeki küçük ve orta ölçekli işletmelerin makine, donanım ve yazılım giderleri için kullandığı banka kredisinin faizini destekler. Mikro işletmeler kapsam dışıdır ve başvurudan önce yetkili bir danışmandan dijital olgunluk raporu alınması gerekir. Özdevin bu raporu düzenlemez. Aralık 2026 itibarıyla bilgi böyledir, güncel koşulları kosgeb.gov.tr adresinden doğrulayın."
  ],
  [
   "Özdevin tek kişilik bir firma. Size bir şey olursa sistemimiz ne olur?",
@@ -46,13 +54,5 @@
  [
   "Birlikte çalışmayı bırakırsak elimizde ne kalır?",
   "Kurulan sistem, hesaplar, veriniz ve sistemi anlatan belge sizde kalır. Her adımın sonunda elinizde işe yarar bir şey olsun diye işi küçük parçalar hâlinde yürütürüz. Devam etmemek için bir gerekçe göstermeniz gerekmez."
- ],
- [
-  "Fiyat neye göre belirlenir?",
-  "Sektör raporu ve ilk görüşme ücretsizdir, keşfin fiyatı sabittir. Geliştirme fiyatını en çok bağlanacak sistem sayısı, belge çeşidi, verinin düzeni ve kurulumun nerede çalışacağı etkiler. Bu yüzden rakam keşiften sonra netleşir. Model kullanımı, sunucu ve bakım gibi süren giderler kurulum bedelinden ayrıdır."
- ],
- [
-  "KOSGEB’in dijital dönüşüm desteği bu işi kapsar mı?",
-  "KOSGEB’in KOBİ Dijital Dönüşüm Destek Programı, imalat sektöründeki küçük ve orta ölçekli işletmelerin makine, donanım ve yazılım giderleri için kullandığı banka kredisinin faizini destekler. Mikro işletmeler kapsam dışıdır ve başvurudan önce yetkili bir danışmandan dijital olgunluk raporu alınması gerekir. Özdevin bu raporu düzenlemez. Aralık 2026 itibarıyla bilgi böyledir, güncel koşulları kosgeb.gov.tr adresinden doğrulayın."
  ]
 ]

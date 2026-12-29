@@ -498,3 +498,13 @@ footer .alt2{width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.
 .dk-b:has(+.dk-g){margin-bottom:8px}.dk-g{color:rgba(255,255,255,.85);margin-bottom:26px}#dongu .ok{margin-top:28px}
 
 button.gz:not(.revealbtn){background:none;border:0;padding:0;font:inherit;color:var(--accent-t);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.kv .gz+.gz{margin-left:14px}
+
+/* yapı düzeni */
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.panel h3.ad{font-size:28px;line-height:1.15;margin:0}.panel h4{font-size:16px;margin:18px 0 8px}.kurucu-bio h3{font-size:28px}
+.kp summary h3{font-size:22px;font-weight:600;margin:0}.kp summary h3 i{font-weight:400}
+.sg+.sg{margin-top:40px}.sg h3{font-size:22px;margin-bottom:16px}
+.ilke.acik p,.ilke.acik .kanit p{color:var(--ink-2)}.ilke.acik .kanit{border-top-color:var(--line)}.ilke.acik .kanit small{color:var(--accent-t)}
+.vbag{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 40px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;background:#fff;padding:20px 24px;margin-bottom:64px}.vbag p{color:var(--ink-2)}.vbag b{color:var(--ink)}.vbag p+p{display:flex;flex-wrap:wrap;gap:6px 28px}.vbag .ok{margin:0}
+.kesif .sekt-bag{margin:12px 0 0}
+.ilke.acik .cubuk span{background:#dde3ec;color:#fff;isolation:isolate}.ilke.acik .cubuk small{color:var(--ink-2)}
