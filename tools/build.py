@@ -10,7 +10,7 @@ from ek_icerik import *
 from vaka import VAKA
 from mevzuat import *
 from destek import *
-V='36';U='https://ozdevin.com.tr/'
+V='37';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Sektörler'),('vakalar.html','Vakalar'),('ekip.html','Ekip'),('5n1k.html','Sorular')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -18,10 +18,10 @@ ALT=[(SS[k]['dosya'],n) for k,n in (('makine','Makine ve otomotiv'),('gida','Gı
 ALTLIK=[('Hizmetler',[('hizmetler.html#'+h[0],h[1]) for h in HIZMET]+[('hizmetler.html','Tüm hizmetler')]),
 ('Sektörler',ALT[:4]+[('departmanlar.html','Dokuz departman')]),
 ('Kaynaklar',[('vakalar.html','Vaka incelemeleri'),(DSAYFA,'KOBİ destekleri'),(MEVZUAT,'Yapay zekâ mevzuatı'),('5n1k.html','Sık sorulan sorular')]),
-('Özdevin',[('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?'),(IZMIR,'İzmir’de Özdevin'),('iletisim.html','İletişim')])]
+('Özdevin',[('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?'),(IZMIR,'İzmir’de Özdevin'),('iletisim.html','İletişim'),('https://www.linkedin.com/company/ozdevin/','LinkedIn')])]
 def altlik(dosya):
     cur=lambda h:' aria-current="page"' if h==dosya else ''
-    s=''.join(f'<nav aria-labelledby="alt{n}"><h2 id="alt{n}">{E(b)}</h2><ul>{"".join(f'<li><a href="{h}"{cur(h)}>{E(t)}</a></li>' for h,t in l)}</ul></nav>' for n,(b,l) in enumerate(ALTLIK))
+    s=''.join(f'<nav aria-labelledby="alt{n}"><h2 id="alt{n}">{E(b)}</h2><ul>{"".join(f'<li><a href="{h}"{cur(h)}{' target="_blank" rel="noopener"' if h[:4]=="http" else ""}>{E(t)}</a></li>' for h,t in l)}</ul></nav>' for n,(b,l) in enumerate(ALTLIK))
     return f'''<footer><div class="wrap"><div class="alt-ust"><div class="alt-marka"><a class="logo" href="./" aria-label="Özdevin ana sayfa">{LOGO}</a><p>Tekrar eden işi sisteme, biriken veriyi yol haritasına çeviriyoruz.</p><p class="yer">İzmir ve Manisa’daki sanayi işletmeleri için</p></div>{s}</div><div class="alt-dip"><span>© <span id="y">2026</span> Özdevin</span><a href="kisisel-veriler.html"{cur('kisisel-veriler.html')}>Kişisel verileriniz</a></div></div></footer>'''
 def sayfa(dosya,baslik,ozet,govde,ek=''):
     kapanis=BANT.get(dosya) or (('Hangi süreci iyileştirmek istiyorsunuz?','Yazın, firmanıza özel sektör raporunu ilk dönüşümüzde ücretsiz gönderelim.') if dosya in [h for h,_ in ALT] else None)
