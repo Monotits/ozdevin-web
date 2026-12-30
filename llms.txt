@@ -35,6 +35,7 @@
 - [Vakalar](https://ozdevin.com.tr/vakalar.html): Kamuya açık kaynaklardan incelenen beş vaka. Özdevin’in projeleri değildir.
 - [Sorular](https://ozdevin.com.tr/5n1k.html): Altı soruda Özdevin ve sık sorulan sorular.
 - [Ekip](https://ozdevin.com.tr/ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri, yetkinlikleri, sınırları. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
+- [Yapay zekâ mevzuatı](https://ozdevin.com.tr/yapay-zeka-mevzuati.html): Türkiye’de yapay zekâ kullanan işletmeyi ilgilendiren kanun, genelge ve KVKK rehberleri: ne diyor, bağlayıcı mı, işletmede karşılığı ne. Son kontrol 30 Aralık 2026.
 - [Özdevin ne demek?](https://ozdevin.com.tr/ozdevin.html): İsmin anlamı ve 1971’e uzanan geçmişi, logo.
 - [İletişim](https://ozdevin.com.tr/iletisim.html)
 - [Kişisel verileriniz](https://ozdevin.com.tr/kisisel-veriler.html): KVKK aydınlatma metni.

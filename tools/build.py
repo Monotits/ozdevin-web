@@ -8,7 +8,8 @@ from icerik import *
 from sektor_sayfa import *
 from ek_icerik import *
 from vaka import VAKA
-V='29';U='https://ozdevin.com.tr/'
+from mevzuat import *
+V='30';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Sektörler'),('vakalar.html','Vakalar'),('ekip.html','Ekip'),('5n1k.html','Sorular')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -53,7 +54,7 @@ def sayfa(dosya,baslik,ozet,govde,ek=''):
 {govde}
 {k}
 </main>
-<footer><div class="wrap"><span>© <span id="y">2026</span> Özdevin · İzmir</span><nav aria-label="Alt menü">{nav}<a href="ozdevin.html"{" aria-current=page" if dosya=="ozdevin.html" else ""}>Özdevin ne demek?</a><a href="iletisim.html">İletişim</a><a href="kisisel-veriler.html">Kişisel verileriniz</a></nav><nav class="alt2" aria-label="Sektörler ve bölge">{alt}</nav></div></footer>
+<footer><div class="wrap"><span>© <span id="y">2026</span> Özdevin · İzmir</span><nav aria-label="Alt menü">{nav}<a href="ozdevin.html"{" aria-current=page" if dosya=="ozdevin.html" else ""}>Özdevin ne demek?</a><a href="{MEVZUAT}"{" aria-current=page" if dosya==MEVZUAT else ""}>Mevzuat</a><a href="iletisim.html">İletişim</a><a href="kisisel-veriler.html">Kişisel verileriniz</a></nav><nav class="alt2" aria-label="Sektörler ve bölge">{alt}</nav></div></footer>
 <script>window.OZV='{V}'</script>
 <script src="js/site.js?v={V}"></script>
 <script data-goatcounter="https://ozdevin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -64,7 +65,7 @@ def sayfa(dosya,baslik,ozet,govde,ek=''):
 def harita(link=False):
     et=''.join((f'<a class="et" data-dept="{d[0]}" href="departmanlar.html#{d[0]}" aria-label="{E(d[1])}"><span class="u">{E(d[1])}</span><span class="k">{KISA[d[0]]}</span></a>' if link else f'<button type="button" class="et" data-dept="{d[0]}" aria-pressed="false" aria-label="{E(d[1])}"><span class="u">{E(d[1])}</span><span class="k">{KISA[d[0]]}</span></button>') for d in DEPT)
     return f'<div class="harita"><canvas aria-hidden="true"></canvas>{et}</div>'
-BANT={'index.html':('Sizde hangi iş bekliyor?','Yazın, firmanıza özel sektör raporunu ilk dönüşümüzde ücretsiz gönderelim.'),'vakalar.html':('Benzer bir sorun sizde de var mı?','Yazın, nereden başlanacağını firmanıza özel sektör raporunda gösterelim.'),'hizmetler.html': ('İlk adım ücretsiz: sektör raporu.', 'Yazın, ilk dönüşümüzde gönderelim.'), 'departmanlar.html': ('Sizde hangisi bekliyor?', 'Sizi yoran işi ya da verinizde merak ettiğinizi yazın, sektör raporunu ilk dönüşümüzde gönderelim.'), '5n1k.html': ('Yedinci soru sizden.', 'Yazın, cevabıyla birlikte sektör raporunuzu gönderelim.'), 'ekip.html': ('Karşınızda Buğra Günay olur.', 'Yazın, sektör raporunuzu göndersin. İlk görüşme de ücretsiz, bir saat sürer.'), 'ozdevin.html': ('Sizde kendi kendine yürümeyen iş hangisi?', 'Onu ya da verinizde merak ettiğinizi yazın, firmanıza özel sektör raporunu ilk dönüşümüzde gönderelim.')}
+BANT={MEVZUAT:('Yapay zekâyı kuralına uygun kurmak ister misiniz?','Yazın, hangi işin hangi veriyle yapılabileceğini sektör raporunuzda gösterelim.'),'index.html':('Sizde hangi iş bekliyor?','Yazın, firmanıza özel sektör raporunu ilk dönüşümüzde ücretsiz gönderelim.'),'vakalar.html':('Benzer bir sorun sizde de var mı?','Yazın, nereden başlanacağını firmanıza özel sektör raporunda gösterelim.'),'hizmetler.html': ('İlk adım ücretsiz: sektör raporu.', 'Yazın, ilk dönüşümüzde gönderelim.'), 'departmanlar.html': ('Sizde hangisi bekliyor?', 'Sizi yoran işi ya da verinizde merak ettiğinizi yazın, sektör raporunu ilk dönüşümüzde gönderelim.'), '5n1k.html': ('Yedinci soru sizden.', 'Yazın, cevabıyla birlikte sektör raporunuzu gönderelim.'), 'ekip.html': ('Karşınızda Buğra Günay olur.', 'Yazın, sektör raporunuzu göndersin. İlk görüşme de ücretsiz, bir saat sürer.'), 'ozdevin.html': ('Sizde kendi kendine yürümeyen iş hangisi?', 'Onu ya da verinizde merak ettiğinizi yazın, firmanıza özel sektör raporunu ilk dönüşümüzde gönderelim.')}
 ANAHTAR='<div class="durum"><div class="anahtar" role="group" aria-label="Akış görünümü"><button type="button" data-mod="bugun" aria-pressed="true">Bugün</button><button type="button" data-mod="ozdevin" aria-pressed="false">Özdevin ile</button></div><p aria-live="polite"></p></div>'
 li=lambda x:''.join(f'<li>{E(i)}</li>' for i in x)
 
@@ -136,7 +137,7 @@ sayfa('hizmetler.html','Yapay Zekâ ve İş Süreci Otomasyonu Hizmetleri · Öz
 <section class="sik" id="fiyat"><div class="wrap"><div class="head"><h2>Fiyat neye göre belirlenir?</h2><p>Sektör raporu ve ilk görüşme ücretsizdir. Keşfin fiyatı sabittir. Geliştirmenin fiyatı keşifte görülen işe göre çıkar ve en çok şu dördü etkiler.</p></div><div class="grid g4">{"".join(f'<div class="card"><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a,b in FIYAT)}</div><p class="fiyat-not">Kurulumdan sonra model kullanımı, sunucu ve bakım gibi süren giderler olabilir. Bunlar kurulum bedelinden ayrıdır.</p></div></section>
 <section class="sik"><div class="wrap"><div class="head"><h2>Neler kuruyoruz?</h2><p>İşletmenize göre birleştirdiğimiz parçalar. Her biri işi yürütürken kaydını da tutar.</p></div><div class="cozum">{cz}</div></div></section>
 <section class="sik" id="gerekmez"><div class="wrap gerek"><div><h2>Her işe yapay zekâ gerekmez.</h2><p>Şu durumlarda size başka bir yol öneririz.</p></div><dl>{"".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a,b in GEREKMEZ)}</dl></div></section>
-<section class="dark" id="veri"><div class="wrap"><div class="head"><h2>Veriniz nereye kadar gider?</h2><p>Her iş aynı hassasiyette değil. İşin hassasiyetine göre üç kurulumdan birini öneriyoruz.</p></div><div class="veri v-hibrit">{vsvg}<div><div class="anahtar" role="group" aria-label="Kurulum seçeneği">{vb}</div>{va}</div></div><h3 class="dk-b">Verinize nasıl dokunuyoruz?</h3><p class="dk-g">Çalışma başlamadan karşılıklı gizlilik sözleşmesi imzalarız.</p><div class="dokun">{"".join(f"<div><h4>{E(a)}</h4><p>{E(b)}</p></div>" for a,b in DOKUN)}</div></div></section>
+<section class="dark" id="veri"><div class="wrap"><div class="head"><h2>Veriniz nereye kadar gider?</h2><p>Her iş aynı hassasiyette değil. İşin hassasiyetine göre üç kurulumdan birini öneriyoruz.</p></div><div class="veri v-hibrit">{vsvg}<div><div class="anahtar" role="group" aria-label="Kurulum seçeneği">{vb}</div>{va}</div></div><h3 class="dk-b">Verinize nasıl dokunuyoruz?</h3><p class="dk-g">Çalışma başlamadan karşılıklı gizlilik sözleşmesi imzalarız.</p><div class="dokun">{"".join(f"<div><h4>{E(a)}</h4><p>{E(b)}</p></div>" for a,b in DOKUN)}</div><a class="ok" href="{MEVZUAT}">KVKK iş yerinde yapay zekâ için ne diyor? →</a></div></section>
 {ILKE}
 ''',ld({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":n+1,"item":{"@type":"Service","name":h[1],"description":h[3],"provider":{"@id":U+"#org"},"areaServed":"İzmir","url":U+"hizmetler.html#"+h[0]}} for n,h in enumerate(HIZMET)]}))
 
@@ -166,7 +167,7 @@ assert len(SSS)==14
 sayfa('5n1k.html','Yapay Zekâ Otomasyonu Nedir? Sık Sorulan Sorular · Özdevin','Yapay zekâ otomasyonu nedir, hangi işlerde kullanılır, veriler dışarı çıkar mı? Özdevin ne yapar, nerede çalışır, ne kadar sürer, nasıl ilerler, neden gerekir, kim yapar? Altı soruda kısa cevaplar ve sık sorulan sorular.',f'''
 <section class="sayfa" style="padding-bottom:20px"><div class="wrap"><h1>Altı soruda Özdevin</h1></div></section>
 <section class="dark" style="padding:8px 0 80px"><div class="wrap"><div class="cipler" role="group" aria-label="Sorular">{yz}</div><div class="kup-alan"><div class="sahne2"><div class="kup">{yz.replace("<button ","<button tabindex=-1 ")}</div></div><div class="cevap" aria-live="polite">{cv}</div></div></div></section>
-<section id="sss"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{sq}</div></section>
+<section id="sss"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{sq}<aside class="vbag son"><p><b>Hukuki tarafını mı merak ediyorsunuz?</b> Kanun ve KVKK rehberlerini sade bir dille özetledik.</p><p><a class="ok" href="{MEVZUAT}">Yapay zekâ mevzuatı →</a></p></aside></div></section>
 ''',ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in SSS]}))
 
 # ---------------- ekip
@@ -269,10 +270,26 @@ sayfa('kisisel-veriler.html','Kişisel Verileriniz: Aydınlatma Metni · Özdevi
 <section><div class="wrap"><div class="kv">{"".join(f"<div><h2>{E(a)}</h2><div>{b}</div></div>" for a,b in KV)}</div><p class="imza">Son güncelleme: <time datetime="2026-12-28">28 Aralık 2026</time></p></div></section>
 ''')
 
+# ---------------- mevzuat
+B0=BELGE[0]
+kay=lambda b:f'<p class="vk">Kaynak: <a href="{E(b[10])}" target="_blank" rel="noopener">{E(b[2])}, {E(b[1])}</a></p>'
+mb=''.join(f'''<article class="card belge" id="{b[0]}"><p class="bt"><span class="{"zor" if b[6]=="Bağlayıcı" else ""}">{E(b[6])}</span>{E(b[2])} · <time datetime="{b[3]}">{E(b[4])}</time></p><h3>{E(b[1])}</h3><div><div><h4>Ne diyor?</h4><ul class="liste">{li(b[8])}</ul></div><div><h4>İşletmede karşılığı</h4><p>{E(b[9])}</p><h4>Kimi ilgilendirir?</h4><p>{E(b[7])}.</p>{kay(b)}</div></div></article>''' for b in BELGE[1:])
+sayfa(MEVZUAT,'Yapay Zekâ Mevzuatı: Türkiye’de Kanun ve KVKK Rehberleri · Özdevin','Türkiye’de iş yerinde yapay zekâ kullanmanın kuralları: KVKK’nın 2026 rehberi, gölge yapay zekâ, yurt dışına veri aktarımı, 6698 sayılı Kanun. Ne diyor, bağlayıcı mı, işletmeniz ne yapmalı?',f'''
+<section class="sayfa"><div class="wrap"><h1>İşinizde yapay zekâ kullanmanın kuralları</h1><p>Türkiye’deki kanun, genelge ve KVKK rehberlerini okuduk, bir işletme sahibinin işine yarayacak kısmını sade dille yazdık. Yeni belge yayımlandıkça ekliyoruz.</p><p class="kontrol">Son kontrol: <time datetime="{KONTROL[0]}">{KONTROL[1]}</time></p></div></section>
+<section><div class="wrap"><div class="head"><h2>Bugünkü durum</h2></div><div class="depler uc">{"".join(f'<div class="card"><h3>{E(a)}</h3><p>{E(b)}</p><a class="ok" href="#{c}">{E(d)} →</a></div>' for a,b,c,d in OZET)}</div></div></section>
+<section class="sik" id="{B0[0]}"><div class="wrap"><article class="vaka mv"><header><div><p class="vt">KVKK rehberi · <time datetime="{B0[3]}">{B0[4]}</time></p><h2>{E(B0[1])}</h2></div><p class="mvo">Çalışanlarınız yapay zekâyı siz bilmeden kullanıyor olabilir. Rehber buna “gölge yapay zekâ” diyor ve kuralını koymayı öneriyor.</p></header>
+<div class="mvi"><h3>Kontrolsüz kullanımın altı riski</h3><dl class="risk">{"".join(f"<div><dt>{E(a)}</dt><dd>{E(b)}</dd></div>" for a,b in RISK)}</dl>
+<h3>Herkese açık bir araca ne yazılır, ne yazılmaz?</h3><p>Rehber tek tip bir liste vermiyor, bazı kuruluşların kurallarından örnek aktarıyor. Biz sanayi işletmesine göre uyarladık.</p><div class="yy"><div><h4>Yazılabilir</h4><ul class="liste">{li(OLUR)}</ul><p>İçinde kişisel veri ve ticari sır yoksa.</p></div><div class="hayir"><h4>Yazılmamalı</h4><ul class="liste">{li(OLMAZ)}</ul><p>Sağlık, finans ve hukuk bilgisinde daha da dikkatli olun.</p></div></div>
+<h3>İşletmenizde beş adımda nasıl uygulanır?</h3><p>Rehberin önerilerini küçük bir ekip için sıraya koyduk. Sıralama Özdevin’in yorumudur.</p><ol class="mva">{"".join(f"<li><b>{E(a)}</b> {E(b)}</li>" for a,b in ADIM)}</ol>{kay(B0)}</div></article></div></section>
+<section class="dark" id="liste"><div class="wrap"><div class="head"><h2>Belgeler tek tabloda</h2><p>Kanun bağlar, rehber yol gösterir. Aradaki farkı bilmek neyin zorunlu olduğunu netleştirir.</p></div><p class="kaydir" aria-hidden="true">Tabloyu yana kaydırın →</p><div class="tablo" tabindex="0" role="region" aria-label="Mevzuat tablosu"><table><thead><tr><th scope="col">Belge</th><th scope="col">Yayımlayan</th><th scope="col">Tarih</th><th scope="col">Bağlayıcı mı?</th><th scope="col">Kimi ilgilendirir?</th></tr></thead><tbody>{"".join(f'<tr><th scope="row"><a href="#{b[0]}">{E(b[1])}</a></th><td>{E(b[2])}</td><td>{E(b[4])}</td><td>{E(b[6])}</td><td>{E(b[7])}</td></tr>' for b in BELGE)}</tbody></table></div></div></section>
+<section><div class="wrap"><div class="head"><h2>Diğer belgeler ne diyor?</h2></div><div class="belgeler">{mb}</div></div></section>
+<section class="sik"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{faq(MSSS)}<p class="vson">Bu sayfa bilgilendirme amaçlıdır, hukuki görüş değildir. Karar vermeden önce belgenin aslına bakın ve hukukçunuza danışın.</p>{IMZA.replace(TARIH[0],KONTROL[0]).replace(TARIH[1],KONTROL[1])}</div></section>
+''',ld({"@context":"https://schema.org","@graph":[{"@type":"Article","@id":U+MEVZUAT+"#makale","headline":"Türkiye’de iş yerinde yapay zekâ kullanmanın kuralları","description":"Yapay zekâ kullanan işletmeyi ilgilendiren kanun, genelge ve KVKK rehberleri.","inLanguage":"tr-TR","datePublished":"2026-12-30","dateModified":KONTROL[0],"author":{"@type":"Person","@id":U+"#bugra","name":"Buğra Günay"},"publisher":{"@type":"ProfessionalService","@id":U+"#org","name":"Özdevin","url":U},"mainEntityOfPage":U+MEVZUAT,"citation":[{"@type":"Legislation" if b[5] in ("Kanun","Genelge") else "CreativeWork","name":b[1],"datePublished":b[3],"url":b[10],"publisher":{"@type":"GovernmentOrganization","name":"Kişisel Verileri Koruma Kurumu" if b[2]=="KVKK" else b[2]}} for b in BELGE]},faqld(MSSS)]}))
+
 # eski adres
 open(R+'/logo.html','w').write(f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Özdevin ne demek?</title><link rel="canonical" href="{U}ozdevin.html"><meta http-equiv="refresh" content="0;url=ozdevin.html#logo"></head><body><a href="ozdevin.html#logo">Bu sayfa taşındı</a></body></html>\n')
 bugun=datetime.date.today().isoformat()
-open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{U}{p}</loc><lastmod>{bugun}</lastmod></url>\n' for p in ['']+[h for h,_ in NAV]+[h for h,_ in ALT]+['ozdevin.html','iletisim.html','kisisel-veriler.html'])+'</urlset>\n')
+open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{U}{p}</loc><lastmod>{bugun}</lastmod></url>\n' for p in ['']+[h for h,_ in NAV]+[h for h,_ in ALT]+[MEVZUAT,'ozdevin.html','iletisim.html','kisisel-veriler.html'])+'</urlset>\n')
 l=open(R+'/llms.txt').read();i=l.index('## Sayfalar');j=l.index('## İletişim')
 open(R+'/llms.txt','w').write(l[:i]+f'''## Sayfalar
 - [Ana sayfa]({U}): İş ve veri döngüsü, örnek rapor, şirket haritası.
@@ -282,6 +299,7 @@ open(R+'/llms.txt','w').write(l[:i]+f'''## Sayfalar
 - [Vakalar]({U}vakalar.html): Kamuya açık kaynaklardan incelenen beş vaka. Özdevin’in projeleri değildir.
 - [Sorular]({U}5n1k.html): Altı soruda Özdevin ve sık sorulan sorular.
 - [Ekip]({U}ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri, yetkinlikleri, sınırları. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
+- [Yapay zekâ mevzuatı]({U}{MEVZUAT}): Türkiye’de yapay zekâ kullanan işletmeyi ilgilendiren kanun, genelge ve KVKK rehberleri: ne diyor, bağlayıcı mı, işletmede karşılığı ne. Son kontrol {KONTROL[1]}.
 - [Özdevin ne demek?]({U}ozdevin.html): İsmin anlamı ve 1971’e uzanan geçmişi, logo.
 - [İletişim]({U}iletisim.html)
 - [Kişisel verileriniz]({U}kisisel-veriler.html): KVKK aydınlatma metni.

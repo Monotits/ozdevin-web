@@ -12,3 +12,8 @@ Sayfalar elle düzenlenmez, `tools/build.py` üretir.
 Ajanların görünümü değişirse duran görseller de yenilenir:
 
     python3 tools/portre.py
+
+## Mevzuat sayfasına belge eklemek
+
+`tools/mevzuat.py` içindeki `BELGE` listesine bir kayıt eklenir, `KONTROL` tarihi güncellenir, derlenir.
+Yalnızca Türkiye mevzuatı girer. Belge resmî kaynağından okunmadan eklenmez, bağlayıcı olup olmadığı yazılır.
