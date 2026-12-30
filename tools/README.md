@@ -17,3 +17,9 @@ Ajanların görünümü değişirse duran görseller de yenilenir:
 
 `tools/mevzuat.py` içindeki `BELGE` listesine bir kayıt eklenir, `KONTROL` tarihi güncellenir, derlenir.
 Yalnızca Türkiye mevzuatı girer. Belge resmî kaynağından okunmadan eklenmez, bağlayıcı olup olmadığı yazılır.
+
+## Destek ve vaka eklemek
+
+- Destek: `tools/destek.py` içindeki `DESTEK` listesi, `DKONTROL` tarihi. Tutar ve şart kurumun kendi sayfasından okunur.
+- Vaka: `tools/vaka.py` içindeki `VAKA` listesi. İlk üç vaka ana sayfada görünür.
+- css ya da js değişirse `tools/build.py` içindeki `V` artırılır, sonra `python3 tools/build.py`.

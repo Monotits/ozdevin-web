@@ -9,14 +9,15 @@ from sektor_sayfa import *
 from ek_icerik import *
 from vaka import VAKA
 from mevzuat import *
-V='35';U='https://ozdevin.com.tr/'
+from destek import *
+V='36';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Sektörler'),('vakalar.html','Vakalar'),('ekip.html','Ekip'),('5n1k.html','Sorular')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
 ALT=[(SS[k]['dosya'],n) for k,n in (('makine','Makine ve otomotiv'),('gida','Gıda ve tarım'),('lojistik','Lojistik ve gümrük'),('tekstil','Tekstil ve hazır giyim'))]+[(IZMIR,'İzmir')]
 ALTLIK=[('Hizmetler',[('hizmetler.html#'+h[0],h[1]) for h in HIZMET]+[('hizmetler.html','Tüm hizmetler')]),
 ('Sektörler',ALT[:4]+[('departmanlar.html','Dokuz departman')]),
-('Kaynaklar',[('vakalar.html','Vaka incelemeleri'),(MEVZUAT,'Yapay zekâ mevzuatı'),('5n1k.html','Sık sorulan sorular')]),
+('Kaynaklar',[('vakalar.html','Vaka incelemeleri'),(DSAYFA,'KOBİ destekleri'),(MEVZUAT,'Yapay zekâ mevzuatı'),('5n1k.html','Sık sorulan sorular')]),
 ('Özdevin',[('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?'),(IZMIR,'İzmir’de Özdevin'),('iletisim.html','İletişim')])]
 def altlik(dosya):
     cur=lambda h:' aria-current="page"' if h==dosya else ''
@@ -73,7 +74,7 @@ def sayfa(dosya,baslik,ozet,govde,ek=''):
 def harita(link=False):
     et=''.join((f'<a class="et" data-dept="{d[0]}" href="departmanlar.html#{d[0]}" aria-label="{E(d[1])}"><span class="u">{E(d[1])}</span><span class="k">{KISA[d[0]]}</span></a>' if link else f'<button type="button" class="et" data-dept="{d[0]}" aria-pressed="false" aria-label="{E(d[1])}"><span class="u">{E(d[1])}</span><span class="k">{KISA[d[0]]}</span></button>') for d in DEPT)
     return f'<div class="harita"><canvas aria-hidden="true"></canvas>{et}</div>'
-BANT={MEVZUAT:('Yapay zekâyı kuralına uygun kurmak ister misiniz?','Yazın, hangi işin hangi veriyle yapılabileceğini sektör raporunuzda gösterelim.'),'index.html':('Hangi süreci iyileştirmek istiyorsunuz?','Yazın, firmanıza özel sektör raporunu ilk dönüşümüzde ücretsiz gönderelim.'),'vakalar.html':('Benzer bir sorun sizde de var mı?','Yazın, nereden başlanacağını firmanıza özel sektör raporunda gösterelim.'),'hizmetler.html': ('İlk adım ücretsiz: sektör raporu.', 'Yazın, ilk dönüşümüzde gönderelim.'), 'departmanlar.html': ('Hangi süreci iyileştirmek istiyorsunuz?', 'Sürecinizi ya da verinizle ilgili sorunuzu yazın, sektör raporunu ilk dönüşümüzde gönderelim.'), '5n1k.html': ('Burada yanıtını bulamadığınız bir soru mu var?', 'Yazın, yanıtıyla birlikte sektör raporunuzu gönderelim.'), 'ekip.html': ('İlk görüşmeyi kurucu Buğra Günay yapar.', 'Yazın, firmanıza özel sektör raporunu gönderelim. İlk görüşme ücretsizdir ve bir saat sürer.'), 'ozdevin.html': ('Hangi işin kendiliğinden ilerlemesini istersiniz?', 'Sürecinizi ya da verinizle ilgili sorunuzu yazın, firmanıza özel sektör raporunu ilk dönüşümüzde gönderelim.')}
+BANT={DSAYFA:('Hangi süreçten başlamalısınız?','Yazın, firmanıza özel sektör raporunu gönderelim. Destek başvurusu için de iyi bir başlangıç noktası olur.'),MEVZUAT:('Yapay zekâyı kuralına uygun kurmak ister misiniz?','Yazın, hangi işin hangi veriyle yapılabileceğini sektör raporunuzda gösterelim.'),'index.html':('Hangi süreci iyileştirmek istiyorsunuz?','Yazın, firmanıza özel sektör raporunu ilk dönüşümüzde ücretsiz gönderelim.'),'vakalar.html':('Benzer bir sorun sizde de var mı?','Yazın, nereden başlanacağını firmanıza özel sektör raporunda gösterelim.'),'hizmetler.html': ('İlk adım ücretsiz: sektör raporu.', 'Yazın, ilk dönüşümüzde gönderelim.'), 'departmanlar.html': ('Hangi süreci iyileştirmek istiyorsunuz?', 'Sürecinizi ya da verinizle ilgili sorunuzu yazın, sektör raporunu ilk dönüşümüzde gönderelim.'), '5n1k.html': ('Burada yanıtını bulamadığınız bir soru mu var?', 'Yazın, yanıtıyla birlikte sektör raporunuzu gönderelim.'), 'ekip.html': ('İlk görüşmeyi kurucu Buğra Günay yapar.', 'Yazın, firmanıza özel sektör raporunu gönderelim. İlk görüşme ücretsizdir ve bir saat sürer.'), 'ozdevin.html': ('Hangi işin kendiliğinden ilerlemesini istersiniz?', 'Sürecinizi ya da verinizle ilgili sorunuzu yazın, firmanıza özel sektör raporunu ilk dönüşümüzde gönderelim.')}
 ANAHTAR='<div class="durum"><div class="anahtar" role="group" aria-label="Akış görünümü"><button type="button" data-mod="bugun" aria-pressed="true">Bugün</button><button type="button" data-mod="ozdevin" aria-pressed="false">Özdevin ile</button></div><p aria-live="polite"></p></div>'
 li=lambda x:''.join(f'<li>{E(i)}</li>' for i in x)
 
@@ -172,7 +173,7 @@ assert len(SSS)==10
 sayfa('5n1k.html','Yapay Zekâ Otomasyonu Nedir? Sık Sorulan Sorular · Özdevin','Yapay zekâ otomasyonu nedir, hangi işlerde kullanılır, veriler dışarı çıkar mı? Özdevin ne yapar, nerede çalışır, ne kadar sürer, nasıl ilerler, neden gerekir, kim yapar? Altı soruda kısa cevaplar ve sık sorulan sorular.',f'''
 <section class="sayfa" style="padding-bottom:20px"><div class="wrap"><h1>Altı soruda Özdevin</h1></div></section>
 <section class="dark" style="padding:8px 0 80px"><div class="wrap"><div class="cipler" role="group" aria-label="Sorular">{yz}</div><div class="kup-alan"><div class="sahne2"><div class="kup">{yz.replace("<button ","<button tabindex=-1 ")}</div></div><div class="cevap" aria-live="polite">{cv}</div></div></div></section>
-<section id="sss"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{sq}<aside class="vbag son"><p><b>Hukuki çerçeve:</b> Kanun ve KVKK rehberlerini sade bir dille özetledik.</p><p><a class="ok" href="{MEVZUAT}">Yapay zekâ mevzuatı →</a></p></aside></div></section>
+<section id="sss"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{sq}<aside class="vbag son"><p><b>Kaynaklar:</b> Devlet desteklerini ve yapay zekâ kurallarını sade bir dille özetledik.</p><p><a class="ok" href="{MEVZUAT}">Yapay zekâ mevzuatı →</a> <a class="ok" href="{DSAYFA}">KOBİ destekleri →</a></p></aside></div></section>
 ''',ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in SSS]}))
 
 # ---------------- ekip
@@ -226,7 +227,7 @@ sayfa('iletisim.html','İletişim ve Ücretsiz Sektör Raporu · Özdevin','Ücr
 ''',ld({"@context":"https://schema.org","@type":"ContactPage","url":U+"iletisim.html","about":{"@id":U+"#org"}}))
 
 # ---------------- sektör sayfaları
-VBAG={'makine':[('cizim','Doğru çizimi sormadan bulmak'),('vinc','Özel vinci baştan çizmemek')],'gida':[('firin','Fırında iade ekmeği azaltmak')],'tekstil':[('kompresor','Kompresör durmadan önce haber vermek')],'lojistik':[]}
+VBAG={'makine':[('parca','Eksik parçayı önceden görmek'),('cizim','Doğru çizimi sormadan bulmak'),('vinc','Özel vinci baştan çizmemek')],'gida':[('firin','Fırında iade ekmeği azaltmak')],'tekstil':[('kompresor','Kompresör durmadan önce haber vermek')],'lojistik':[]}
 def vb1(k):
     return '' if not VBAG[k] else f'''<aside class="vbag"><p><b>Benzer işletmelerde ne yapıldı?</b> Kamuya açık kaynaklardan incelediğimiz uygulamalar.</p><p>{"".join(f'<a class="ok" href="vakalar.html#{v}">{E(t)} →</a>' for v,t in VBAG[k])}</p></aside>'''
 def bolum(x,k,b='h3'):
@@ -292,10 +293,19 @@ sayfa(MEVZUAT,'Yapay Zekâ Mevzuatı: Türkiye’de Kanun ve KVKK Rehberleri · 
 <section class="sik"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{faq(MSSS)}<p class="vson">Bilgilendirme amaçlıdır, hukuki görüş yerine geçmez.</p>{IMZA.replace(TARIH[0],KONTROL[0]).replace(TARIH[1],KONTROL[1])}</div></section>
 ''',ld({"@context":"https://schema.org","@graph":[{"@type":"Article","@id":U+MEVZUAT+"#makale","headline":"Türkiye’de iş yerinde yapay zekâ kullanmanın kuralları","description":"Yapay zekâ kullanan işletmeyi ilgilendiren kanun, genelge ve KVKK rehberleri.","inLanguage":"tr-TR","datePublished":"2026-12-30","dateModified":KONTROL[0],"author":{"@type":"Person","@id":U+"#bugra","name":"Buğra Günay"},"publisher":{"@type":"ProfessionalService","@id":U+"#org","name":"Özdevin","url":U},"mainEntityOfPage":U+MEVZUAT,"citation":[{"@type":"Legislation" if b[5] in ("Kanun","Genelge") else "CreativeWork","name":b[1],"datePublished":b[3],"url":b[10],"publisher":{"@type":"GovernmentOrganization","name":"Kişisel Verileri Koruma Kurumu" if b[2]=="KVKK" else b[2]}} for b in BELGE]},faqld(MSSS)]}))
 
+# ---------------- destekler
+dk=lambda d:f'''<article class="card belge dst" id="{d[0]}"><p class="bt"><span class="d-{d[3]}">{E(d[4])}</span>{E(d[2])}</p><h3>{E(d[1])}</h3><div><div class="drk"><b>{E(d[5])}</b><small>{E(d[6])}</small></div><div><h4>Ne karşılıyor?</h4><ul class="liste">{li(d[8])}</ul></div><div><h4>Kime uygun?</h4><p>{E(d[7])}.</p><h4>Nasıl başvurulur?</h4><p>{E(d[9])}</p><p class="vk"><a href="{E(d[10])}" target="_blank" rel="noopener">Resmî program sayfası</a></p></div></div></article>'''
+sayfa(DSAYFA,'KOBİ’ler için Yapay Zekâ ve Dijital Dönüşüm Destekleri 2027 · Özdevin','KOSGEB YÖNDE, KOBİ Dijital Dönüşüm, TÜBİTAK 1507 ve 1711: yapay zekâ ve otomasyon yatırımı için hangi destek kime uygun, ne kadar karşılıyor, başvuru açık mı?',f'''
+<section class="sayfa"><div class="wrap"><h1>Yapay zekâ ve dijital dönüşüm için KOBİ destekleri</h1><p>Otomasyon yatırımında yararlanabileceğiniz devlet destekleri: kime uygun, ne karşılıyor, başvuru açık mı?</p><p class="kontrol">Son kontrol: <time datetime="{DKONTROL[0]}">{DKONTROL[1]}</time></p></div></section>
+<section><div class="wrap"><div class="head"><h2>Hangi destek size uygun?</h2></div><div class="yon4">{"".join(f'<a class="card" href="#{b}"><p>{E(a)}</p><h3>{E(c)}</h3><span>{E(d)} →</span></a>' for a,b,c,d in YON)}</div></div></section>
+<section class="sik"><div class="wrap"><div class="head"><h2>Programlar</h2></div><div class="belgeler">{"".join(dk(d) for d in DESTEK)}</div></div></section>
+<section class="sik"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{faq(DSSS)}<p class="vson">Tutar ve şartlar değişebilir. Başvurudan önce resmî program sayfasını kontrol edin.</p>{IMZA.replace(TARIH[0],DKONTROL[0]).replace(TARIH[1],DKONTROL[1])}</div></section>
+''',ld({"@context":"https://schema.org","@graph":[{"@type":"Article","@id":U+DSAYFA+"#makale","headline":"KOBİ’ler için yapay zekâ ve dijital dönüşüm destekleri","inLanguage":"tr-TR","datePublished":"2026-12-30","dateModified":DKONTROL[0],"author":{"@type":"Person","@id":U+"#bugra","name":"Buğra Günay"},"publisher":{"@type":"ProfessionalService","@id":U+"#org","name":"Özdevin","url":U},"mainEntityOfPage":U+DSAYFA,"about":[{"@type":"GovernmentService","name":d[1],"url":d[10],"provider":{"@type":"GovernmentOrganization","name":d[2]}} for d in DESTEK]},faqld(DSSS)]}))
+
 # eski adres
 open(R+'/logo.html','w').write(f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Özdevin ne demek?</title><link rel="canonical" href="{U}ozdevin.html"><meta http-equiv="refresh" content="0;url=ozdevin.html#logo"></head><body><a href="ozdevin.html#logo">Bu sayfa taşındı</a></body></html>\n')
 bugun=datetime.date.today().isoformat()
-open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{U}{p}</loc><lastmod>{bugun}</lastmod></url>\n' for p in ['']+[h for h,_ in NAV]+[h for h,_ in ALT]+[MEVZUAT,'ozdevin.html','iletisim.html','kisisel-veriler.html'])+'</urlset>\n')
+open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{U}{p}</loc><lastmod>{bugun}</lastmod></url>\n' for p in ['']+[h for h,_ in NAV]+[h for h,_ in ALT]+[DSAYFA,MEVZUAT,'ozdevin.html','iletisim.html','kisisel-veriler.html'])+'</urlset>\n')
 l=open(R+'/llms.txt').read();i=l.index('## Sayfalar');j=l.index('## İletişim')
 open(R+'/llms.txt','w').write(l[:i]+f'''## Sayfalar
 - [Ana sayfa]({U}): İş ve veri döngüsü, örnek rapor, şirket haritası.
@@ -305,6 +315,7 @@ open(R+'/llms.txt','w').write(l[:i]+f'''## Sayfalar
 - [Vakalar]({U}vakalar.html): Makine, gıda ve tekstilden, kamuya açık kaynaklardan incelenen uygulama örnekleri.
 - [Sorular]({U}5n1k.html): Altı soruda Özdevin ve sık sorulan sorular.
 - [Ekip]({U}ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri ve yetkinlikleri. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
+- [KOBİ yapay zekâ destekleri]({U}{DSAYFA}): KOSGEB YÖNDE, KOBİ Dijital Dönüşüm, TÜBİTAK 1507 ve 1711: kime uygun, ne karşılıyor, başvuru açık mı. Son kontrol {DKONTROL[1]}.
 - [Yapay zekâ mevzuatı]({U}{MEVZUAT}): Türkiye’de yapay zekâ kullanan işletmeyi ilgilendiren kanun, genelge ve KVKK rehberleri: ne diyor, bağlayıcı mı, işletmede karşılığı ne. Son kontrol {KONTROL[1]}.
 - [Özdevin ne demek?]({U}ozdevin.html): İsmin anlamı ve 1971’e uzanan geçmişi, logo.
 - [İletişim]({U}iletisim.html)
