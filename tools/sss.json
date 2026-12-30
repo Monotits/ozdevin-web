@@ -13,46 +13,30 @@
  ],
  [
   "Yıllardır biriken ERP verimiz var. Otomasyon kurmadan önce veriye bakabilir misiniz?",
-  "Evet. Keşif adımında kayıtlarınızı yalnızca okuyarak tarar, tekrar eden gecikmeyi, sapmayı ve birlikte görülen olayları ararız. Gördüğümüzü dayandığı kayıtlarla gösteririz. Anlamlı bir düzen çıkmazsa ya da kayıt yetersizse bunu da açıkça yazarız."
+  "Evet. Keşif adımında geçmiş kayıtlarınızı tarar, tekrar eden gecikmeleri, sapmaları ve birlikte görülen olayları çıkarırız. Bulgular, dayandığı kayıtlarla birlikte raporda yer alır."
  ],
  [
   "Verilerimiz şirket dışına çıkmak zorunda mı?",
-  "Hayır. Hassas işler için yapay zekâ modeli tamamen kendi sunucunuzda çalışabilir. Hassasiyeti düşük işler bulutta, hassas olanlar şirket içinde işlenen hibrit kurulum da mümkündür. Hangi işin yerel modelde ne doğrulukla çalıştığını kurulumdan önce test ederiz."
- ],
- [
-  "Teknik bilgimiz ve tasarımlarımız nasıl korunur?",
-  "Çalışma başlamadan karşılıklı gizlilik sözleşmesi imzalarız. Keşifte kayıtlarınızı yalnızca okuruz, hiçbir şeyi değiştirmeyiz. Tasarım ve maliyet gibi hassas verinin şirketten çıkmasını istemiyorsanız yapay zekâ modeli kendi sunucunuzda çalışır."
+  "Hayır. Yapay zekâ modeli tamamen kendi sunucunuzda çalışabilir. Hassas işlerin şirket içinde, diğerlerinin bulutta yürütüldüğü hibrit kurulum da mümkündür. Çalışma öncesinde karşılıklı gizlilik sözleşmesi imzalanır."
  ],
  [
   "Mevcut ERP sistemimizi değiştirmemiz gerekir mi?",
   "Hayır. Logo, Mikro, Netsis gibi mevcut ERP'nize, e-postanıza ve dosyalarınıza bağlanarak çalışırız; ekibiniz alışkanlığını değiştirmez."
  ],
  [
-  "Kurmadan önce deneyebilir miyiz? Bizim çizimlerimizde çalışır mı?",
-  "Bunu sizin belgelerinizle denemeden kimse söyleyemez. Bu yüzden önce kendi çizim, şartname ve kayıtlarınızdan seçilen küçük bir örnekle deneriz. Neyin doğru, neyin yanlış çıktığını görürsünüz, karar ondan sonra verilir."
+  "Kurmadan önce kendi belgelerimizle deneyebilir miyiz?",
+  "Evet. Kendi çizim, şartname ve kayıtlarınızdan seçilen bir örnekle ön deneme yapılır. Kurulum kararını sonucu gördükten sonra verirsiniz."
  ],
  [
-  "Arşivimizde benzer iş yoksa sistem ne yapar?",
-  "“Benzeri bulunamadı” demesi gerekir. Denemede benzeri olan ve olmayan talepleri karışık verip bunu ayrıca sınarız. Bir sistemin bilmediğini söyleyebilmesi, hızlı cevap vermesinden daha değerlidir."
- ],
- [
-  "Keşif raporu yalnızca eksikleri mi sıralar?",
-  "Hayır. En çok saat ve hata üreten işler ölçümüyle sıralanır, her biri için ne kurulabileceği ve beklenen kazanç yazar. Beklenen kazanç yatırımı karşılamıyorsa bu da raporda belirtilir."
+  "Kurulan sistemi Özdevin olmadan da kullanabilir miyiz?",
+  "Evet. Sistem sizin hesaplarınızda ya da sizin sunucunuzda çalışır. Kurulum, veri ve işleyişi anlatan teknik belge size teslim edilir, sistemi başka bir yazılımcı da devralabilir."
  ],
  [
   "Fiyat neye göre belirlenir?",
-  "Sektör raporu ve ilk görüşme ücretsizdir, keşfin fiyatı sabittir. Geliştirme fiyatını en çok bağlanacak sistem sayısı, belge çeşidi, verinin düzeni ve kurulumun nerede çalışacağı etkiler. Bu yüzden rakam keşiften sonra netleşir. Model kullanımı, sunucu ve bakım gibi süren giderler kurulum bedelinden ayrıdır."
+  "Sektör raporu ve ilk görüşme ücretsizdir, keşfin fiyatı sabittir. Geliştirme fiyatı bağlanacak sistem sayısına, belge çeşidine, verinin düzenine ve kurulum yerine göre keşif sonunda belirlenir. Model kullanımı, sunucu ve bakım giderleri kurulum bedelinden ayrıdır."
  ],
  [
   "KOSGEB’in dijital dönüşüm desteği bu işi kapsar mı?",
-  "KOSGEB’in KOBİ Dijital Dönüşüm Destek Programı, imalat sektöründeki küçük ve orta ölçekli işletmelerin makine, donanım ve yazılım giderleri için kullandığı banka kredisinin faizini destekler. Mikro işletmeler kapsam dışıdır ve başvurudan önce yetkili bir danışmandan dijital olgunluk raporu alınması gerekir. Özdevin bu raporu düzenlemez. Aralık 2026 itibarıyla bilgi böyledir, güncel koşulları kosgeb.gov.tr adresinden doğrulayın."
- ],
- [
-  "Özdevin tek kişilik bir firma. Size bir şey olursa sistemimiz ne olur?",
-  "Sistemi bize bağımlı kalmayacak şekilde kurarız: sizin hesaplarınızda ya da sizin sunucunuzda çalışır, bizim bilgisayarımıza ihtiyaç duymaz. ERP’niz ve alıştığınız araçlar da yerinde durur. Nasıl çalıştığını, neye bağlandığını ve bir sorun çıkarsa nasıl durdurulacağını anlatan belgeyi teslimde veririz. Böylece başka bir yazılımcı kaldığı yerden devralabilir."
- ],
- [
-  "Birlikte çalışmayı bırakırsak elimizde ne kalır?",
-  "Kurulan sistem, hesaplar, veriniz ve sistemi anlatan belge sizde kalır. Her adımın sonunda elinizde işe yarar bir şey olsun diye işi küçük parçalar hâlinde yürütürüz. Devam etmemek için bir gerekçe göstermeniz gerekmez."
+  "KOSGEB’in KOBİ Dijital Dönüşüm Destek Programı, imalat sektöründeki küçük ve orta ölçekli işletmelerin makine, donanım ve yazılım giderleri için kullandığı banka kredisinin faizini destekler. Başvurudan önce yetkili bir danışmandan dijital olgunluk raporu alınması gerekir. Güncel koşullar kosgeb.gov.tr adresinde yer alır."
  ]
 ]

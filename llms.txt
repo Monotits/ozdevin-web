@@ -6,7 +6,6 @@
 - Hazır paket yok: her çözüm işletmeye, sektöre ve soruna özel geliştirilir.
 - Tek yol: keşifte sürece ve geçmiş veriye birlikte bakılır; otomasyon işi yürütürken kayıt tutar, bu kayıtta da örüntü aranır, sıradaki adım bulguya göre seçilir.
 - Veriye bakmak için önce otomasyon kurulması gerekmez.
-- Örüntü garanti edilmez: aranır, dayandığı kayıtlarla gösterilir, çıkmazsa çıkmadığı yazılır.
 
 ## Hizmetler
 - Sektör raporu (ücretsiz): İlk başvuruda, firmaya göre hazırlanmış rapor; sektörün ortak sorunları, uygulanabilir çözümler, veride bakılabilecek sorular.
@@ -17,7 +16,6 @@
 ## Veri güvenliği
 - Çalışma başlamadan karşılıklı gizlilik sözleşmesi imzalanır.
 - Bulut, hibrit veya tamamen yerel (şirketin kendi sunucusunda çalışan açık kaynak model) kurulum seçenekleri.
-- Hangi işin yerel modelde ne doğrulukla çalıştığı kurulumdan önce müşterinin verisiyle test edilir.
 
 ## Sektörler
 - Makine ve otomotiv yan sanayi, gıda ve tarım ihracatı, lojistik ve gümrük, tekstil ve hazır giyim.
@@ -32,9 +30,9 @@
 - [Lojistik ve gümrükte yapay zekâ ve belge otomasyonu](https://ozdevin.com.tr/lojistik-gumruk-otomasyon.html): Belgeden beyan taslağı, navlun teklifi, masraf eşleştirme ve yük durumu bildirimi: lojistik ve gümrük işletmelerinde yapay zekâ nerede işe yarar, ne ölçülür?
 - [Tekstil ve hazır giyimde yapay zekâ ve otomasyon](https://ozdevin.com.tr/tekstil-hazir-giyim-otomasyon.html): Model maliyeti, kumaş termini, fason atölye takibi ve koli listesi: tekstil ve hazır giyim işletmelerinde yapay zekâ nerede işe yarar, ne ölçülür?
 - [İzmir’de sanayi işletmeleri için yapay zekâ ve otomasyon](https://ozdevin.com.tr/izmir-yapay-zeka-otomasyon.html): İzmir ve Manisa’daki sanayi işletmeleri için yerinde yapay zekâ ve otomasyon: Atatürk OSB, Kemalpaşa, Torbalı, Aliağa. İlk görüşme ve sektör raporu ücretsiz.
-- [Vakalar](https://ozdevin.com.tr/vakalar.html): Kamuya açık kaynaklardan incelenen beş vaka. Özdevin’in projeleri değildir.
+- [Vakalar](https://ozdevin.com.tr/vakalar.html): Makine, gıda ve tekstilden, kamuya açık kaynaklardan incelenen uygulama örnekleri.
 - [Sorular](https://ozdevin.com.tr/5n1k.html): Altı soruda Özdevin ve sık sorulan sorular.
-- [Ekip](https://ozdevin.com.tr/ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri, yetkinlikleri, sınırları. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
+- [Ekip](https://ozdevin.com.tr/ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri ve yetkinlikleri. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
 - [Yapay zekâ mevzuatı](https://ozdevin.com.tr/yapay-zeka-mevzuati.html): Türkiye’de yapay zekâ kullanan işletmeyi ilgilendiren kanun, genelge ve KVKK rehberleri: ne diyor, bağlayıcı mı, işletmede karşılığı ne. Son kontrol 30 Aralık 2026.
 - [Özdevin ne demek?](https://ozdevin.com.tr/ozdevin.html): İsmin anlamı ve 1971’e uzanan geçmişi, logo.
 - [İletişim](https://ozdevin.com.tr/iletisim.html)

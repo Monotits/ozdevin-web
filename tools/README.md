@@ -25,3 +25,6 @@ Metinler kurumsal ve ölçülü yazılır.
 - Masalsı ya da konuşma dilinde kalıp kullanılmaz ("dinler", "yoran iş", "arkasında on bir ajan").
 - Departman cümleleri kelime oyunu değil, sorunun açık tarifidir.
 - Ajanlar kişi gibi değil, görev tanımıyla anlatılır.
+- Savunma dili kullanılmaz. Dürüstlük, gizlilik ve güvenlik tekrar tekrar vurgulanmaz, bir kez ve gerektiği yerde söylenir.
+- Kaynak yazmak yeterlidir, ardından "bizim projemiz değildir" ya da "rakam doğrulanamadı" türü uyarı eklenmez.
+- "Bulamazsak yazarız", "şunu yapmayız" yerine ne yapıldığı ve ne teslim edildiği anlatılır.
