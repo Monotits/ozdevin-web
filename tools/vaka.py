@@ -1,4 +1,4 @@
-"""Kamuya açık kaynaklardan incelenen vakalar. Sayfada kaynak yazılır, ayrıca uyarı eklenmez."""
+"""Kamuya açık kaynaklardan incelenen vakalar."""
 # id, başlık, etiket, (rakam, açıklama), beyan, [(başlık, metin)...], başlangıç adımları, ölçüler, (kaynak adı, url)
 VAKA=[
 ('cizim','Doğru çizimi, yerini bilen kişiye sormadan bulmak','Makine ve otomotiv yan sanayi · ABD · 2026',('%90’dan fazla','daha kısa arama süresi'),'Kaynak: CADDi',
