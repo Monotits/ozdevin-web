@@ -132,8 +132,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 .small{font-size:13px;color:var(--muted)}
 
 .revealbtn{font:inherit;font-size:16px;font-weight:600;color:var(--accent-t);background:none;border:1.5px solid var(--accent-t);border-radius:8px;padding:6px 14px;cursor:pointer}
-footer{background:var(--steel);color:rgba(255,255,255,.65);padding:36px 0;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .loopnote{margin-top:18px;font-family:"Outfit",system-ui,sans-serif;font-size:14px;color:var(--ink-2)}
 h1,h2,h3,summary{font-family:"Outfit",system-ui,sans-serif;font-weight:600}
 
@@ -307,7 +305,6 @@ a.ok:hover{text-decoration:underline;text-underline-offset:4px}
 .kapanis{background:var(--steel-2);color:#fff;padding:56px 0}
 .kapanis .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .kapanis h2{font-size:clamp(24px,3vw,34px);line-height:1.2}.kapanis p{color:rgba(255,255,255,.8);margin-top:6px}
-footer nav{all:unset;display:flex;gap:18px;flex-wrap:wrap}footer nav a{font-size:14px;padding:0!important;border:0!important}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .sayfa h1{max-width:none}
@@ -315,7 +312,6 @@ footer nav{all:unset;display:flex;gap:18px;flex-wrap:wrap}footer nav a{font-size
 .btn{font-family:inherit}
 .cevap p.kisa{color:#fff}
 .et .k{display:none}
-footer nav a[aria-current=page]:not(.btn){box-shadow:none!important;color:#fff}
 .veri-ozet{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}.veri-ozet svg{width:100%;height:auto}
 @media (max-width:860px){.veri-ozet{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.et .u{display:none}.et .k{display:inline}.harita,.kesif .harita{height:330px}.harita .et{font-size:12px;padding:5px 9px}section{padding:64px 0}section.sik{padding-top:0}.sayfa{padding:48px 0 40px}.hero.iki{padding:44px 0 36px}.kesif .panel{min-height:0}}
@@ -453,7 +449,6 @@ footer nav a[aria-current=page]:not(.btn){box-shadow:none!important;color:#fff}
 .sk-kart{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.sk-kart a{text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:border-color .2s}.sk-kart a:hover{border-color:var(--accent-t)}.sk-kart span{margin-top:auto;padding-top:14px;font-weight:600;color:var(--accent-t)}
 .acikf .card h3{font-size:20px}.acikf .card p{max-width:78ch}.imza{margin-top:24px;font-size:15px;color:var(--ink-2)}
 .sekt-bag{margin-top:18px;font-size:15px;color:rgba(255,255,255,.75)}.sekt-bag a{color:#7fe6e0}
-footer .alt2{width:100%;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
 .kaydir{display:none;font-size:14px;color:#7fe6e0;margin-bottom:10px}@media (max-width:760px){.kaydir{display:block}}
 
 /* ---- keşfin içi, gerekmeyen işler, veri, fiyat ---- */
@@ -518,3 +513,14 @@ button.gz:not(.revealbtn){background:none;border:0;padding:0;font:inherit;color:
 .belgeler{display:grid;gap:22px}.belge{padding:32px;scroll-margin-top:90px}.belge h3{font-size:24px;line-height:1.25;margin:12px 0 20px}.belge>div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px}.belge .liste{color:var(--ink-2);font-size:16px}.belge p+h4{margin-top:18px}
 .card .bt{font-size:15px}.bt span{display:inline-block;background:#e0f6f4;color:var(--accent-t);font-weight:600;border-radius:6px;padding:2px 10px;margin-right:12px}.bt .zor{background:var(--steel);color:#fff}#is-yerinde{scroll-margin-top:60px}
 @media (max-width:820px){.risk,.yy,.belge>div{grid-template-columns:minmax(0,1fr)}.mvi{padding:26px 22px}.belge{padding:24px 22px}}
+
+/* alt bölüm */
+footer{background:var(--steel);color:rgba(255,255,255,.72);padding:72px 0 28px;font-size:16px}
+.alt-ust{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:48px 40px}
+.alt-marka .logo svg{height:34px;width:auto}.alt-marka p{margin-top:20px;max-width:30ch;font-size:17px;color:rgba(255,255,255,.85)}.alt-marka .yer{margin-top:10px;font-size:15px;color:rgba(255,255,255,.72)}
+footer nav{all:unset;display:block}footer nav h2{font:600 17px/1.3 "Outfit",sans-serif;color:#fff;margin-bottom:12px}footer ul{list-style:none}
+footer nav a:not(.btn),.alt-dip a{display:inline-block;padding:6px 0;border:0;font-size:16px;line-height:1.4;color:rgba(255,255,255,.76);text-decoration:none;opacity:1}
+footer nav a:hover,.alt-dip a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}footer nav a[aria-current=page]:not(.btn),.alt-dip a[aria-current=page]{box-shadow:none;color:#7fe6e0}
+.alt-dip{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:15px}.alt-dip a{font-size:15px}
+@media (max-width:1000px){.alt-ust{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 28px}.alt-marka{grid-column:1/-1}.alt-marka p{max-width:none}}
+@media (max-width:760px){footer{padding:52px 0 24px}.alt-ust{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.alt-dip{margin-top:40px}footer nav a:not(.btn){padding:8px 0}}

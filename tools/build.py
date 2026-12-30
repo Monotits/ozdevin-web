@@ -9,11 +9,19 @@ from sektor_sayfa import *
 from ek_icerik import *
 from vaka import VAKA
 from mevzuat import *
-V='30';U='https://ozdevin.com.tr/'
+V='31';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Sektörler'),('vakalar.html','Vakalar'),('ekip.html','Ekip'),('5n1k.html','Sorular')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
 ALT=[(SS[k]['dosya'],n) for k,n in (('makine','Makine ve otomotiv'),('gida','Gıda ve tarım'),('lojistik','Lojistik ve gümrük'),('tekstil','Tekstil ve hazır giyim'))]+[(IZMIR,'İzmir')]
+ALTLIK=[('Hizmetler',[('hizmetler.html#'+h[0],h[1]) for h in HIZMET]+[('hizmetler.html','Tüm hizmetler')]),
+('Sektörler',ALT[:4]+[('departmanlar.html','Dokuz departman')]),
+('Kaynaklar',[('vakalar.html','Vaka incelemeleri'),(MEVZUAT,'Yapay zekâ mevzuatı'),('5n1k.html','Sık sorulan sorular')]),
+('Özdevin',[('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?'),(IZMIR,'İzmir’de Özdevin'),('iletisim.html','İletişim')])]
+def altlik(dosya):
+    cur=lambda h:' aria-current="page"' if h==dosya else ''
+    s=''.join(f'<nav aria-labelledby="alt{n}"><h2 id="alt{n}">{E(b)}</h2><ul>{"".join(f'<li><a href="{h}"{cur(h)}>{E(t)}</a></li>' for h,t in l)}</ul></nav>' for n,(b,l) in enumerate(ALTLIK))
+    return f'''<footer><div class="wrap"><div class="alt-ust"><div class="alt-marka"><a class="logo" href="./" aria-label="Özdevin ana sayfa">{LOGO}</a><p>Tekrar eden işi sisteme, biriken veriyi yol haritasına çeviriyoruz.</p><p class="yer">İzmir ve Manisa’daki sanayi işletmeleri için</p></div>{s}</div><div class="alt-dip"><span>© <span id="y">2026</span> Özdevin</span><a href="kisisel-veriler.html"{cur('kisisel-veriler.html')}>Kişisel verileriniz</a></div></div></footer>'''
 def sayfa(dosya,baslik,ozet,govde,ek=''):
     kapanis=BANT.get(dosya) or (('Sizde hangisi bekliyor?','Yazın, firmanıza özel sektör raporunu ilk dönüşümüzde ücretsiz gönderelim.') if dosya in [h for h,_ in ALT] else None)
     url=U+('' if dosya=='index.html' else dosya)
@@ -54,7 +62,7 @@ def sayfa(dosya,baslik,ozet,govde,ek=''):
 {govde}
 {k}
 </main>
-<footer><div class="wrap"><span>© <span id="y">2026</span> Özdevin · İzmir</span><nav aria-label="Alt menü">{nav}<a href="ozdevin.html"{" aria-current=page" if dosya=="ozdevin.html" else ""}>Özdevin ne demek?</a><a href="{MEVZUAT}"{" aria-current=page" if dosya==MEVZUAT else ""}>Mevzuat</a><a href="iletisim.html">İletişim</a><a href="kisisel-veriler.html">Kişisel verileriniz</a></nav><nav class="alt2" aria-label="Sektörler ve bölge">{alt}</nav></div></footer>
+{altlik(dosya)}
 <script>window.OZV='{V}'</script>
 <script src="js/site.js?v={V}"></script>
 <script data-goatcounter="https://ozdevin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
