@@ -9,7 +9,7 @@ GEREKMEZ=[('Belge zaten veri olarak geliyorsa','E-faturanın içeriği sisteme d
 DOKUN=[('Keşifte yalnızca okuruz','ERP ve Excel kayıtlarınızda hiçbir şeyi değiştirmeyiz.'),
 ('Canlı sisteme onaysız yazmayız','Taslak hazırlanır, onaydan sonra işlenir.'),
 ('Emin olunmayan alan boş kalır','Sistem o alanı doldurmaz, ekibinize sorar.'),
-('Aktarılan kaydın izi kalır','Neyin ne zaman işlendiğine sonradan bakılabilir.')]
+('Her aktarım kayıt altına alınır','Neyin ne zaman işlendiğine sonradan bakılabilir.')]
 FIYAT=[('Bağlanacak sistem sayısı','Tek bir ERP’ye bağlanmak ile ERP, e-posta ve depo programını birlikte bağlamak aynı iş yükü değildir.'),
 ('Belge çeşidi','On tedarikçinin on ayrı fatura düzeni daha çok deneme ister.'),
 ('Verinin düzeni','Eksik ve çift kayıtlar önce ayıklanır.'),

@@ -24,8 +24,8 @@ BELGE=[
  'Bugün işletmenize yeni bir yükümlülük getirmez. Sonradan çıkabilecek destek ve düzenlemelerin yönünü gösterir.','https://www.resmigazete.gov.tr/eskiler/2026/08/20260818-8.pdf'),
 ]
 OZET=[('Yapay zekâya özel bir kanun yok.','30 Aralık 2026 itibarıyla yürürlükte böyle bir kanuna rastlamadık. Meclis’e sunulan teklifler var, kanunlaşmadılar.','eylem-plani','Eylem planı'),
-('Kişisel veri varsa 6698 geçerli.','Kanun teknolojiye bakmaz. Ad, telefon ya da özgeçmiş yapay zekâya giriyorsa kurallar aynen işler.','kanun-6698','Kanun ne istiyor?'),
-('KVKK “yasaklayın” demiyor.','Mart 2026 rehberi toptan yasağın gerçekçi sonuç vermeyeceğini söylüyor. Önerdiği yol, kuralını yazmak.','is-yerinde','Rehberin incelemesi')]
+('Kişisel veri varsa 6698 geçerli.','Kanun, kullanılan teknolojiden bağımsız olarak uygulanır. Ad, telefon ya da özgeçmiş yapay zekâya giriyorsa aynı kurallar geçerlidir.','kanun-6698','Kanun ne istiyor?'),
+('KVKK toptan yasak önermiyor.','Mart 2026 rehberi toptan yasağın gerçekçi sonuç vermeyeceğini söylüyor. Önerdiği yol, kuralını yazmak.','is-yerinde','Rehberin incelemesi')]
 RISK=[('Denetlenebilirlik','Hangi veriyle, hangi gerekçeyle bu sonuca varıldı? Kayıt yoksa sonradan bulunamaz.'),
 ('Karar kalitesi','Araç yanlış ya da taraflı cevap verebilir. Kontrol edilmeyen cevap işe hata olarak girer.'),
 ('Ticari sır','Tasarım, kaynak kod ya da strateji dışarıdaki bir araca yazıldığında üzerindeki kontrol zayıflar.'),
@@ -34,11 +34,11 @@ RISK=[('Denetlenebilirlik','Hangi veriyle, hangi gerekçeyle bu sonuca varıldı
 ('Kişisel veri','Müşteri ya da çalışan bilgisi hukuka aykırı biçimde işlenebilir, başkasının eline geçebilir.')]
 OLUR=['Fikir üretmek, başlık ve taslak denemek','Bir metnin dilini düzeltmek','İnternette zaten açık olan bir konuyu özetletmek']
 OLMAZ=['Müşteri dosyası ve iç yazışma','Personel ve aday bilgisi','Teknik resim, ürün tasarımı, kaynak kod, ticari sır']
-ADIM=[('Sorun.','Kim, hangi aracı, hangi iş için kullanıyor? Amaç ceza değil, tabloyu görmek.'),
+ADIM=[('Mevcut durumu belirleyin.','Kim, hangi aracı, hangi iş için kullanıyor?'),
 ('Aracı seçin.','Kullanılacak araçları işletme belirlesin, erişimi göreve göre versin.'),
 ('Bir sayfa kural yazın.','Ne yazılabilir, ne yazılamaz, çıkan sonuç nerede kullanılır?'),
 ('Kontrol edeni belirleyin.','Müşteriye, kayda ya da karara giden her çıktıyı bir insan okusun.'),
-('Anlatın.','Kuralı duyurun, örnekle gösterin, takılanın soracağı kişi belli olsun.')]
+('Ekibi bilgilendirin.','Kuralı duyurun, örneklerle açıklayın ve soruların iletileceği kişiyi belirleyin.')]
 MSSS=[('Gölge yapay zekâ nedir?','Çalışanların, işletmenin bilgisi, onayı ya da kontrolü olmadan işte yapay zekâ aracı kullanmasıdır. KVKK, Mart 2026 tarihli rehberinde bunun birçok kuruluşta günlük hayatın parçası olduğunu belirtiyor.'),
 ('Çalışanlarım ChatGPT gibi araçları işte kullanabilir mi?','Kullanabilir, bunu toptan yasaklayan bir kural bulmadık. Kişisel veri girilecekse 6698 sayılı Kanun’a uymak gerekir. KVKK, hangi aracın hangi işte ve hangi bilgiyle kullanılacağını yazılı bir kurala bağlamayı öneriyor.'),
 ('ChatGPT’ye müşteri bilgisi yazmak yurt dışına veri aktarımı sayılır mı?','Hizmet sağlayıcı yurt dışındaysa ve yazdığınız metin kişisel veri içeriyorsa sayılabilir. KVKK’nın 15 soruluk rehberi, böyle bir aktarımın Kanun’un 9. maddesine uygun yapılması gerektiğini söylüyor. En kolay önlem kişisel veriyi hiç yazmamaktır. Yazılması gerekiyorsa yerel model ya da standart sözleşme gibi yollar değerlendirilir.'),

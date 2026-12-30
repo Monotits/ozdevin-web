@@ -14,7 +14,7 @@ m.addEventListener('click',function(){var a=n.classList.toggle('acik');m.setAttr
 
 /* ---- 3D sahneler ---- */
 var hk=$('.harita:not(.kadro)'),sk=$('.simge');
-var MOD={bugun:'Turuncular bekleyen işler. Departmanların kapısında birikiyor, nedeni hiçbir yerde yazmıyor.',ozdevin:'Aynı işler beklemeden ilerliyor. Her geçiş kayda düşüyor, örüntü o kayıtta aranıyor.'};
+var MOD={bugun:'Turuncu kutular bekleyen işleri gösterir. İşler departmanlar arasında birikir, nedeni kayda geçmez.',ozdevin:'İşler beklemeden ilerler. Her geçiş kayda alınır, örüntü bu kayıtlarda aranır.'};
 if(hk){
   var kutu=hk.closest('[data-harita]'),tip=kutu.dataset.harita,api=null,secili=null,dugme=$$('[data-mod]',kutu),yazi=$('.durum p',kutu),elle=false;
   var mod=function(v){bas(dugme,dugme.filter(function(b){return b.dataset.mod===v})[0]);yazi.textContent=MOD[v];if(api)api.mode(v)};
