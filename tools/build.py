@@ -10,7 +10,7 @@ from ek_icerik import *
 from vaka import VAKA
 from mevzuat import *
 from destek import *
-V='37';U='https://ozdevin.com.tr/'
+V='38';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Sektörler'),('vakalar.html','Vakalar'),('ekip.html','Ekip'),('5n1k.html','Sorular')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
@@ -190,6 +190,7 @@ sayfa('ekip.html','Ekip: Buğra Günay ve On Bir Yapay Zekâ Ajanı · Özdevin'
 <section class="ekip"><div class="wrap"><div class="head"><h2>Organizasyon yapısı</h2></div>
 <div class="sema"><button type="button" class="dugum kurucu" data-id="kurucu" aria-pressed="false"><img src="img/bugra-gunay.jpg" alt="" width="46" height="46"><span><b>Buğra Günay</b><small>Kurucu</small></span></button><div class="hat"></div>{dg(AJAN[0],"ust")}<div class="hat"></div><div class="birimler">{bir}</div></div>
 </div></section>
+<section id="neden"><div class="wrap"><div class="head"><h2>Neden bu yapıyla çalışıyoruz?</h2></div><div class="grid yapi4"><div class="card"><h3>Sahada gören, çözümü de kurar</h3><p>Süreci yerinde inceleyen kişi, çözümü geliştiren ve sonucu raporlayan kişidir. Bilgi satıştan analiste, analistten yazılımcıya aktarılırken kaybolmaz.</p></div><div class="card"><h3>Ajanlar kapasiteyi büyütür</h3><p>Araştırma, veri analizi, geliştirme ve test aynı anda ilerler. Kurucu zamanını sahaya, kararlara ve kontrole ayırır.</p></div><div class="card"><h3>Bütçe çözüme gider</h3><p>Arada proje yöneticisi ve satış katmanı yoktur. Ödediğiniz ücret, işin kendisine harcanır.</p></div><div class="card"><h3>Sistem işletmenizde kalır</h3><p>Kaynak kod, kurulum bilgileri ve kullanım kılavuzu teslim edilir. Sistemi kendi ekibiniz ya da başka bir yazılımcı da sürdürebilir.</p></div></div></div></section>
 <section id="yetki"><div class="wrap"><div class="head"><h2>Görev ve onay düzeni</h2><p>Tekrar eden işleri ajanlar yürütür, karar gerektiren adımlar insana sunulur.</p></div>
 <div class="yetki"><div class="y1"><h3>Kendisi yürütür</h3><ul><li>Belgeleri okur, veriye dönüştürür.</li><li><b>Veriler arasındaki örüntüleri arar.</b> Tekrar eden gecikmeleri, sapmaları ve ilişkileri inceler, bulguyu dayandığı kayıtlarla sunar.</li><li>Süreyi hesaplar, taslağı hazırlar.</li><li>Çözümü ve bulguları gerçek veriyle test eder.</li><li>Raporu hazırlar.</li></ul></div>
 <div class="y2"><h3>Onaya sunar</h3><ul><li>Okunamayan alanlar</li><li>Kapsam değişiklikleri</li><li>Canlı sisteme kayıt</li><li>Bulguların iş açısından değeri</li></ul>
