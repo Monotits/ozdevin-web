@@ -23,3 +23,4 @@ Yalnızca Türkiye mevzuatı girer. Belge resmî kaynağından okunmadan eklenme
 - Destek: `tools/destek.py` içindeki `DESTEK` listesi, `DKONTROL` tarihi. Tutar ve şart kurumun kendi sayfasından okunur.
 - Vaka: `tools/vaka.py` içindeki `VAKA` listesi. İlk üç vaka ana sayfada görünür.
 - css ya da js değişirse `tools/build.py` içindeki `V` artırılır, sonra `python3 tools/build.py`.
+- Rehber: `tools/rehber.py` içindeki metin, sayfası `tools/build.py` içinde.

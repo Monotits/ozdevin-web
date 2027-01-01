@@ -540,3 +540,7 @@ footer nav a:hover,.alt-dip a:hover{color:#fff;text-decoration:underline;text-un
 
 .kurucu-bio h4{font:600 18px/1.3 "Outfit",sans-serif;color:var(--ink);margin:28px 0 12px}.kb-sag{color:var(--ink-2);font-size:17px}.kb-sag p{font-size:17px}.uzm{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.uzm li{background:#e0f6f4;color:var(--accent-t);font-weight:600;font-size:15px;border-radius:6px;padding:4px 12px}
 .ust4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}.ust4 div{border-top:2px solid var(--accent);padding-top:12px}.ust4 dt{font-weight:600;color:var(--ink);margin-bottom:4px}.ust4 dd{margin:0;font-size:16px;line-height:1.5}@media (max-width:560px){.ust4{grid-template-columns:minmax(0,1fr)}}
+
+/* yeniden sipariş noktası rehberi */
+.sip input{width:100%;font:600 20px/1.2 "Outfit",sans-serif;color:var(--ink);background:#fff;border:1px solid #8a94a8;border-radius:10px;padding:12px 14px}.sip form{gap:18px}.sip .sonuc [data-s=karar]{font-size:22px}
+.tablo.dar table{min-width:0}.tson{margin-top:22px;color:rgba(255,255,255,.85);max-width:68ch}#arac .vbag{margin-bottom:28px}

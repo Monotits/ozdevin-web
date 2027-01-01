@@ -10,14 +10,15 @@ from ek_icerik import *
 from vaka import VAKA
 from mevzuat import *
 from destek import *
-V='39';U='https://ozdevin.com.tr/'
+from rehber import *
+V='40';U='https://ozdevin.com.tr/'
 LOGO=open(T+'/logo-menu.svg').read().strip();ORG=json.load(open(T+'/org.json'));SSS=json.load(open(T+'/sss.json'))
 NAV=[('hizmetler.html','Hizmetler'),('departmanlar.html','Sektörler'),('vakalar.html','Vakalar'),('ekip.html','Ekip'),('5n1k.html','Sorular')]
 def ld(o):return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('</','<\\/')+'</script>'
 ALT=[(SS[k]['dosya'],n) for k,n in (('makine','Makine ve otomotiv'),('gida','Gıda ve tarım'),('lojistik','Lojistik ve gümrük'),('tekstil','Tekstil ve hazır giyim'))]+[(IZMIR,'İzmir')]
 ALTLIK=[('Hizmetler',[('hizmetler.html#'+h[0],h[1]) for h in HIZMET]+[('hizmetler.html','Tüm hizmetler')]),
 ('Sektörler',ALT[:4]+[('departmanlar.html','Dokuz departman')]),
-('Kaynaklar',[('vakalar.html','Vaka incelemeleri'),(DSAYFA,'KOBİ destekleri'),(MEVZUAT,'Yapay zekâ mevzuatı'),('5n1k.html','Sık sorulan sorular')]),
+('Kaynaklar',[('vakalar.html','Vaka incelemeleri'),(DSAYFA,'KOBİ destekleri'),(MEVZUAT,'Yapay zekâ mevzuatı'),(SIPARIS,'Yeniden sipariş noktası'),('5n1k.html','Sık sorulan sorular')]),
 ('Özdevin',[('ekip.html','Ekip'),('ozdevin.html','Özdevin ne demek?'),(IZMIR,'İzmir’de Özdevin'),('iletisim.html','İletişim'),('https://www.linkedin.com/company/ozdevin/','LinkedIn')])]
 def altlik(dosya):
     cur=lambda h:' aria-current="page"' if h==dosya else ''
@@ -74,7 +75,7 @@ def sayfa(dosya,baslik,ozet,govde,ek=''):
 def harita(link=False):
     et=''.join((f'<a class="et" data-dept="{d[0]}" href="departmanlar.html#{d[0]}" aria-label="{E(d[1])}"><span class="u">{E(d[1])}</span><span class="k">{KISA[d[0]]}</span></a>' if link else f'<button type="button" class="et" data-dept="{d[0]}" aria-pressed="false" aria-label="{E(d[1])}"><span class="u">{E(d[1])}</span><span class="k">{KISA[d[0]]}</span></button>') for d in DEPT)
     return f'<div class="harita"><canvas aria-hidden="true"></canvas>{et}</div>'
-BANT={DSAYFA:('Hangi süreçten başlamalısınız?','Yazın, firmanıza özel sektör raporunu gönderelim. Destek başvurusu için de iyi bir başlangıç noktası olur.'),MEVZUAT:('Yapay zekâyı kuralına uygun kurmak ister misiniz?','Yazın, hangi işin hangi veriyle yapılabileceğini sektör raporunuzda gösterelim.'),'index.html':('Hangi süreci iyileştirmek istiyorsunuz?','Yazın, firmanıza özel sektör raporunu ilk dönüşümüzde ücretsiz gönderelim.'),'vakalar.html':('Benzer bir sorun sizde de var mı?','Yazın, nereden başlanacağını firmanıza özel sektör raporunda gösterelim.'),'hizmetler.html': ('İlk adım ücretsiz: sektör raporu.', 'Yazın, ilk dönüşümüzde gönderelim.'), 'departmanlar.html': ('Hangi süreci iyileştirmek istiyorsunuz?', 'Sürecinizi ya da verinizle ilgili sorunuzu yazın, sektör raporunu ilk dönüşümüzde gönderelim.'), '5n1k.html': ('Burada yanıtını bulamadığınız bir soru mu var?', 'Yazın, yanıtıyla birlikte sektör raporunuzu gönderelim.'), 'ekip.html': ('İlk görüşmeyi kurucu Buğra Günay yapar.', 'Yazın, firmanıza özel sektör raporunu gönderelim. İlk görüşme ücretsizdir ve bir saat sürer.'), 'ozdevin.html': ('Hangi işin kendiliğinden ilerlemesini istersiniz?', 'Sürecinizi ya da verinizle ilgili sorunuzu yazın, firmanıza özel sektör raporunu ilk dönüşümüzde gönderelim.')}
+BANT={SIPARIS:('Sipariş noktaları kendiliğinden güncellensin mi?','Yazın, stok ve satın alma kayıtlarınızda nereden başlanacağını sektör raporunuzda gösterelim.'),DSAYFA:('Hangi süreçten başlamalısınız?','Yazın, firmanıza özel sektör raporunu gönderelim. Destek başvurusu için de iyi bir başlangıç noktası olur.'),MEVZUAT:('Yapay zekâyı kuralına uygun kurmak ister misiniz?','Yazın, hangi işin hangi veriyle yapılabileceğini sektör raporunuzda gösterelim.'),'index.html':('Hangi süreci iyileştirmek istiyorsunuz?','Yazın, firmanıza özel sektör raporunu ilk dönüşümüzde ücretsiz gönderelim.'),'vakalar.html':('Benzer bir sorun sizde de var mı?','Yazın, nereden başlanacağını firmanıza özel sektör raporunda gösterelim.'),'hizmetler.html': ('İlk adım ücretsiz: sektör raporu.', 'Yazın, ilk dönüşümüzde gönderelim.'), 'departmanlar.html': ('Hangi süreci iyileştirmek istiyorsunuz?', 'Sürecinizi ya da verinizle ilgili sorunuzu yazın, sektör raporunu ilk dönüşümüzde gönderelim.'), '5n1k.html': ('Burada yanıtını bulamadığınız bir soru mu var?', 'Yazın, yanıtıyla birlikte sektör raporunuzu gönderelim.'), 'ekip.html': ('İlk görüşmeyi kurucu Buğra Günay yapar.', 'Yazın, firmanıza özel sektör raporunu gönderelim. İlk görüşme ücretsizdir ve bir saat sürer.'), 'ozdevin.html': ('Hangi işin kendiliğinden ilerlemesini istersiniz?', 'Sürecinizi ya da verinizle ilgili sorunuzu yazın, firmanıza özel sektör raporunu ilk dönüşümüzde gönderelim.')}
 ANAHTAR='<div class="durum"><div class="anahtar" role="group" aria-label="Akış görünümü"><button type="button" data-mod="bugun" aria-pressed="true">Bugün</button><button type="button" data-mod="ozdevin" aria-pressed="false">Özdevin ile</button></div><p aria-live="polite"></p></div>'
 li=lambda x:''.join(f'<li>{E(i)}</li>' for i in x)
 
@@ -303,10 +304,27 @@ sayfa(DSAYFA,'KOBİ’ler için Yapay Zekâ ve Dijital Dönüşüm Destekleri 20
 <section class="sik"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{faq(DSSS)}<p class="vson">Tutar ve şartlar değişebilir. Başvurudan önce resmî program sayfasını kontrol edin.</p>{IMZA.replace(TARIH[0],DKONTROL[0]).replace(TARIH[1],DKONTROL[1])}</div></section>
 ''',ld({"@context":"https://schema.org","@graph":[{"@type":"Article","@id":U+DSAYFA+"#makale","headline":"KOBİ’ler için yapay zekâ ve dijital dönüşüm destekleri","inLanguage":"tr-TR","datePublished":"2026-12-30","dateModified":DKONTROL[0],"author":{"@type":"Person","@id":U+"#bugra","name":"Buğra Günay"},"publisher":{"@type":"ProfessionalService","@id":U+"#org","name":"Özdevin","url":U},"mainEntityOfPage":U+DSAYFA,"about":[{"@type":"GovernmentService","name":d[1],"url":d[10],"provider":{"@type":"GovernmentOrganization","name":d[2]}} for d in DESTEK]},faqld(DSSS)]}))
 
+# ---------------- rehber: yeniden sipariş noktası
+sayfa(SIPARIS,'Yeniden Sipariş Noktası Nasıl Hesaplanır? Hesap Aracı · Özdevin','Yeniden sipariş noktası formülü, emniyet stoğu hesabı ve kendi rakamlarınızla kullanabileceğiniz hesap aracı. Örnekle ve dört adımda.',f'''
+<section class="sayfa"><div class="wrap"><h1>Yeniden sipariş noktası nasıl hesaplanır?</h1><p>Yeniden sipariş noktası, stok hangi miktara indiğinde yeni sipariş verileceğini gösterir. Hesap için üç bilgi yeterlidir: günlük kullanım, gerçek tedarik süresi ve emniyet stoğu.</p></div></section>
+<section id="arac"><div class="wrap"><aside class="vbag"><p><b>Formül:</b> Yeniden sipariş noktası = günlük ortalama kullanım × tedarik süresi + emniyet stoğu</p></aside>
+<div class="hesap sip"><form><h2>Kendi rakamlarınızla hesaplayın</h2>
+<label>Günlük ortalama kullanım (adet)<input type="number" inputmode="decimal" name="gun" min="0" step="any" value="8"></label>
+<label>Günlük kullanımın standart sapması<input type="number" inputmode="decimal" name="sapma" min="0" step="any" value="3"></label>
+<label>Gerçek tedarik süresi (gün)<input type="number" inputmode="decimal" name="sure" min="0" step="any" value="15"></label>
+<label>Eldeki stok, müşteriye ayrılan hariç (adet)<input type="number" inputmode="decimal" name="stok" min="0" step="any" value="90"></label>
+<label>Yoldaki sipariş (adet)<input type="number" inputmode="decimal" name="yol" min="0" step="any" value="60"></label></form>
+<div class="sonuc" aria-live="polite"><p><b data-s="nokta">140</b> <span>yeniden sipariş noktası (adet)</span></p><p class="bugun"><span>Emniyet stoğu: <em data-s="emniyet">20</em> adet</span></p><p class="bugun"><span>Eldeki ve yoldaki toplam: <em data-s="toplam">150</em> adet</span></p><p class="bugun"><em data-s="karar">Stok yeterli.</em></p></div></div></div></section>
+<section class="dark"><div class="wrap"><div class="head"><h2>10 gün ile 15 gün arasındaki fark</h2><p>Bir parçadan günde ortalama 8 adet kullanılıyor, standart sapma 3 adet. Tedarikçi 10 gün diyor, kayıtlara göre mal 15 günde geliyor.</p></div><div class="tablo dar" tabindex="0" role="region" aria-label="Örnek hesap tablosu"><table><thead><tr><td></td><th scope="col">10 güne göre</th><th scope="col">15 güne göre</th></tr></thead><tbody>{"".join(f'<tr><th scope="row">{E(a)}</th><td>{b}</td><td>{c}</td></tr>' for a,b,c in RTABLO)}</tbody></table></div><p class="tson">Sipariş 96 adette verilir ve mal 15 günde gelirse stok 12. günde biter. Üretim üç gün parça bekler.</p></div></section>
+<section><div class="wrap"><div class="head" style="margin-bottom:0"><h2>Dört adımda kendi hesabınız</h2></div><ol class="mva">{"".join(f"<li><b>{E(a)}</b> {E(b)}</li>" for a,b in RADIM)}</ol></div></section>
+<section class="sik"><div class="wrap"><div class="depler"><div class="card"><h3>Nereden başlanır?</h3><p>En çok kullanılan ya da eksikliği üretimi durduran on parçayla. Sipariş noktası stok kartına yazılır, üç ayda bir yeni kayıtlarla güncellenir.</p></div><div class="card"><h3>Otomatikleşince ne değişir?</h3><p>Sistem, stok çıkışlarını ve mal kabul tarihlerini ERP’den okur, sipariş noktasını güncel tutar. Sınıra inen parçayı satın alma sorumlusuna sipariş taslağıyla iletir. Onay sorumluda kalır.</p></div></div></div></section>
+<section class="sik"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div>{faq(RSSS)}<p class="vk">Kaynaklar: {", ".join(f'<a href="{E(b)}" target="_blank" rel="noopener">{E(a)}</a>' for a,b in RKAYNAK)}. Örnekteki rakamlar Özdevin’in hesap örneğidir.</p>{IMZA.replace(TARIH[0],RTARIH[0]).replace(TARIH[1],RTARIH[1])}</div></section>
+''',ld({"@context":"https://schema.org","@graph":[{"@type":"Article","@id":U+SIPARIS+"#makale","headline":"Yeniden sipariş noktası nasıl hesaplanır?","inLanguage":"tr-TR","datePublished":RTARIH[0],"dateModified":RTARIH[0],"author":{"@type":"Person","@id":U+"#bugra","name":"Buğra Günay"},"publisher":{"@type":"ProfessionalService","@id":U+"#org","name":"Özdevin","url":U},"mainEntityOfPage":U+SIPARIS,"citation":[{"@type":"CreativeWork","name":a,"url":b} for a,b in RKAYNAK]},faqld(RSSS)]}))
+
 # eski adres
 open(R+'/logo.html','w').write(f'<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Özdevin ne demek?</title><link rel="canonical" href="{U}ozdevin.html"><meta http-equiv="refresh" content="0;url=ozdevin.html#logo"></head><body><a href="ozdevin.html#logo">Bu sayfa taşındı</a></body></html>\n')
 bugun=datetime.date.today().isoformat()
-open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{U}{p}</loc><lastmod>{bugun}</lastmod></url>\n' for p in ['']+[h for h,_ in NAV]+[h for h,_ in ALT]+[DSAYFA,MEVZUAT,'ozdevin.html','iletisim.html','kisisel-veriler.html'])+'</urlset>\n')
+open(R+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{U}{p}</loc><lastmod>{bugun}</lastmod></url>\n' for p in ['']+[h for h,_ in NAV]+[h for h,_ in ALT]+[DSAYFA,MEVZUAT,SIPARIS,'ozdevin.html','iletisim.html','kisisel-veriler.html'])+'</urlset>\n')
 l=open(R+'/llms.txt').read();i=l.index('## Sayfalar');j=l.index('## İletişim')
 open(R+'/llms.txt','w').write(l[:i]+f'''## Sayfalar
 - [Ana sayfa]({U}): İş ve veri döngüsü, örnek rapor, şirket haritası.
@@ -318,6 +336,7 @@ open(R+'/llms.txt','w').write(l[:i]+f'''## Sayfalar
 - [Ekip]({U}ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri ve yetkinlikleri. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
 - [KOBİ yapay zekâ destekleri]({U}{DSAYFA}): KOSGEB YÖNDE, KOBİ Dijital Dönüşüm, TÜBİTAK 1507 ve 1711: kime uygun, ne karşılıyor, başvuru açık mı. Son kontrol {DKONTROL[1]}.
 - [Yapay zekâ mevzuatı]({U}{MEVZUAT}): Türkiye’de yapay zekâ kullanan işletmeyi ilgilendiren kanun, genelge ve KVKK rehberleri: ne diyor, bağlayıcı mı, işletmede karşılığı ne. Son kontrol {KONTROL[1]}.
+- [Yeniden sipariş noktası nasıl hesaplanır?]({U}{SIPARIS}): Formül, hesap aracı, örnek ve dört adımda uygulama.
 - [Özdevin ne demek?]({U}ozdevin.html): İsmin anlamı ve 1971’e uzanan geçmişi, logo.
 - [İletişim]({U}iletisim.html)
 - [Kişisel verileriniz]({U}kisisel-veriler.html): KVKK aydınlatma metni.

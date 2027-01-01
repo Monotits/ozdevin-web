@@ -35,6 +35,7 @@
 - [Ekip](https://ozdevin.com.tr/ekip.html): Kurucu Buğra Günay ve on bir yapay zekâ ajanı (Pusula, İz, Dürbün, Terazi, Pergel, Köprü, Mercek, Örs, Kalkan, Fener, Kalem): görevleri ve yetkinlikleri. Örüntüyü Terazi arar, Örs sınar, Fener izler, Kalem yol haritasına çevirir.
 - [KOBİ yapay zekâ destekleri](https://ozdevin.com.tr/kobi-yapay-zeka-destekleri.html): KOSGEB YÖNDE, KOBİ Dijital Dönüşüm, TÜBİTAK 1507 ve 1711: kime uygun, ne karşılıyor, başvuru açık mı. Son kontrol 30 Aralık 2026.
 - [Yapay zekâ mevzuatı](https://ozdevin.com.tr/yapay-zeka-mevzuati.html): Türkiye’de yapay zekâ kullanan işletmeyi ilgilendiren kanun, genelge ve KVKK rehberleri: ne diyor, bağlayıcı mı, işletmede karşılığı ne. Son kontrol 30 Aralık 2026.
+- [Yeniden sipariş noktası nasıl hesaplanır?](https://ozdevin.com.tr/yeniden-siparis-noktasi.html): Formül, hesap aracı, örnek ve dört adımda uygulama.
 - [Özdevin ne demek?](https://ozdevin.com.tr/ozdevin.html): İsmin anlamı ve 1971’e uzanan geçmişi, logo.
 - [İletişim](https://ozdevin.com.tr/iletisim.html)
 - [Kişisel verileriniz](https://ozdevin.com.tr/kisisel-veriler.html): KVKK aydınlatma metni.

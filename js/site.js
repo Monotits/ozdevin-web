@@ -94,12 +94,21 @@ if(!az&&'IntersectionObserver' in window){var go=new IntersectionObserver(functi
   $$('#dongu .wrap,.iz-maket,.kagitlar,.cubuk,.logo-iz,.onay,.yolcu').forEach(function(x){go.observe(x)})}
 
 /* ---- iş yükü hesabı ---- */
-var hs=$('.hesap');
+var hs=$('.hesap:not(.sip)');
 if(hs){var hf=$('form',hs),sy=function(n){return n.toLocaleString('tr-TR',{maximumFractionDigits:n<10?1:0})},ilk=false;
   var hsp=function(){var v=function(n){return +hf.elements[n].value},t=v('adet')*v('dk')/60,k=t*v('pay')/100;
     $$('input',hf).forEach(function(i){var o=$('output',i.parentNode);o.textContent=(i.name==='pay'?'%':'')+sy(+i.value);i.style.setProperty('--d',(i.value-i.min)/(i.max-i.min)*100+'%')});
     $('[data-h=saat]',hs).textContent=sy(t)+' saat';$('[data-h=kalan]',hs).textContent=sy(k)+' saat';$('[data-h=gun]',hs).textContent=sy(k/8)+' iş günü';$('.terazi2 i',hs).style.width=v('pay')+'%'};
   hf.addEventListener('input',function(){hsp();if(!ilk){ilk=true;say('hesap','İş yükü hesabı kullanıldı')}});hf.addEventListener('submit',function(e){e.preventDefault()});hsp()}
+
+/* ---- yeniden sipariş noktası ---- */
+var sp=$('.sip');
+if(sp){var sf=$('form',sp),silk=false,yz=function(k,t){$('[data-s='+k+']',sp).textContent=t};
+  var sph=function(){var eksik=false,v=function(n){var x=sf.elements[n].valueAsNumber;if(!(x>=0))eksik=true;return x},g=v('gun'),s=v('sapma'),l=v('sure'),t=v('stok')+v('yol');
+    if(eksik){['nokta','emniyet','toplam'].forEach(function(k){yz(k,'–')});yz('karar','Bütün alanları doldurun.');return}
+    var e=Math.ceil(1.65*s*Math.sqrt(l)-1e-9),r=Math.ceil(g*l+e-1e-9),f=function(n){return n.toLocaleString('tr-TR',{maximumFractionDigits:1})};
+    yz('nokta',f(r));yz('emniyet',f(e));yz('toplam',f(t));yz('karar',t<=r?'Sipariş verin.':'Stok yeterli.')};
+  sf.addEventListener('input',function(){sph();if(!silk){silk=true;say('siparis-noktasi','Sipariş noktası hesabı kullanıldı')}});sf.addEventListener('submit',function(e){e.preventDefault()});sph()}
 
 /* ---- örnek onay kartı ---- */
 var on=$('#onay');
